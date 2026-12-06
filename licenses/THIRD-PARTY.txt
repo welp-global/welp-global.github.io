@@ -1,0 +1,23 @@
+Third-party components used by WELP!
+
+Weather data
+  Open-Meteo (https://open-meteo.com/), CC BY 4.0, free for non-commercial use.
+  Attribution link "Open-Meteo" is shown in the weather block.
+
+Country flags (flags/*.svg)
+  flag-icons by Panayiotis Lipiridis, MIT License. Full text: licenses/flags-LICENSE.txt
+  (the original LICENSE file also stays in the flags folder).
+
+Sign-in library
+  Supabase JS (js/supabase.js), MIT License. Full text: licenses/supabase-LICENSE.txt
+
+Fonts
+  Montserrat and Poppins via Google Fonts (https://fonts.google.com/), SIL Open Font License 1.1.
+  Loaded from the Google Fonts service, not hosted in this project.
+
+Icons
+  Some inline icon shapes (open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons)
+  are based on Lucide (https://lucide.dev/), ISC License.
+  Copyright (c) for Lucide contributors; the Lucide license notice must be kept with these shapes.
+
+The puzzle piece shape is based on Google Material Icons ("extension"), Apache License 2.0.
