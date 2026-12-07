@@ -556,10 +556,12 @@
         if (lang) openAuth(lang).then(() => { authNote.textContent = t('authError'); authNote.hidden = false; });
       } catch (e) {}
     } else if (oauthPending || authReturn.has('code')) {
+      let leaving = false;
       const toHome = session => {
-        if (!session) return;
+        if (!session || leaving) return;
+        leaving = true;
         try { sessionStorage.removeItem('welp-oauth'); } catch (e) {}
-        location.replace('home.html');
+        Promise.race([WELP_AUTH.importPhoto(session), new Promise(r => setTimeout(r, 4000))]).then(() => location.replace('home.html'));
       };
       WELP_AUTH.session().then(toHome);
       WELP_AUTH.client.auth.onAuthStateChange((event, session) => toHome(session));
