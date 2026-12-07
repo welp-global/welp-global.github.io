@@ -7,7 +7,9 @@
   window.WELP_AUTH = {
     client: client,
     signIn: function (provider) {
-      return client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: new URL('index.html', location.href).href, queryParams: { prompt: 'select_account' } } });
+      var options = { redirectTo: new URL('index.html', location.href).href, queryParams: { prompt: 'select_account' } };
+      if (provider === 'azure') options.scopes = 'email';
+      return client.auth.signInWithOAuth({ provider: provider, options: options });
     },
     session: function () {
       return client.auth.getSession().then(function (r) { return r.data.session; });

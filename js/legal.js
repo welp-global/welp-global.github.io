@@ -5,8 +5,9 @@
   var select = document.getElementById('lang');
   var saved = '';
   try { var s = JSON.parse(localStorage.getItem('welp-lang')); saved = s && typeof s.code === 'string' ? s.code : ''; } catch (e) {}
+  var asked = new URLSearchParams(location.search).get('lang') || '';
   var has = function (c) { return langs.some(function (l) { return l.code === c; }); };
-  var start = has(saved) ? saved : 'en';
+  var start = has(asked) ? asked : has(saved) ? saved : 'en';
 
   langs.forEach(function (l) {
     var o = document.createElement('option');
