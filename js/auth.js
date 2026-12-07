@@ -8,7 +8,7 @@
     client: client,
     signIn: function (provider) {
       var options = { redirectTo: new URL('index.html', location.href).href, queryParams: { prompt: 'select_account' } };
-      if (provider === 'azure') options.scopes = 'email';
+      if (provider === 'azure') options.scopes = 'email profile';
       return client.auth.signInWithOAuth({ provider: provider, options: options });
     },
     session: function () {
