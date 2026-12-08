@@ -227,7 +227,9 @@
       cursor: pointer;
     }
     :root[data-theme="contrast"] .icon-btn { border-color: #fff; }
-    .lang-btn { padding: 0; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    .lang-btn { padding: 0; background: none; border-width: 1.5px; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    :root[data-theme="metal"] .lang-btn { border-color: rgba(0, 0, 0, 0.28); }
+    :root[data-theme="contrast"] .lang-btn { border-width: 2.5px; }
     .lang-btn:hover { filter: none; }
     .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
