@@ -13,7 +13,10 @@ window.WELP_STRINGS = {
     "resend": "Send koden igen",
     "changeEmail": "Brug en anden e-mailadresse",
     "eCode": "Indtast alle 6 cifre.",
-    "authError": "Kunne ikke logge ind. Prøv igen."
+    "authError": "Kunne ikke logge ind. Prøv igen.",
+    "consent": "Når du logger ind, accepterer du {terms} og {privacy}.",
+    "termsLink": "Vilkårene for brug",
+    "privacyLink": "Privatlivspolitikken"
   },
   "home": {
     "item": "Listepunkt",

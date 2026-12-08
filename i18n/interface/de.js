@@ -13,7 +13,10 @@ window.WELP_STRINGS = {
     "resend": "Code erneut senden",
     "changeEmail": "Andere E-Mail-Adresse verwenden",
     "eCode": "Gib alle 6 Ziffern ein.",
-    "authError": "Anmeldung fehlgeschlagen. Versuche es noch einmal."
+    "authError": "Anmeldung fehlgeschlagen. Versuche es noch einmal.",
+    "consent": "Mit der Anmeldung stimmst du {terms} und {privacy} zu.",
+    "termsLink": "den Nutzungsbedingungen",
+    "privacyLink": "der Datenschutzerklärung"
   },
   "home": {
     "item": "Listeneintrag",

@@ -2838,8 +2838,7 @@
       if (!bar || !themeMeta) return;
       const m = getComputedStyle(bar).backgroundColor.match(/\d+(\.\d+)?/g);
       if (!m || m.length < 3) return;
-      const k = 0.78;
-      themeMeta.setAttribute('content', 'rgb(' + m.slice(0, 3).map(v => Math.round(v * k)).join(',') + ')');
+      themeMeta.setAttribute('content', 'rgb(' + m.slice(0, 3).map(v => Math.round(v)).join(',') + ')');
     }
     function applyTheme(id) {
       document.documentElement.setAttribute('data-theme', id);

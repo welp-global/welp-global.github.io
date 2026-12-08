@@ -13,7 +13,10 @@ window.WELP_STRINGS = {
     "resend": "Poslat kód znovu",
     "changeEmail": "Použít jinou e-mailovou adresu",
     "eCode": "Zadej všech 6 číslic.",
-    "authError": "Přihlášení se nezdařilo. Zkus to znovu."
+    "authError": "Přihlášení se nezdařilo. Zkus to znovu.",
+    "consent": "Přihlášením souhlasíš s {terms} a {privacy}.",
+    "termsLink": "Podmínkami používání",
+    "privacyLink": "Zásadami ochrany osobních údajů"
   },
   "home": {
     "item": "Položka seznamu",
