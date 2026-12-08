@@ -13,7 +13,10 @@ window.WELP_STRINGS = {
     "resend": "Reenviar código",
     "changeEmail": "Usar otra dirección de correo",
     "eCode": "Introduce los 6 dígitos.",
-    "authError": "No se pudo iniciar sesión. Inténtalo de nuevo."
+    "authError": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+    "consent": "Al iniciar sesión, aceptas {terms} y {privacy}.",
+    "termsLink": "las Condiciones de uso",
+    "privacyLink": "la Política de privacidad"
   },
   "home": {
     "item": "Elemento de lista",
