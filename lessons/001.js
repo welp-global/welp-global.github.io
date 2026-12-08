@@ -317,7 +317,6 @@
       if (!!d[key] === on) return;
       if (on) d[key] = 1; else delete d[key];
       localStorage.setItem('welp-done', JSON.stringify(d));
-      if (window.WELP_SYNC) window.WELP_SYNC.touch('done');
       window.dispatchEvent(new Event('welp-done'));
     } catch (e) {}
   }

@@ -31,18 +31,14 @@
       function noLang() {
         try { var v = JSON.parse(localStorage.getItem('welp-lang')); return !(v && v.code && v.flag); } catch (e) { return false; }
       }
-      var REQUIRE_LOGIN = true;
-      function noAuth() {
-        try { return REQUIRE_LOGIN && !localStorage.getItem('welp-auth'); } catch (e) { return false; }
-      }
-      if (noLang() || noAuth()) location.replace('index.html');
+      if (noLang()) location.replace('index.html');
       function langCode() {
         try { var v = JSON.parse(localStorage.getItem('welp-lang')); return v && v.code; } catch (e) { return null; }
       }
       var shownLang = langCode();
       window.addEventListener('pageshow', function (e) {
         if (!e.persisted) return;
-        if (noLang() || noAuth()) location.replace('index.html');
+        if (noLang()) location.replace('index.html');
         else if (langCode() !== shownLang) location.reload();
       });
       var theme = 'welp';
@@ -271,70 +267,7 @@
 
     svg.ico { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-    .menu {
-      position: absolute; top: 48px; right: 0; z-index: 20;
-      min-width: 190px; padding: 6px;
-      background: var(--card-bg); color: var(--text);
-      border: 1px solid var(--card-border); border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-    }
-    .menu[hidden] { display: none; }
-    .profile-card { width: 300px; min-height: 190px; padding: 16px; display: flex; flex-direction: column; }
-    .pc-main { display: flex; flex-direction: column; height: 158px; }
-    .pc-main[hidden], .pc-confirm[hidden], .pc-error[hidden] { display: none; }
-    .pc-top { display: flex; align-items: center; gap: 14px; flex: 1; min-height: 0; }
-    #profile-person { width: 100%; height: 100%; }
-    #profile-person, #pc-person, #pv-person { --mark: var(--head-bg); --on-mark: var(--head-text); }
-    :root[data-theme="contrast"] #profile-person, :root[data-theme="contrast"] #pc-person, :root[data-theme="contrast"] #pv-person { --on-mark: var(--link); }
-    #profile-person[hidden], #pc-person[hidden], #profile-photo[hidden], #pc-photo[hidden] { display: none; }
-    .pc-avatar.editable { cursor: pointer; transition: box-shadow 0.12s; }
-    .pc-avatar.editable:hover, .pc-avatar.editable:focus-visible { box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 5px var(--link); outline: none; }
-    .pc-photoview { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; height: 158px; }
-    .pc-photoview[hidden] { display: none; }
-    .profile-card .pc-back { position: absolute; top: -2px; left: 0; width: 28px !important; height: 28px; padding: 0 !important; border: 1px solid var(--card-border) !important; border-radius: 8px; background: var(--input-bg) !important; line-height: 1; text-align: center !important; color: var(--muted); display: grid !important; place-items: center; outline: none; cursor: pointer; }
-    .profile-card .pc-back svg { width: 16px; height: 16px; }
-    .profile-card .pc-back:hover { color: var(--link); }
-    .pc-back:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-    .profile-card .pc-back:hover { background: color-mix(in srgb, var(--mark) 16%, var(--input-bg)) !important; border-color: color-mix(in srgb, var(--mark) 55%, var(--card-border)) !important; }
-    .pc-big { position: relative; top: -3px; width: 114px; height: 114px; margin: auto 0; border-radius: 50%; overflow: hidden; }
-    .pc-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pc-big .person { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .pc-big [hidden] { display: none; }
-    .pc-photoview .pc-row { width: 100%; }
-    .pc-avatar { position: relative; width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden; }
-    .pc-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pc-avatar .person { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .pc-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
-    .pc-info b { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #pc-name { cursor: pointer; border-radius: 4px; outline: none; }
-    #pc-name:hover, #pc-name:focus-visible { color: var(--link); }
-    #pc-name-input { width: 100%; min-width: 0; padding: 3px 8px; border: 1px solid var(--link); border-radius: 8px; background: var(--input-bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; outline: none; }
-    #pc-name-input[hidden] { display: none; }
-    .pc-info span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-row { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 10px; }
-    .profile-card .pc-row button, .pc-actions button { width: auto; padding: 8px 10px; border: 1px solid var(--card-border); font-size: 14px; text-align: center; line-height: 1.2; }
-    #pv-change { background: var(--link); border-color: var(--link); color: var(--on-mark); font-weight: 600; }
-    #pv-change:hover { filter: brightness(1.08); }
-    #pc-delete, #pc-final { background: #d93a2b; border-color: #d93a2b; color: #fff; }
-    #pc-delete:hover, #pc-final:hover { background: #c22e20; }
     .del-group.pending .count { background: #d92d20; border-color: #d92d20; color: #fff; font-weight: 700; }
-    
-    .pc-confirm { display: flex; flex-direction: column; gap: 10px; }
-    .pc-confirm > b { font-size: 16px; }
-    .pc-confirm span { font-size: 13px; color: var(--muted); display: block; }
-    .pc-confirm input[type="email"] { width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--input-bg); color: inherit; font: inherit; font-size: 14px; }
-    .pc-confirm input[aria-invalid="true"] { border-color: #ff6b57; }
-    .pc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .profile-card .pc-actions button { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; padding: 8px 10px; border: 1px solid var(--card-border); border-radius: 8px; font-size: 14px; line-height: 1.2; }
-    .profile-card .pc-actions #pc-final { border-color: transparent; }
-    .pc-error { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #ff6b57; }
-    .menu a, .menu button {
-      display: block; width: 100%; text-align: left;
-      padding: 10px 12px; border: 0; border-radius: 8px;
-      background: transparent; color: inherit; text-decoration: none;
-      font-size: 14px; cursor: pointer;
-    }
-    .menu a:hover, .menu button:hover { background: var(--input-bg); }
 
     .layout {
       flex: 1; width: 100%; max-width: 1600px; margin: 0 auto;
@@ -829,7 +762,6 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m9 11 3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-    <symbol id="i-user" viewBox="0 0 64 64"><defs><clipPath id="i-user-c"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="var(--mark)" stroke="none"/><g clip-path="url(#i-user-c)" fill="var(--on-mark)" stroke="none"><circle cx="32" cy="24" r="10.500"/><path d="M11 58c0-12 9-20 21-20s21 8 21 20v6H11z"/></g></symbol>
   </svg>
 
   <header class="topbar">
@@ -863,51 +795,6 @@
           </g>
         </svg>
       </button>
-      <button class="icon-btn flag-btn" id="profile-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Profile">
-        <img id="profile-photo" alt="" hidden>
-        <svg class="ico person" id="profile-person" hidden><use href="#i-user"/></svg>
-      </button>
-      <div class="menu profile-card" id="profile-menu" hidden>
-        <div class="pc-main" id="pc-main">
-          <div class="pc-top">
-            <div class="pc-avatar editable" id="pc-avatar" role="button" tabindex="0">
-              <img id="pc-photo" alt="" hidden>
-              <svg class="person" id="pc-person" viewBox="0 0 64 64" hidden><use href="#i-user"/></svg>
-            </div>
-            <div class="pc-info">
-              <b id="pc-name" role="button" tabindex="0"></b>
-              <input id="pc-name-input" type="text" maxlength="30" autocomplete="off" hidden>
-              <span id="pc-email"></span>
-            </div>
-          </div>
-          <div class="pc-row">
-            <button type="button" id="logout">Log out</button>
-            <button type="button" id="pc-delete">Delete</button>
-          </div>
-        </div>
-        <div class="pc-photoview" id="pc-photoview" hidden>
-          <button type="button" class="pc-back" id="pc-back" data-h-title="back"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <div class="pc-big">
-            <img id="pv-photo" alt="" hidden>
-            <svg class="person" id="pv-person" viewBox="0 0 64 64" hidden><use href="#i-user"/></svg>
-          </div>
-          <div class="pc-row">
-            <button type="button" id="pv-change">Change</button>
-            <button type="button" id="pv-remove">Remove</button>
-          </div>
-          <input type="file" id="pc-file" accept="image/*" hidden>
-        </div>
-        <div class="pc-confirm" id="pc-confirm" hidden>
-          <b>Delete your account</b>
-          <span>Enter your account email to confirm. This cannot be undone.</span>
-          <input id="pc-email-input" type="email" autocomplete="off">
-          <p class="pc-error" id="pc-email-error" hidden></p>
-          <div class="pc-actions">
-            <button type="button" id="pc-final">Delete</button>
-            <button type="button" class="pc-cancel">Cancel</button>
-          </div>
-        </div>
-      </div>
     </div>
   </header>
 
@@ -1029,9 +916,6 @@
     </div>
   </dialog>
 
-  <script src="js/supabase.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/sync.js"></script>
   <script>
     (function () {
       var code = 'en';
@@ -1164,7 +1048,6 @@
     }
     const LICENCES = [
       { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/']] },
-      { name: 'Supabase JS', use: 'Sign-in client library (js/supabase.js).', lic: 'MIT License.', links: [['Full text', 'licenses/supabase-LICENSE.txt'], ['github.com/supabase/supabase-js', 'https://github.com/supabase/supabase-js']] },
       { name: 'flag-icons', use: 'Country flags (icons/flags/*.svg). By Panayiotis Lipiridis.', lic: 'MIT License.', links: [['Full text', 'licenses/flags-LICENSE.txt'], ['github.com/lipis/flag-icons', 'https://github.com/lipis/flag-icons']] },
       { name: 'Montserrat and Poppins', use: 'Fonts, stored in the fonts folder of this project.', lic: 'SIL Open Font License 1.1.', links: [['Full text: Montserrat', 'fonts/montserrat-OFL.txt'], ['Full text: Poppins', 'fonts/poppins-OFL.txt'], ['fonts.google.com', 'https://fonts.google.com/']] },
       { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] },
@@ -1759,7 +1642,6 @@
       try { JSON.parse(localStorage.getItem('welp-marks') || '[]').forEach(k => { if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)) marks.add(k); }); } catch (e) {}
     };
     loadMarks();
-    window.addEventListener('welp-marks', () => { loadMarks(); renderCal(); });
     let weekStart = ['en', 'ja', 'ko', 'pt'].includes(LANG.code) ? 0 : 1;
     try { const ws = localStorage.getItem('welp-weekstart'); if (ws === '0' || ws === '1') weekStart = Number(ws); } catch (e) {}
     const cap = str => str.charAt(0).toLocaleUpperCase(LANG.code) + str.slice(1);
@@ -1819,7 +1701,6 @@
         if (marks.has(k)) { marks.delete(k); el.classList.remove('on'); }
         else { marks.add(k); el.classList.add('on'); }
         store('welp-marks', JSON.stringify([...marks]));
-        window.WELP_SYNC?.touch('marks');
       } else {
         lastTap = { k, t: now };
       }
@@ -1831,7 +1712,6 @@
       const k = el.dataset.k;
       if (marks.has(k)) { marks.delete(k); el.classList.remove('on'); } else { marks.add(k); el.classList.add('on'); }
       store('welp-marks', JSON.stringify([...marks]));
-      window.WELP_SYNC?.touch('marks');
     });
     calPrev.addEventListener('click', () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCal(); });
     calNext.addEventListener('click', () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCal(); });
@@ -2671,143 +2551,6 @@
       }
     } catch (e) {}
     showNote();
-
-    const profileBtn = document.getElementById('profile-btn');
-    const profileMenu = document.getElementById('profile-menu');
-    function closeMenu() { profileMenu.hidden = true; if (typeof resetProfile === 'function') resetProfile(); profileBtn.setAttribute('aria-expanded', 'false'); }
-    profileBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      profileMenu.hidden = !profileMenu.hidden;
-      profileBtn.setAttribute('aria-expanded', String(!profileMenu.hidden));
-    });
-    document.addEventListener('click', e => { if (!profileMenu.contains(e.target)) closeMenu(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-    document.getElementById('logout').addEventListener('click', () => {
-      try { localStorage.removeItem('welp-name'); localStorage.removeItem('welp-photo'); localStorage.removeItem('welp-sync-ts'); localStorage.removeItem('welp-sync-uid'); } catch (e) {}
-      WELP_AUTH.signOut().finally(() => location.replace('index.html'));
-    });
-    WELP_AUTH.client.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT') location.replace('index.html'); });
-    let userPhoto = null;
-    try { userPhoto = localStorage.getItem('welp-photo'); } catch (e) {}
-    const ACCOUNT = (() => {
-      try {
-        const u = JSON.parse(localStorage.getItem('welp-auth')).user, m = u.user_metadata || {}, mail = u.email || '';
-        return { name: m.full_name || m.name || mail.split('@')[0], email: mail, photo: m.avatar_url || m.picture || null };
-      } catch (e) { return { name: '', email: '', photo: null }; }
-    })();
-    function currentPhoto() { return userPhoto === 'none' ? null : (userPhoto || ACCOUNT.photo); }
-    function setPhoto(url) {
-      ['profile-photo', 'pc-photo', 'pv-photo'].forEach(id => {
-        const im = document.getElementById(id);
-        if (url) { im.referrerPolicy = 'no-referrer'; im.src = url; im.removeAttribute('hidden'); } else { im.removeAttribute('src'); im.setAttribute('hidden', ''); }
-      });
-      ['profile-person', 'pc-person', 'pv-person'].forEach(id => {
-        const p = document.getElementById(id);
-        if (url) p.setAttribute('hidden', ''); else p.removeAttribute('hidden');
-      });
-    }
-    function noPhoto() { setPhoto(null); }
-    ['profile-photo', 'pc-photo', 'pv-photo'].forEach(id => document.getElementById(id).addEventListener('error', noPhoto));
-    setPhoto(currentPhoto());
-    function maskEmail(email) {
-      const [local, domain = ''] = email.split('@');
-      const dot = domain.indexOf('.');
-      const host = dot < 0 ? domain : domain.slice(0, dot), rest = dot < 0 ? '' : domain.slice(dot);
-      return `${local.slice(0, 2)}***${local.slice(-2)}@${host.slice(0, 2)}***${rest}`;
-    }
-    const pcNameEl = document.getElementById('pc-name'), pcNameInput = document.getElementById('pc-name-input'), pcEmailEl = document.getElementById('pc-email');
-    try { const saved = localStorage.getItem('welp-name'); if (saved) ACCOUNT.name = saved; } catch (e) {}
-    pcNameEl.textContent = ACCOUNT.name;
-    pcEmailEl.textContent = maskEmail(ACCOUNT.email);
-    pcNameEl.title = h('editName');
-    function pcNameStop() { pcNameInput.hidden = true; pcNameEl.hidden = false; }
-    function pcNameEdit() { pcNameInput.value = ACCOUNT.name; pcNameEl.hidden = true; pcNameInput.hidden = false; pcNameInput.focus(); pcNameInput.select(); }
-    function pcNameSave() {
-      const v = pcNameInput.value.replace(/\s+/g, ' ').trim();
-      if (v) { ACCOUNT.name = v; pcNameEl.textContent = v; try { localStorage.setItem('welp-name', v); } catch (e) {} }
-      pcNameStop();
-    }
-    pcNameEl.addEventListener('click', pcNameEdit);
-    pcNameEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pcNameEdit(); } });
-    pcNameInput.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); pcNameSave(); }
-      else if (e.key === 'Escape') { e.stopPropagation(); pcNameStop(); }
-    });
-    pcNameInput.addEventListener('blur', () => { if (!pcNameInput.hidden) pcNameSave(); });
-    const ha = key => ((window.WELP_STRINGS && window.WELP_STRINGS.auth) || {})[key] ?? '';
-    const setText = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
-    setText('#logout', h('logout')); setText('#pc-delete, #pc-final', h('delete')); setText('#pv-change', h('change')); setText('#pv-remove', h('remove'));
-    setText('.pc-cancel', h('cancelBtn'));
-    setText('#pc-confirm > b', h('deleteTitle')); setText('#pc-confirm > span', h('deleteHint'));
-    document.getElementById('profile-btn').title = h('profile'); document.getElementById('pc-avatar').title = h('changePhoto');
-    const pcMain = document.getElementById('pc-main'), pcConfirm = document.getElementById('pc-confirm');
-    const pcDelete = document.getElementById('pc-delete'), pcFinal = document.getElementById('pc-final');
-    const pcInput = document.getElementById('pc-email-input'), pcEmailError = document.getElementById('pc-email-error');
-    const PC_EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
-    const PC_EMAIL_CHARS_RE = /^[A-Za-z0-9._%+\-@]*$/;
-    function pcErr(el, input, msg) { el.textContent = msg; el.hidden = !msg; if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false'); }
-    function resetProfile() {
-      pcNameStop();
-      document.getElementById('pc-photoview').hidden = true;
-      pcConfirm.hidden = true; pcMain.hidden = false; pcFinal.disabled = false; pcFinal.textContent = h('delete');
-      pcInput.value = ''; pcErr(pcEmailError, pcInput, '');
-    }
-    const pcPhotoView = document.getElementById('pc-photoview'), pcFile = document.getElementById('pc-file'), pcAvatarEl = document.getElementById('pc-avatar');
-    function openPhotoView() { pcMain.hidden = true; pcPhotoView.hidden = false; }
-    function closePhotoView() { pcPhotoView.hidden = true; pcMain.hidden = false; }
-    pcAvatarEl.addEventListener('click', openPhotoView);
-    pcAvatarEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhotoView(); } });
-    document.getElementById('pc-back').addEventListener('click', closePhotoView);
-    document.getElementById('pv-change').addEventListener('click', () => pcFile.click());
-    pcFile.addEventListener('click', e => e.stopPropagation());
-    pcFile.addEventListener('change', () => {
-      const f = pcFile.files && pcFile.files[0]; pcFile.value = '';
-      if (!f || !/^image\//.test(f.type)) return;
-      const img = new Image(), src = URL.createObjectURL(f);
-      img.onload = () => {
-        const N = 256, side = Math.min(img.width, img.height), c = document.createElement('canvas');
-        c.width = c.height = N;
-        c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, N, N);
-        URL.revokeObjectURL(src);
-        userPhoto = c.toDataURL('image/jpeg', 0.88);
-        try { localStorage.setItem('welp-photo', userPhoto); } catch (e) {}
-        setPhoto(userPhoto);
-      };
-      img.onerror = () => URL.revokeObjectURL(src);
-      img.src = src;
-    });
-    document.getElementById('pv-remove').addEventListener('click', () => {
-      userPhoto = 'none';
-      try { localStorage.setItem('welp-photo', 'none'); } catch (e) {}
-      setPhoto(null);
-    });
-    pcDelete.addEventListener('click', () => {
-      pcMain.hidden = true; pcConfirm.hidden = false; pcInput.focus();
-    });
-    document.querySelectorAll('.pc-cancel').forEach(btn => btn.addEventListener('click', resetProfile));
-    pcInput.addEventListener('input', () => {
-      if (!PC_EMAIL_CHARS_RE.test(pcInput.value)) pcErr(pcEmailError, pcInput, ha('eChars'));
-      else pcErr(pcEmailError, pcInput, '');
-    });
-    function pcDeleteAccount() {
-      const v = pcInput.value.trim();
-      if (!v) return pcErr(pcEmailError, pcInput, ha('eEmpty'));
-      if (!PC_EMAIL_CHARS_RE.test(v)) return pcErr(pcEmailError, pcInput, ha('eChars'));
-      if (!PC_EMAIL_RE.test(v)) return pcErr(pcEmailError, pcInput, ha('eInvalid'));
-      if (v.toLowerCase() !== ACCOUNT.email.toLowerCase()) return pcErr(pcEmailError, pcInput, h('notAccountEmail'));
-      pcErr(pcEmailError, pcInput, '');
-      pcFinal.disabled = true; pcFinal.textContent = h('deleting');
-      WELP_AUTH.client.rpc('delete_my_account').then(res => {
-        if (res.error) throw res.error;
-        Object.keys(localStorage).filter(k => k.indexOf('welp-') === 0 && k !== 'welp-lang').forEach(k => localStorage.removeItem(k));
-        return WELP_AUTH.signOut();
-      }).then(() => location.replace('index.html')).catch(() => {
-        pcFinal.disabled = false; pcFinal.textContent = h('delete');
-        pcErr(pcEmailError, pcInput, h('deleteFailed'));
-      });
-    }
-    pcFinal.addEventListener('click', pcDeleteAccount);
-    pcInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pcDeleteAccount(); } });
 
     const THEMES = [
       { id: 'welp',     key: 'themeAuto',

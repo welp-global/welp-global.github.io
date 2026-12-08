@@ -8,9 +8,6 @@ Country flags (flags/*.svg)
   flag-icons by Panayiotis Lipiridis, MIT License. Full text: licenses/flags-LICENSE.txt
   (the original LICENSE file also stays in the flags folder).
 
-Sign-in library
-  Supabase JS (js/supabase.js), MIT License. Full text: licenses/supabase-LICENSE.txt
-
 Fonts
   Montserrat and Poppins via Google Fonts (https://fonts.google.com/), SIL Open Font License 1.1.
   Loaded from the Google Fonts service, not hosted in this project.

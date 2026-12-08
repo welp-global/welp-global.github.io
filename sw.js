@@ -1,4 +1,4 @@
-const VERSION = 'welp-v5';
+const VERSION = 'welp-v6';
 const CORE = [
   './',
   'index.html',
