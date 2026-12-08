@@ -227,10 +227,8 @@
       cursor: pointer;
     }
     :root[data-theme="contrast"] .icon-btn { border-color: #fff; }
-    .flag-btn { overflow: hidden; padding: 0; text-decoration: none; }
-    .flag-btn { position: relative; }
-    .flag-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .flag-btn:hover { filter: none; }
+    .lang-btn { padding: 0; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    .lang-btn:hover { filter: none; }
     .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     .icon-btn svg { width: 22px; height: 22px; }
@@ -769,10 +767,7 @@
       <b>WELP<span>!</span></b><svg class="beta" viewBox="0 0 46 20" aria-hidden="true"><defs><mask id="beta-mask"><rect width="46" height="20" fill="#fff"/><text x="23" y="14.2" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1" fill="#000" font-family="Poppins, Inter, Arial, sans-serif">BETA</text></mask></defs><rect width="46" height="20" rx="6" fill="currentColor" mask="url(#beta-mask)"/></svg>
     </a>
     <div class="tools">
-      <a class="icon-btn flag-btn" id="lang-btn" href="index.html" title="Change the language">
-        <img id="lang-flag" alt="">
-      <script>try{var lf=JSON.parse(localStorage.getItem('welp-lang')).flag;if(/^[a-z-]+$/.test(lf))document.getElementById('lang-flag').src='icons/flags/'+lf+'.svg'}catch(e){}</script>
-      </a>
+      <a class="icon-btn lang-btn" id="lang-btn" href="index.html" title="Change the language"><span id="lang-code"></span></a>
       <button class="tm-mini" id="tm-mini" type="button">
         <svg viewBox="0 0 40 40" aria-hidden="true"><g id="tm-mini-dot"><circle cx="20" cy="4.500" r="1.800"/></g></svg>
         <span></span>
@@ -1478,7 +1473,7 @@
       try { const v = JSON.parse(localStorage.getItem('welp-lang')); if (v && v.code && v.flag) return v; } catch (e) {}
       return { code: 'en', flag: 'gb' };
     })();
-    document.getElementById('lang-flag').src = `icons/flags/${LANG.flag}.svg`;
+    document.getElementById('lang-code').textContent = LANG.code.toUpperCase();
     { const lb = document.getElementById('lang-btn'); lb.title = h('changeLang'); }
 
     const clockEl = document.getElementById('clock');
