@@ -2832,22 +2832,11 @@
     const themeDialog = document.getElementById('themes');
     const themeGrid = document.getElementById('theme-grid');
     function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'welp'; }
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-    function syncBarColor() {
-      const bar = document.querySelector('.topbar');
-      if (!bar || !themeMeta) return;
-      const m = getComputedStyle(bar).backgroundColor.match(/\d+(\.\d+)?/g);
-      if (!m || m.length < 3) return;
-      themeMeta.setAttribute('content', 'rgb(' + m.slice(0, 3).map(v => Math.round(v)).join(',') + ')');
-    }
     function applyTheme(id) {
       document.documentElement.setAttribute('data-theme', id);
       store('welp-theme', id);
-      syncBarColor();
       renderThemeCards();
     }
-    syncBarColor();
-    if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncBarColor);
     function renderThemeCards() {
       themeGrid.textContent = '';
       const coll = new Intl.Collator(LANG.code);
