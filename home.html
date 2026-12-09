@@ -227,9 +227,9 @@
       cursor: pointer;
     }
     :root[data-theme="contrast"] .icon-btn { border-color: #fff; }
-    .lang-btn { padding: 0; background: none; border-width: 1.5px; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    .lang-btn { padding: 0; background: none; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
     :root[data-theme="metal"] .lang-btn { border-color: rgba(0, 0, 0, 0.28); }
-    :root[data-theme="contrast"] .lang-btn { border-width: 2.5px; }
+    :root[data-theme="contrast"] .lang-btn { border-width: 2px; color: var(--link); }
     .lang-btn:hover { filter: none; }
     .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
@@ -250,10 +250,10 @@
     #theme-btn, #tablet-btn { background: none; border: 0 !important; padding: 0; }
     #theme-btn svg, #tablet-btn svg { width: 40px; height: 40px; }
     #theme-btn .tb-brush { fill: var(--head-text); }
-    #theme-btn .tb-ring, #tablet-btn .tb-ring { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; }
+    #theme-btn .tb-ring, #tablet-btn .tb-ring { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.6; r: 31.2px; }
     :root[data-theme="metal"] #theme-btn .tb-ring, :root[data-theme="metal"] #tablet-btn .tb-ring { stroke: rgba(0, 0, 0, 0.28); }
     :root[data-theme="contrast"] #theme-btn .tb-brush { fill: var(--link); }
-    :root[data-theme="contrast"] #theme-btn .tb-ring, :root[data-theme="contrast"] #tablet-btn .tb-ring { stroke: #fff; stroke-width: 2.5; }
+    :root[data-theme="contrast"] #theme-btn .tb-ring, :root[data-theme="contrast"] #tablet-btn .tb-ring { stroke: #fff; stroke-width: 3.2; r: 30.4px; }
     #tablet-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 4; stroke-linecap: round; }
     #tablet-btn .tb-dot { fill: var(--head-text); }
     :root[data-theme="contrast"] #tablet-btn .tb-glyph { stroke: var(--link); }
