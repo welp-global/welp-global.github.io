@@ -9,8 +9,8 @@ Country flags (flags/*.svg)
   (the original LICENSE file also stays in the flags folder).
 
 Fonts
-  Montserrat and Poppins via Google Fonts (https://fonts.google.com/), SIL Open Font License 1.1.
-  Loaded from the Google Fonts service, not hosted in this project.
+  Montserrat and Poppins (https://fonts.google.com/), SIL Open Font License 1.1.
+  Stored in the fonts folder of this project. Full text: fonts/montserrat-OFL.txt and fonts/poppins-OFL.txt
 
 Icons
   Some inline icon shapes (open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons)
