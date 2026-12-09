@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "타자",
     "tileCredits": "크레딧",
     "tileLicences": "라이선스",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "암기 카드",
     "openLink": "링크 열기",
     "builderSet": "레슨 세트",

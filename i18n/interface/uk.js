@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Набір тексту",
     "tileCredits": "Подяки",
     "tileLicences": "Ліцензії",
+    "tilePrivacy": "Політика приватності",
+    "tileTerms": "Умови використання",
     "tileCards": "Флешкартки",
     "openLink": "Відкрити посилання",
     "builderSet": "Набір уроків",

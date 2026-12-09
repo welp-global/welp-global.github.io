@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Kirjoittaminen",
     "tileCredits": "Kiitokset",
     "tileLicences": "Lisenssit",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Muistikortit",
     "openLink": "Avaa linkki",
     "builderSet": "Oppituntisarja",

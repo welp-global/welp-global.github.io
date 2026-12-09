@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Gépelés",
     "tileCredits": "Közreműködők",
     "tileLicences": "Licencek",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Kártyák",
     "openLink": "Hivatkozás megnyitása",
     "builderSet": "Leckesorozat",

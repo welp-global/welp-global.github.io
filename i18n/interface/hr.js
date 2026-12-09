@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Tipkanje",
     "tileCredits": "Zahvale",
     "tileLicences": "Licence",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Kartice",
     "openLink": "Otvori poveznicu",
     "builderSet": "Skup lekcija",

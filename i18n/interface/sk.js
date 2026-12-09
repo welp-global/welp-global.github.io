@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Písanie na klávesnici",
     "tileCredits": "Poďakovania",
     "tileLicences": "Licencie",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Kartičky",
     "openLink": "Otvoriť odkaz",
     "builderSet": "Sada lekcií",

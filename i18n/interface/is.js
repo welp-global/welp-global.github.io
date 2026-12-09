@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Vélritun",
     "tileCredits": "Þakkir",
     "tileLicences": "Notkunarleyfi",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Minnisspjöld",
     "openLink": "Opna hlekk",
     "builderSet": "Kennslustundasafn",

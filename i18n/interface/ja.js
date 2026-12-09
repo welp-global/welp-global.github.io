@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "タイピング",
     "tileCredits": "クレジット",
     "tileLicences": "ライセンス",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "単語カード",
     "openLink": "リンクを開く",
     "builderSet": "レッスンセット",

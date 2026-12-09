@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Scriver sin tastatura",
     "tileCredits": "Engraziaments",
     "tileLicences": "Licenzas",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Cartas",
     "openLink": "Avrir la colliaziun",
     "builderSet": "Set da leziuns",

@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Klavyede yazma",
     "tileCredits": "Emeği geçenler",
     "tileLicences": "Lisanslar",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Bilgi kartları",
     "openLink": "Bağlantıyı aç",
     "builderSet": "Ders seti",

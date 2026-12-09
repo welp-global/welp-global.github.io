@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Dactilografiere",
     "tileCredits": "Credite",
     "tileLicences": "Licențe",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Cartonașe",
     "openLink": "Deschide linkul",
     "builderSet": "Set de lecții",

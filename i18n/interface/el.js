@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Πληκτρολόγηση",
     "tileCredits": "Συντελεστές",
     "tileLicences": "Άδειες χρήσης",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Κάρτες εκμάθησης",
     "openLink": "Άνοιγμα συνδέσμου",
     "builderSet": "Σετ μαθημάτων",

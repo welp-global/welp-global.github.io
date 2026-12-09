@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Rakstīšana ar tastatūru",
     "tileCredits": "Pateicības",
     "tileLicences": "Licences",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Kartītes",
     "openLink": "Atvērt saiti",
     "builderSet": "Nodarbību kopa",

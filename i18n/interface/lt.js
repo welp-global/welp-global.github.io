@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Rašymas klaviatūra",
     "tileCredits": "Padėkos",
     "tileLicences": "Licencijos",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Kortelės",
     "openLink": "Atidaryti nuorodą",
     "builderSet": "Pamokų rinkinys",

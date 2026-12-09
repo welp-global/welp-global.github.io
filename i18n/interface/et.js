@@ -68,6 +68,8 @@ window.WELP_STRINGS = {
     "tileTyping": "Tippimine",
     "tileCredits": "Tänuavaldused",
     "tileLicences": "Litsentsid",
+    "tilePrivacy": "Privacy Policy",
+    "tileTerms": "Terms of Use",
     "tileCards": "Õppekaardid",
     "openLink": "Ava link",
     "builderSet": "Tundide komplekt",
