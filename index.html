@@ -105,9 +105,11 @@
       grid-template-columns: repeat(10, 1fr);
       gap: 24px 16px;
     }
-    .lang { text-align: center; cursor: pointer; }
+    .lang { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .lang:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 8px; }
 
     .flag-wrapper {
+      display: block;
       position: relative;
       border-radius: 6px;
       overflow: hidden;
@@ -121,7 +123,7 @@
       width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     }
 
-    .lang .name { margin-top: 10px; color: #fff; font-weight: bold; font-size: 13px; word-break: break-word; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+    .lang .name { display: block; margin-top: 10px; color: #fff; font-weight: bold; font-size: 13px; word-break: break-word; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
 
     @media (max-width: 900px) { .languages { grid-template-columns: repeat(5, 1fr); } }
     @media (max-width: 500px) { .languages { grid-template-columns: repeat(3, 1fr); } }
@@ -204,14 +206,15 @@
     const container = document.getElementById('languages');
 
     languages.forEach(lang => {
-      const div = document.createElement('div');
+      const div = document.createElement('button');
+      div.type = 'button';
       div.className = 'lang';
 
       div.innerHTML = `
-        <div class="flag-wrapper">
+        <span class="flag-wrapper">
           <img src="icons/flags/${lang.flag}.svg" alt="" loading="lazy">
-        </div>
-        <div class="name" lang="${lang.code}">${lang.name}</div>
+        </span>
+        <span class="name" lang="${lang.code}">${lang.name}</span>
       `;
 
       div.addEventListener('click', () => {
