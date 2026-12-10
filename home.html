@@ -254,7 +254,7 @@
     :root[data-theme="metal"] #theme-btn .tb-ring, :root[data-theme="metal"] #tablet-btn .tb-ring, :root[data-theme="metal"] #data-btn .tb-ring { stroke: rgba(0, 0, 0, 0.28); }
     :root[data-theme="contrast"] #theme-btn .tb-brush { fill: var(--link); }
     :root[data-theme="contrast"] #theme-btn .tb-ring, :root[data-theme="contrast"] #tablet-btn .tb-ring, :root[data-theme="contrast"] #data-btn .tb-ring { stroke: #fff; stroke-width: 3.2; r: 30.4px; }
-    #data-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    #data-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
     :root[data-theme="contrast"] #data-btn .tb-glyph { stroke: var(--link); }
     #data-btn[aria-expanded="true"] .tb-ring { fill: var(--head-text); }
     #data-btn[aria-expanded="true"] .tb-glyph { stroke: var(--head-bg); }
@@ -371,11 +371,10 @@
       font-size: 12px; border-radius: 8px; border: 2px solid transparent;
     }
     .cal-grid { touch-action: manipulation; }
-    .legal-doc p, .legal-doc ul { margin: 0 0 12px; }
-    .legal-doc ul { padding-left: 22px; }
-    .legal-doc li { margin: 0 0 6px; }
+    .legal-doc p { margin: 0 0 12px; }
     .legal-doc h2 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; line-height: 1.7; }
-    .legal-doc .upd { color: var(--muted); }
+    .legal-doc .upd { margin: 0 0 24px; color: var(--link); }
+    .legal-doc p:last-child { margin: 24px 0 0; }
     .legal-doc a { color: var(--link); }
     .lic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; align-items: stretch; }
     .lic { min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--input-bg); overflow-wrap: anywhere; }
@@ -800,10 +799,11 @@
       <button class="icon-btn" id="data-btn" type="button" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="31.25" fill="var(--head-bg)" class="tb-ring"/>
-          <g class="tb-glyph" transform="translate(16 16) scale(1.333)">
-            <ellipse cx="12" cy="5" rx="9" ry="3"/>
-            <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
-            <path d="M3 12A9 3 0 0 0 21 12"/>
+          <g class="tb-glyph" transform="translate(14.500 14.500) scale(1.450)">
+            <path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8"/>
+            <path d="M21 3v5h-5"/>
+            <path d="M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16"/>
+            <path d="M8 16H3v5"/>
           </g>
         </svg>
       </button>
@@ -830,7 +830,7 @@
         </svg>
       </button>
       <div class="data-menu" id="data-menu" hidden></div>
-      <a class="icon-btn lang-btn" id="lang-btn" href="index.html" title="Change the language"><span id="lang-code"></span></a>
+      <a class="icon-btn lang-btn" id="lang-btn" href="index.html" title="Language"><span id="lang-code"></span></a>
       <input type="file" id="data-file" accept=".json,application/json" hidden>
     </div>
   </header>
@@ -1094,7 +1094,7 @@
       { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/']] },
       { name: 'flag-icons', use: 'Country flags (icons/flags/*.svg). By Panayiotis Lipiridis.', lic: 'MIT License.', links: [['Full text', 'licenses/flags-LICENSE.txt'], ['github.com/lipis/flag-icons', 'https://github.com/lipis/flag-icons']] },
       { name: 'Montserrat and Poppins', use: 'Fonts, stored in the fonts folder of this project.', lic: 'SIL Open Font License 1.1.', links: [['Full text: Montserrat', 'fonts/montserrat-OFL.txt'], ['Full text: Poppins', 'fonts/poppins-OFL.txt'], ['fonts.google.com', 'https://fonts.google.com/']] },
-      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] },
+      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] },
       { name: 'Google Material Icons', use: 'The puzzle piece shape ("extension").', lic: 'Apache License 2.0.', links: [['fonts.google.com/icons', 'https://fonts.google.com/icons']] }
     ];
     function loadLegal(cb) {
@@ -2591,6 +2591,7 @@
     let saveTimer = 0;
     function saveNote() {
       clearTimeout(saveTimer);
+      if (window.welpSwap) return;
       try { localStorage.setItem(NOTE_KEY, JSON.stringify(note)); } catch (e) {}
     }
     function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNote, 300); }
@@ -2716,6 +2717,7 @@
       }
       function apply() {
         if (!pending) return;
+        window.welpSwap = true;
         KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
         Object.keys(pending).forEach(k => { try { localStorage.setItem(k, pending[k]); } catch (e) {} });
         location.reload();
@@ -2728,6 +2730,7 @@
       });
       btn.addEventListener('click', e => { e.stopPropagation(); if (isOpen()) close(); else open(); });
       menu.addEventListener('click', e => e.stopPropagation());
+      file.addEventListener('click', e => e.stopPropagation());
       document.addEventListener('click', () => { if (isOpen()) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });
     })();
