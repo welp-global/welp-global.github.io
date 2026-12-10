@@ -1,4 +1,4 @@
-const VERSION = 'welp-v6';
+const VERSION = 'welp-v7';
 const CORE = [
   './',
   'index.html',
@@ -66,4 +66,23 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith(cacheFirst(request));
+});
+
+self.addEventListener('message', event => {
+  if (!event.data || event.data.type !== 'offline') return;
+  const src = event.source;
+  const say = m => { try { src.postMessage(m); } catch (e) {} };
+  event.waitUntil(
+    fetch('offline.json', { cache: 'no-cache' }).then(r => r.json()).then(list =>
+      caches.open(VERSION).then(cache => {
+        let done = 0, bad = 0;
+        return Promise.all(list.map(url =>
+          fetch(url, { cache: 'no-cache' })
+            .then(r => { if (!r.ok) throw new Error(); return cache.put(url, r); })
+            .catch(() => { bad++; })
+            .then(() => { done++; say({ type: 'offline', done, total: list.length, bad }); })
+        ));
+      })
+    ).catch(() => say({ type: 'offline', fail: true }))
+  );
 });

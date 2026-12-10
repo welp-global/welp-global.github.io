@@ -227,39 +227,37 @@
       cursor: pointer;
     }
     :root[data-theme="contrast"] .icon-btn { border-color: #fff; }
-    .lang-btn { padding: 0; background: none; text-decoration: none; font-size: 14px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    .lang-btn { padding: 0; background: none; text-decoration: none; font-size: 16px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
     :root[data-theme="metal"] .lang-btn { border-color: rgba(0, 0, 0, 0.28); }
     :root[data-theme="contrast"] .lang-btn { border-width: 2px; color: var(--link); }
     .lang-btn:hover { filter: none; }
     .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     .icon-btn svg { width: 22px; height: 22px; }
-    .tm-mini { display: none; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: none; color: var(--head-text); font: inherit; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; place-items: center; -webkit-tap-highlight-color: transparent; }
+    .tm-mini { display: none; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: none; color: var(--head-text); font: inherit; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; place-items: center; -webkit-tap-highlight-color: transparent; }
     body.tablet-mode .tm-mini { display: grid; }
     .tm-mini svg { position: absolute; inset: -1px; width: 40px; height: 40px; pointer-events: none; }
     .tm-mini svg circle { fill: var(--head-text); }
     .tm-mini.done svg circle { fill: #ff4d3d; }
-    .tm-mini.long { font-size: 12.5px; }
+    .tm-mini.long { font-size: 14.500px; }
     .tm-mini > span { position: relative; }
     .tm-mini.paused > span { animation: tmBlink 4s ease-in-out infinite; }
     .tm-mini:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-    :root[data-theme="metal"] .tm-mini { border-color: rgba(0, 0, 0, 0.28); font-weight: 600; }
+    :root[data-theme="metal"] .tm-mini { border-color: rgba(0, 0, 0, 0.28); font-weight: 700; }
     :root[data-theme="contrast"] .tm-mini { border: 2px solid #fff; }
     :root[data-theme="contrast"] .tm-mini svg circle { fill: var(--link); }
     :root[data-theme="contrast"] .tm-mini.done svg circle { fill: #ff4d3d; }
-    #theme-btn, #tablet-btn, #data-btn { background: none; border: 0 !important; padding: 0; }
-    #theme-btn svg, #tablet-btn svg, #data-btn svg { width: 40px; height: 40px; }
-    #theme-btn .tb-brush { fill: var(--head-text); }
-    #theme-btn .tb-ring, #tablet-btn .tb-ring, #data-btn .tb-ring { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.6; r: 31.2px; }
-    :root[data-theme="metal"] #theme-btn .tb-ring, :root[data-theme="metal"] #tablet-btn .tb-ring, :root[data-theme="metal"] #data-btn .tb-ring { stroke: rgba(0, 0, 0, 0.28); }
-    :root[data-theme="contrast"] #theme-btn .tb-brush { fill: var(--link); }
-    :root[data-theme="contrast"] #theme-btn .tb-ring, :root[data-theme="contrast"] #tablet-btn .tb-ring, :root[data-theme="contrast"] #data-btn .tb-ring { stroke: #fff; stroke-width: 3.2; r: 30.4px; }
-    #data-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
-    :root[data-theme="contrast"] #data-btn .tb-glyph { stroke: var(--link); }
-    #data-btn[aria-expanded="true"] .tb-ring { fill: var(--head-text); }
-    #data-btn[aria-expanded="true"] .tb-glyph { stroke: var(--head-bg); }
-    :root[data-theme="contrast"] #data-btn[aria-expanded="true"] .tb-ring { fill: var(--link); }
-    :root[data-theme="contrast"] #data-btn[aria-expanded="true"] .tb-glyph { stroke: #000; }
+    #theme-btn, #tablet-btn, #data-btn, #off-btn { background: none; border: 0 !important; padding: 0; }
+    #theme-btn svg, #tablet-btn svg, #data-btn svg, #off-btn svg { width: 40px; height: 40px; }
+    #theme-btn .tb-ring, #tablet-btn .tb-ring, #data-btn .tb-ring, #off-btn .tb-ring { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.6; r: 31.2px; }
+    :root[data-theme="metal"] #theme-btn .tb-ring, :root[data-theme="metal"] #tablet-btn .tb-ring, :root[data-theme="metal"] #data-btn .tb-ring, :root[data-theme="metal"] #off-btn .tb-ring { stroke: rgba(0, 0, 0, 0.28); }
+    :root[data-theme="contrast"] #theme-btn .tb-ring, :root[data-theme="contrast"] #tablet-btn .tb-ring, :root[data-theme="contrast"] #data-btn .tb-ring, :root[data-theme="contrast"] #off-btn .tb-ring { stroke: #fff; stroke-width: 3.2; r: 30.4px; }
+    #data-btn .tb-glyph, #theme-btn .tb-glyph, #off-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 2.050; stroke-linecap: round; stroke-linejoin: round; }
+    :root[data-theme="contrast"] #data-btn .tb-glyph, :root[data-theme="contrast"] #theme-btn .tb-glyph, :root[data-theme="contrast"] #off-btn .tb-glyph { stroke: var(--link); }
+    #data-btn[aria-expanded="true"] .tb-ring, #off-btn[aria-expanded="true"] .tb-ring { fill: var(--head-text); }
+    #data-btn[aria-expanded="true"] .tb-glyph, #off-btn[aria-expanded="true"] .tb-glyph { stroke: var(--head-bg); }
+    :root[data-theme="contrast"] #data-btn[aria-expanded="true"] .tb-ring, :root[data-theme="contrast"] #off-btn[aria-expanded="true"] .tb-ring { fill: var(--link); }
+    :root[data-theme="contrast"] #data-btn[aria-expanded="true"] .tb-glyph, :root[data-theme="contrast"] #off-btn[aria-expanded="true"] .tb-glyph { stroke: #000; }
     .data-menu { position: absolute; top: 48px; right: 0; z-index: 20; width: 270px; padding: 8px; display: flex; flex-direction: column; gap: 4px; background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); border-radius: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
     .data-menu[hidden] { display: none; }
     .data-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
@@ -271,7 +269,7 @@
     .data-menu .dm-go { background: var(--link); color: var(--on-mark); font-weight: 600; text-align: center; }
     .data-menu .dm-go:hover { background: var(--link); filter: brightness(1.08); }
     .data-menu .dm-no { text-align: center; }
-    #tablet-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 4; stroke-linecap: round; }
+    #tablet-btn .tb-glyph { fill: none; stroke: var(--head-text); stroke-width: 3.100; stroke-linecap: round; }
     #tablet-btn .tb-dot { fill: var(--head-text); }
     :root[data-theme="contrast"] #tablet-btn .tb-glyph { stroke: var(--link); }
     :root[data-theme="contrast"] #tablet-btn .tb-dot { fill: var(--link); }
@@ -799,11 +797,21 @@
       <button class="icon-btn" id="data-btn" type="button" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="31.25" fill="var(--head-bg)" class="tb-ring"/>
-          <g class="tb-glyph" transform="translate(14.500 14.500) scale(1.450)">
+          <g class="tb-glyph" transform="translate(11 11) scale(1.750)">
             <path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8"/>
             <path d="M21 3v5h-5"/>
             <path d="M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16"/>
             <path d="M8 16H3v5"/>
+          </g>
+        </svg>
+      </button>
+      <button class="icon-btn" id="off-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31.25" fill="var(--head-bg)" class="tb-ring"/>
+          <g class="tb-glyph" transform="translate(11 11) scale(1.750)">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="M7 10l5 5 5-5"/>
+            <path d="M12 15V3"/>
           </g>
         </svg>
       </button>
@@ -814,22 +822,26 @@
       <button class="icon-btn" id="tablet-btn" type="button" aria-pressed="false" title="Focus" data-h-title="focus">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="31.25" fill="var(--head-bg)" class="tb-ring"/>
-          <path class="tb-glyph" d="M20.500 21.500A15 15 0 0 0 20.500 42.500M43.500 21.500A15 15 0 0 1 43.500 42.500"/>
-          <circle class="tb-dot" cx="32" cy="32" r="5.500"/>
+          <g transform="translate(32 32) scale(1.300) translate(-32 -32)">
+            <path class="tb-glyph" d="M20.500 21.500A15 15 0 0 0 20.500 42.500M43.500 21.500A15 15 0 0 1 43.500 42.500"/>
+            <circle class="tb-dot" cx="32" cy="32" r="5.500"/>
+          </g>
         </svg>
       </button>
       <button class="icon-btn" id="theme-btn" type="button" title="Themes">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="31.25" fill="var(--head-bg)" class="tb-ring"/>
-          <g class="tb-brush" transform="translate(29.500 34.500) rotate(45) scale(.78) translate(-32 -32)">
-            <rect x="11" y="6" width="42" height="24" rx="2.500"/>
-            <rect x="11" y="33" width="42" height="6" rx="3"/>
-            <rect x="27.500" y="37" width="9" height="22" rx="4.500"/>
-            <path d="M22 37 L22 38.500 Q28.500 38.500 28.500 45 L28.500 37 Z M42 37 L42 38.500 Q35.500 38.500 35.500 45 L35.500 37 Z"/>
+          <g class="tb-glyph" transform="translate(11 11) scale(1.750)">
+            <circle cx="13.500" cy="6.500" r=".5"/>
+            <circle cx="17.500" cy="10.500" r=".5"/>
+            <circle cx="8.500" cy="7.500" r=".5"/>
+            <circle cx="6.500" cy="12.500" r=".5"/>
+            <path d="M12 2C6.500 2 2 6.500 2 12s4.500 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.640 1.640 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
           </g>
         </svg>
       </button>
       <div class="data-menu" id="data-menu" hidden></div>
+      <div class="data-menu" id="off-menu" hidden></div>
       <a class="icon-btn lang-btn" id="lang-btn" href="index.html" title="Language"><span id="lang-code"></span></a>
       <input type="file" id="data-file" accept=".json,application/json" hidden>
     </div>
@@ -962,19 +974,54 @@
     })();
   </script>
   <script>
+    const welpSound = (() => {
+      const live = new Set();
+      let idle = false;
+      const mediaPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        if (idle) return Promise.resolve();
+        live.add(this);
+        this.addEventListener('ended', () => live.delete(this), { once: true });
+        return mediaPlay.apply(this, arguments);
+      };
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        const makeSource = AC.prototype.createBufferSource;
+        AC.prototype.createBufferSource = function () {
+          const n = makeSource.apply(this, arguments), start = n.start;
+          n.start = function () {
+            if (idle) return;
+            live.add(n);
+            n.addEventListener('ended', () => live.delete(n), { once: true });
+            return start.apply(this, arguments);
+          };
+          return n;
+        };
+      }
+      return {
+        stop() {
+          live.forEach(x => {
+            if (x instanceof HTMLMediaElement) { try { x.pause(); } catch (e) {} }
+            else { x.onended = null; try { x.stop(); } catch (e) {} }
+          });
+          live.clear();
+        },
+        idle(v) { idle = v; }
+      };
+    })();
     function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
     const TILES = [
-      { id: 'intro',  icon: 'info',   key: 'tileGuide' },
-      { id: 'g2', empty: true },
-      { id: 'books', icon: 'books', key: 'tileBooks' },
       { id: 'dictation', icon: 'phones', key: 'tileDictation' },
-      { id: 'dictionary', icon: 'dict', key: 'tileDictionary' },
-      { id: 'numbers', icon: 'num', key: 'tileNumbers' },
+      { id: 'games', icon: 'games', key: 'tileGames' },
+      { id: 'books', icon: 'books', key: 'tileBooks' },
       { id: 'typing', icon: 'kbd', key: 'tileTyping' },
+      { id: 'dictionary', icon: 'dict', key: 'tileDictionary' },
       { id: 'cards', icon: 'cards', key: 'tileCards' },
+      { id: 'numbers', icon: 'num', key: 'tileNumbers' },
       { id: 'g1', empty: true },
-      { id: 'games', icon: 'games', key: 'tileGames' }
+      { id: 'intro',  icon: 'info',   key: 'tileGuide' },
+      { id: 'g2', empty: true }
     ];
     const GUIDE_TILES = [
       { id: 'credits', icon: 'heart', key: 'tileCredits' },
@@ -1036,6 +1083,7 @@
     function saveView(v) { store('welp-view', JSON.stringify(v)); }
     let curTile = null;
     function showContent(title, lessonIndex, tileId) {
+      welpSound.stop(); welpSound.idle(false);
       const ui = lessonIndex;
       curTile = tileId || null;
       const keepList = lessonIndex < 0 || activeSet !== null;
@@ -1094,7 +1142,7 @@
       { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/']] },
       { name: 'flag-icons', use: 'Country flags (icons/flags/*.svg). By Panayiotis Lipiridis.', lic: 'MIT License.', links: [['Full text', 'licenses/flags-LICENSE.txt'], ['github.com/lipis/flag-icons', 'https://github.com/lipis/flag-icons']] },
       { name: 'Montserrat and Poppins', use: 'Fonts, stored in the fonts folder of this project.', lic: 'SIL Open Font License 1.1.', links: [['Full text: Montserrat', 'fonts/montserrat-OFL.txt'], ['Full text: Poppins', 'fonts/poppins-OFL.txt'], ['fonts.google.com', 'https://fonts.google.com/']] },
-      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] },
+      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] },
       { name: 'Google Material Icons', use: 'The puzzle piece shape ("extension").', lic: 'Apache License 2.0.', links: [['fonts.google.com/icons', 'https://fonts.google.com/icons']] }
     ];
     function loadLegal(cb) {
@@ -1116,6 +1164,7 @@
       showContent(tileHead(t), -1, t.id);
     }
     function showMenu() {
+      welpSound.stop(); welpSound.idle(true);
       store('welp-view', '');
       curLesson = -1; curSection = -1;
       viewContent.hidden = true;
@@ -1247,18 +1296,11 @@
 
     {
       const saved = savedList('welp-tiles');
-      let col;
-      try { col = new Intl.Collator(JSON.parse(localStorage.getItem('welp-lang')).code); } catch (e) { col = new Intl.Collator(); }
       if (saved.length) {
         const list = TILES.filter(t => saved.includes(t.id)).sort((a, b) => saved.indexOf(a.id) - saved.indexOf(b.id));
-        const fresh = TILES.filter(t => !saved.includes(t.id));
-        fresh.filter(t => !t.empty).sort((a, b) => col.compare(tileTitle(a), tileTitle(b))).forEach(t => {
-          const i = list.findIndex(o => !o.empty && col.compare(tileTitle(o), tileTitle(t)) > 0);
-          if (i < 0) list.push(t); else list.splice(i, 0, t);
-        });
-        fresh.filter(t => t.empty).forEach(t => list.push(t));
+        TILES.filter(t => !saved.includes(t.id)).forEach(t => list.push(t));
         TILES.splice(0, TILES.length, ...list);
-      } else TILES.sort((a, b) => (a.empty ? 1 : 0) - (b.empty ? 1 : 0) || col.compare(tileTitle(a), tileTitle(b)));
+      }
     }
     TILES.forEach(t => {
       const b = document.createElement('button');
@@ -2728,9 +2770,40 @@
         if (f.size > 4000000) { main(true); return; }
         f.text().then(t => { pending = parse(t); if (pending) confirmView(); else main(true); }).catch(() => main(true));
       });
-      btn.addEventListener('click', e => { e.stopPropagation(); if (isOpen()) close(); else open(); });
+      btn.addEventListener('click', e => { e.stopPropagation(); if (isOpen()) close(); else { document.dispatchEvent(new Event('click')); open(); } });
       menu.addEventListener('click', e => e.stopPropagation());
       file.addEventListener('click', e => e.stopPropagation());
+      document.addEventListener('click', () => { if (isOpen()) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });
+    })();
+    (function () {
+      const btn = document.getElementById('off-btn'), menu = document.getElementById('off-menu');
+      let busy = false;
+      btn.title = h('offBtn');
+      const el = (tag, cls, text, fn) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; if (fn) n.addEventListener('click', fn); return n; };
+      const isOpen = () => !menu.hidden;
+      function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+      function show(msg, cls, withGo) {
+        menu.textContent = '';
+        menu.append(el('p', cls || 'dm-q', msg));
+        if (withGo) menu.append(el('button', 'dm-go', h('offGo'), go));
+      }
+      function open() { document.dispatchEvent(new Event('click')); show(h('offText'), 'dm-q', true); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      function go() {
+        if (busy) return;
+        if (!navigator.serviceWorker) { show(h('offFail'), 'dm-bad', true); return; }
+        busy = true; show('0 / …');
+        navigator.serviceWorker.ready.then(reg => reg.active.postMessage({ type: 'offline' })).catch(() => { busy = false; show(h('offFail'), 'dm-bad', true); });
+      }
+      if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
+        const m = e.data;
+        if (!m || m.type !== 'offline') return;
+        if (m.fail || (m.done >= m.total && m.bad)) { busy = false; show(h('offFail'), 'dm-bad', true); return; }
+        if (m.done >= m.total) { busy = false; show(h('offDone')); return; }
+        show(m.done + ' / ' + m.total);
+      });
+      btn.addEventListener('click', e => { e.stopPropagation(); if (isOpen()) close(); else open(); });
+      menu.addEventListener('click', e => e.stopPropagation());
       document.addEventListener('click', () => { if (isOpen()) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { close(); btn.focus(); } });
     })();
