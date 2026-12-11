@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Asenda",
     "dataCancel": "Tühista",
     "dataBad": "See fail ei ole WELP!-i varukoopia.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Kustutamine…",
     "prevMonth": "Eelmine kuu",
     "nextMonth": "Järgmine kuu",

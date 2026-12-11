@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Skipta út",
     "dataCancel": "Hætta við",
     "dataBad": "Þessi skrá er ekki öryggisafrit af WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Eyði…",
     "prevMonth": "Fyrri mánuður",
     "nextMonth": "Næsti mánuður",

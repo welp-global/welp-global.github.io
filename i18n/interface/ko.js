@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "바꾸기",
     "dataCancel": "취소",
     "dataBad": "이 파일은 WELP! 백업이 아닙니다.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "삭제 중…",
     "prevMonth": "이전 달",
     "nextMonth": "다음 달",

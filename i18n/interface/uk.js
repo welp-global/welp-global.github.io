@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Замінити",
     "dataCancel": "Скасувати",
     "dataBad": "Цей файл не є резервною копією WELP!",
+    "dataFileFrom": "Файл від:",
+    "dataNewer": "На цьому пристрої є новіший бекап від:",
     "deleting": "Видалення…",
     "prevMonth": "Попередній місяць",
     "nextMonth": "Наступний місяць",

@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Nahradiť",
     "dataCancel": "Zrušiť",
     "dataBad": "Tento súbor nie je záloha WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Odstraňovanie…",
     "prevMonth": "Predchádzajúci mesiac",
     "nextMonth": "Nasledujúci mesiac",

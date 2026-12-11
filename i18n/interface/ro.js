@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Înlocuiește",
     "dataCancel": "Anulează",
     "dataBad": "Acest fișier nu este o copie de rezervă a WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Se șterge…",
     "prevMonth": "Luna anterioară",
     "nextMonth": "Luna următoare",

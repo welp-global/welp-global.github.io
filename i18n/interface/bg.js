@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Замени",
     "dataCancel": "Отказ",
     "dataBad": "Този файл не е резервно копие на WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Изтриване…",
     "prevMonth": "Предишен месец",
     "nextMonth": "Следващ месец",

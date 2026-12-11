@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Değiştir",
     "dataCancel": "İptal",
     "dataBad": "Bu dosya bir WELP! yedeği değil.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Siliniyor…",
     "prevMonth": "Önceki ay",
     "nextMonth": "Sonraki ay",

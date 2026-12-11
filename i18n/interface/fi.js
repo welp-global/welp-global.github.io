@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Korvaa",
     "dataCancel": "Peruuta",
     "dataBad": "Tämä tiedosto ei ole WELP!-varmuuskopio.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Poistetaan…",
     "prevMonth": "Edellinen kuukausi",
     "nextMonth": "Seuraava kuukausi",

@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Zamijeni",
     "dataCancel": "Odustani",
     "dataBad": "Ova datoteka nije sigurnosna kopija WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Brisanje…",
     "prevMonth": "Prethodni mjesec",
     "nextMonth": "Sljedeći mjesec",

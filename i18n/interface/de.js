@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Ersetzen",
     "dataCancel": "Abbrechen",
     "dataBad": "Diese Datei ist kein WELP!-Backup.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Wird gelöscht…",
     "prevMonth": "Vorheriger Monat",
     "nextMonth": "Nächster Monat",

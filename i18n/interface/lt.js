@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Pakeisti",
     "dataCancel": "Atšaukti",
     "dataBad": "Šis failas nėra WELP! atsarginė kopija.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Trinama…",
     "prevMonth": "Ankstesnis mėnuo",
     "nextMonth": "Kitas mėnuo",

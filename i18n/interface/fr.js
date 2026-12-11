@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Remplacer",
     "dataCancel": "Annuler",
     "dataBad": "Ce fichier n’est pas une sauvegarde de WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Suppression…",
     "prevMonth": "Mois précédent",
     "nextMonth": "Mois suivant",

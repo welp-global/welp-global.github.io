@@ -1,4 +1,4 @@
-const VERSION = 'welp-2026-12-11-0528';
+const VERSION = 'welp-2026-12-11-1209';
 const CORE = [
   './',
   'index.html',
@@ -102,7 +102,7 @@ self.addEventListener('message', event => {
         let done = 0, bad = 0;
         return Promise.all(list.map(url =>
           fetch(url, { cache: 'no-cache' })
-            .then(r => { if (!r.ok) throw new Error(); return cache.put(url, r); })
+            .then(r => { if (r.status === 404) return; if (!r.ok) throw new Error(); return cache.put(url, r); })
             .catch(() => { bad++; })
             .then(() => { done++; say({ type: 'offline', done, total: list.length, bad, version: VERSION }); })
         ));

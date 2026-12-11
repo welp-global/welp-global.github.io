@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Αντικατάσταση",
     "dataCancel": "Ακύρωση",
     "dataBad": "Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του WELP!",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Γίνεται διαγραφή…",
     "prevMonth": "Προηγούμενος μήνας",
     "nextMonth": "Επόμενος μήνας",

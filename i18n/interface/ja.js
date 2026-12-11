@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "置き換える",
     "dataCancel": "キャンセル",
     "dataBad": "このファイルはWELP!のバックアップではありません。",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "削除中…",
     "prevMonth": "前の月",
     "nextMonth": "次の月",

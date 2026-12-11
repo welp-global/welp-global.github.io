@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Csere",
     "dataCancel": "Mégse",
     "dataBad": "Ez a fájl nem WELP!-mentés.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Törlés…",
     "prevMonth": "Előző hónap",
     "nextMonth": "Következő hónap",

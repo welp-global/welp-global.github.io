@@ -33,6 +33,8 @@ window.WELP_STRINGS = {
     "dataConfirm": "Aizstāt",
     "dataCancel": "Atcelt",
     "dataBad": "Šis fails nav WELP! rezerves kopija.",
+    "dataFileFrom": "File from:",
+    "dataNewer": "A newer backup was made on this device:",
     "deleting": "Dzēšana…",
     "prevMonth": "Iepriekšējais mēnesis",
     "nextMonth": "Nākamais mēnesis",
