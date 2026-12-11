@@ -1,4 +1,4 @@
-const VERSION = 'welp-v7';
+const VERSION = 'welp-2026-12-11-0528';
 const CORE = [
   './',
   'index.html',
@@ -42,9 +42,29 @@ function networkFirst(request) {
     .catch(() => caches.match(request, { ignoreSearch: true }).then(hit => hit || caches.match('home.html')));
 }
 
+function ranged(request, hit) {
+  const range = request.headers.get('range');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!m || hit.status !== 200) return hit;
+  return hit.arrayBuffer().then(buf => {
+    const size = buf.byteLength;
+    const start = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+    const end = m[1] === '' || m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+    if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+    return new Response(buf.slice(start, end + 1), {
+      status: 206,
+      headers: {
+        'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
+        'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+        'Content-Length': String(end - start + 1)
+      }
+    });
+  });
+}
+
 function cacheFirst(request) {
   return caches.match(request).then(hit => {
-    if (hit) return hit;
+    if (hit) return ranged(request, hit);
     return fetch(request).then(response => store(request, response));
   });
 }
@@ -62,7 +82,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (request.headers.has('range')) {
-    event.respondWith(caches.match(request.url).then(hit => hit || fetch(request)));
+    event.respondWith(caches.match(request.url).then(hit => hit ? ranged(request, hit) : fetch(request)));
     return;
   }
   event.respondWith(cacheFirst(request));
@@ -73,14 +93,18 @@ self.addEventListener('message', event => {
   const src = event.source;
   const say = m => { try { src.postMessage(m); } catch (e) {} };
   event.waitUntil(
-    fetch('offline.json', { cache: 'no-cache' }).then(r => r.json()).then(list =>
+    fetch('offline.json', { cache: 'no-cache' }).then(r => r.json()).then(all => {
+      const lang = String(event.data.lang || '');
+      const list = all.filter(u => { const m = /^i18n\/(?:interface|legal)\/([a-z]+)\.js$/.exec(u); return !m || m[1] === 'index' || m[1] === 'en' || m[1] === lang; });
+      return list;
+    }).then(list =>
       caches.open(VERSION).then(cache => {
         let done = 0, bad = 0;
         return Promise.all(list.map(url =>
           fetch(url, { cache: 'no-cache' })
             .then(r => { if (!r.ok) throw new Error(); return cache.put(url, r); })
             .catch(() => { bad++; })
-            .then(() => { done++; say({ type: 'offline', done, total: list.length, bad }); })
+            .then(() => { done++; say({ type: 'offline', done, total: list.length, bad, version: VERSION }); })
         ));
       })
     ).catch(() => say({ type: 'offline', fail: true }))

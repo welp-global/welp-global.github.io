@@ -75,6 +75,8 @@ window.WELP_STRINGS = {
     "offGo": "Download",
     "offDone": "Done. The site works without internet.",
     "offFail": "Download failed. Try again later.",
+    "offLoaded": "Downloaded:",
+    "offUpdate": "Update",
     "tileCards": "Kortelės",
     "openLink": "Atidaryti nuorodą",
     "builderSet": "Pamokų rinkinys",

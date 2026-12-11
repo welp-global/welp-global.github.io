@@ -75,6 +75,8 @@ window.WELP_STRINGS = {
     "offGo": "Download",
     "offDone": "Done. The site works without internet.",
     "offFail": "Download failed. Try again later.",
+    "offLoaded": "Downloaded:",
+    "offUpdate": "Update",
     "tileCards": "単語カード",
     "openLink": "リンクを開く",
     "builderSet": "レッスンセット",

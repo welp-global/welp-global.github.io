@@ -227,14 +227,14 @@
       cursor: pointer;
     }
     :root[data-theme="contrast"] .icon-btn { border-color: #fff; }
-    .lang-btn { padding: 0; background: none; text-decoration: none; font-size: 16px; font-weight: 800; letter-spacing: 0.03em; line-height: 1; }
+    .lang-btn { padding: 0; background: none; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: 0.03em; line-height: 1; }
     :root[data-theme="metal"] .lang-btn { border-color: rgba(0, 0, 0, 0.28); }
     :root[data-theme="contrast"] .lang-btn { border-width: 2px; color: var(--link); }
     .lang-btn:hover { filter: none; }
     .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     .icon-btn svg { width: 22px; height: 22px; }
-    .tm-mini { display: none; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: none; color: var(--head-text); font: inherit; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; place-items: center; -webkit-tap-highlight-color: transparent; }
+    .tm-mini { display: none; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: none; color: var(--head-text); font: inherit; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; place-items: center; -webkit-tap-highlight-color: transparent; }
     body.tablet-mode .tm-mini { display: grid; }
     .tm-mini svg { position: absolute; inset: -1px; width: 40px; height: 40px; pointer-events: none; }
     .tm-mini svg circle { fill: var(--head-text); }
@@ -243,8 +243,8 @@
     .tm-mini > span { position: relative; }
     .tm-mini.paused > span { animation: tmBlink 4s ease-in-out infinite; }
     .tm-mini:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
-    :root[data-theme="metal"] .tm-mini { border-color: rgba(0, 0, 0, 0.28); font-weight: 700; }
-    :root[data-theme="contrast"] .tm-mini { border: 2px solid #fff; }
+    :root[data-theme="metal"] .tm-mini { border-color: rgba(0, 0, 0, 0.28); }
+    :root[data-theme="contrast"] .tm-mini { border: 2px solid #fff; color: var(--link); }
     :root[data-theme="contrast"] .tm-mini svg circle { fill: var(--link); }
     :root[data-theme="contrast"] .tm-mini.done svg circle { fill: #ff4d3d; }
     #theme-btn, #tablet-btn, #data-btn, #off-btn { background: none; border: 0 !important; padding: 0; }
@@ -262,6 +262,8 @@
     .data-menu[hidden] { display: none; }
     .data-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
     .data-menu button:hover { background: var(--input-bg); }
+    .data-menu .dm-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--card-border); }
+    .data-menu .dm-item svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .data-menu p { margin: 0; padding: 4px 12px 6px; font-size: 12px; line-height: 1.45; color: var(--muted); }
     .data-menu .dm-q { font-size: 14px; color: var(--text); }
     .data-menu .dm-bad { color: #d9372b; }
@@ -2709,11 +2711,22 @@
       let pending = null;
       btn.title = h('dataBtn');
       const el = (tag, cls, text, fn) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; if (fn) n.addEventListener('click', fn); return n; };
+      const item = (paths, text, fn) => {
+        const b = el('button', 'dm-item', '', fn), NS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 24 24');
+        paths.forEach(d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p); });
+        b.append(svg, el('span', '', text));
+        return b;
+      };
       const isOpen = () => !menu.hidden;
       function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); pending = null; }
       function main(err) {
         menu.textContent = '';
-        menu.append(el('button', '', h('dataSave'), save), el('button', '', h('dataLoad'), () => { file.value = ''; file.click(); }));
+        const tray = 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4';
+        menu.append(
+          item([tray, 'M7 10l5 5 5-5', 'M12 15V3'], h('dataSave'), save),
+          item([tray, 'M17 8l-5-5-5 5', 'M12 3v12'], h('dataLoad'), () => { file.value = ''; file.click(); })
+        );
         if (err) menu.append(el('p', 'dm-bad', h('dataBad')));
       }
       function open() { main(false); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
@@ -2733,6 +2746,12 @@
         const blob = new Blob([JSON.stringify({ app: 'WELP', version: 1, saved: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
         const name = 'welp-backup-' + stamp() + '.json';
         close();
+        if (window.matchMedia && matchMedia('(pointer: coarse)').matches && navigator.canShare) {
+          const f = new File([blob], name, { type: 'application/json' });
+          if (navigator.canShare({ files: [f] })) {
+            try { await navigator.share({ files: [f], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+          }
+        }
         if (window.showSaveFilePicker) {
           try {
             const fh = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
@@ -2743,7 +2762,7 @@
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
       }
       function parse(text) {
         let o; try { o = JSON.parse(text); } catch (e) { return null; }
@@ -2783,23 +2802,46 @@
       const el = (tag, cls, text, fn) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; if (fn) n.addEventListener('click', fn); return n; };
       const isOpen = () => !menu.hidden;
       function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
-      function show(msg, cls, withGo) {
+      let guard = 0;
+      const readDates = () => { try { return JSON.parse(localStorage.getItem('welp-offline')) || {}; } catch (e) { return {}; } };
+      function show(msg, cls, label) {
         menu.textContent = '';
         menu.append(el('p', cls || 'dm-q', msg));
-        if (withGo) menu.append(el('button', 'dm-go', h('offGo'), go));
+        if (label) menu.append(el('button', 'dm-go', label, go));
       }
-      function open() { document.dispatchEvent(new Event('click')); show(h('offText'), 'dm-q', true); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      function fail() { busy = false; clearTimeout(guard); show(h('offFail'), 'dm-bad', h('offGo')); }
+      function home() {
+        const rec = readDates()[LANG.code];
+        show(h('offText'), 'dm-q', h('offGo'));
+        if (!rec || !rec.at || !window.caches) return;
+        caches.keys().then(keys => {
+          if (busy || !keys.includes(rec.v)) return;
+          let when = rec.at;
+          try { when = new Date(rec.at).toLocaleDateString(LANG.code); } catch (e) {}
+          show(h('offLoaded') + ' ' + when, 'dm-q', h('offUpdate'));
+        }).catch(() => {});
+      }
+      function open() { document.dispatchEvent(new Event('click')); if (!busy) home(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
       function go() {
         if (busy) return;
-        if (!navigator.serviceWorker) { show(h('offFail'), 'dm-bad', true); return; }
+        if (!navigator.serviceWorker) { show(h('offFail'), 'dm-bad', h('offGo')); return; }
         busy = true; show('0 / …');
-        navigator.serviceWorker.ready.then(reg => reg.active.postMessage({ type: 'offline' })).catch(() => { busy = false; show(h('offFail'), 'dm-bad', true); });
+        guard = setTimeout(fail, 10000);
+        navigator.serviceWorker.ready.then(reg => reg.active.postMessage({ type: 'offline', lang: LANG.code })).catch(fail);
       }
       if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
         const m = e.data;
-        if (!m || m.type !== 'offline') return;
-        if (m.fail || (m.done >= m.total && m.bad)) { busy = false; show(h('offFail'), 'dm-bad', true); return; }
-        if (m.done >= m.total) { busy = false; show(h('offDone')); return; }
+        if (!m || m.type !== 'offline' || !busy) return;
+        clearTimeout(guard);
+        if (m.fail || (m.done >= m.total && m.bad)) { fail(); return; }
+        if (m.done >= m.total) {
+          busy = false;
+          const d = readDates(); d[LANG.code] = { at: new Date().toISOString(), v: m.version };
+          try { localStorage.setItem('welp-offline', JSON.stringify(d)); } catch (err) {}
+          show(h('offDone'));
+          return;
+        }
+        guard = setTimeout(fail, 10000);
         show(m.done + ' / ' + m.total);
       });
       btn.addEventListener('click', e => { e.stopPropagation(); if (isOpen()) close(); else open(); });

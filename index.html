@@ -102,10 +102,10 @@
 
     .languages {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(10, minmax(0, 1fr));
       gap: 24px 16px;
     }
-    .lang { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .lang { display: block; box-sizing: border-box; min-width: 0; width: 100%; margin: 0; padding: 0; -webkit-appearance: none; appearance: none; overflow: visible; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .lang:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 8px; }
 
     .flag-wrapper {
@@ -123,10 +123,10 @@
       width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     }
 
-    .lang .name { display: block; margin-top: 10px; color: #fff; font-weight: bold; font-size: 13px; word-break: break-word; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+    .lang .name { display: block; margin-top: 10px; color: #fff; font-weight: bold; font-size: 13px; word-break: break-word; overflow-wrap: anywhere; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
 
-    @media (max-width: 900px) { .languages { grid-template-columns: repeat(5, 1fr); } }
-    @media (max-width: 500px) { .languages { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) { .languages { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .languages { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
     .noscript { text-align: center; font-size: 15px; opacity: 0.8; }
 
