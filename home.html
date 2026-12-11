@@ -2825,16 +2825,21 @@
       function fail() { busy = false; clearTimeout(guard); show(h('offFail'), 'dm-bad', h('offGo')); }
       function home() {
         const rec = readDates()[LANG.code];
-        show(h('offText'), 'dm-q', h('offGo'));
-        if (!rec || !rec.at || !window.caches) return;
-        caches.keys().then(keys => {
+        const base = () => show(h('offText'), 'dm-q', h('offGo'));
+        if (!rec || !rec.at || !window.caches) { base(); return Promise.resolve(); }
+        return caches.keys().then(keys => {
           if (busy) return;
           let when = rec.at;
           try { when = new Date(rec.at).toLocaleDateString(LANG.code); } catch (e) {}
           show(h('offLoaded') + ' ' + when, 'dm-q', keys.includes(rec.v) ? '' : h('offUpdate'));
-        }).catch(() => {});
+        }).catch(base);
       }
-      function open() { document.dispatchEvent(new Event('click')); if (!busy) home(); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      function open() {
+        document.dispatchEvent(new Event('click'));
+        const reveal = () => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); };
+        if (busy) { reveal(); return; }
+        home().then(reveal);
+      }
       function go() {
         if (busy) return;
         if (!navigator.serviceWorker) { show(h('offFail'), 'dm-bad', h('offGo')); return; }
