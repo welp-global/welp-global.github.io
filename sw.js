@@ -1,4 +1,4 @@
-const VERSION = 'welp-2026-12-11-1224';
+const VERSION = 'welp-2026-12-11-1256';
 const CORE = [
   './',
   'index.html',
@@ -95,7 +95,7 @@ self.addEventListener('message', event => {
   event.waitUntil(
     fetch('offline.json', { cache: 'no-cache' }).then(r => r.json()).then(all => {
       const lang = String(event.data.lang || '');
-      const list = all.filter(u => { const m = /^i18n\/(?:interface|legal)\/([a-z]+)\.js$/.exec(u); return !m || m[1] === 'index' || m[1] === 'en' || m[1] === lang; });
+      const list = all.filter(u => { const m = /^i18n\/([a-z0-9]+)\/([a-z]+)\.js$/.exec(u); return !m || m[2] === lang || (m[1] === 'legal' && (m[2] === 'index' || m[2] === 'en')); });
       return list;
     }).then(list =>
       caches.open(VERSION).then(cache => {
