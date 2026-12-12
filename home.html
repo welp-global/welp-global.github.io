@@ -694,6 +694,9 @@
       border: 2px solid var(--card-border); background: var(--input-bg);
     }
     .theme-card[aria-checked="true"] { border-color: var(--link); }
+    .theme-card:hover, .theme-card:active { background: color-mix(in srgb, var(--mark) 16%, var(--input-bg)); }
+    .theme-card .sw { transition: transform 0.15s; }
+    .theme-card:hover .sw { transform: scale(1.04); }
     .theme-card .sw { height: 62px; border-radius: 9px; border: 1px solid rgba(128, 128, 128, 0.4); margin-bottom: 8px; position: relative; overflow: hidden; background-origin: border-box !important; background-repeat: no-repeat !important; }
     .theme-card .sw i { position: absolute; display: block; border-radius: 4px; }
     .theme-card b { display: block; font-size: 14px; }
@@ -761,6 +764,7 @@
     <symbol id="i-cards" viewBox="0 0 24 24"><path d="M12.65 7.65a2 2 0 012.629-1.046l5.51 2.374a2 2 0 011.046 2.628l-3.957 9.184a2 2 0 01-2.628 1.046l-5.51-2.374a2 2 0 01-1.046-2.628z"/><path d="M18 7.777V4a2 2 0 00-2-2h-6a2 2 0 00-2 2v10a2 2 0 001.137 1.805"/><path d="m8 4.389-4.364.809a2 2 0 00-1.602 2.33l1.822 9.833a2 2 0 002.331 1.602l2.542-.47"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M19.99 13v4"/><path d="M19.99 21H20"/><path d="M4 21a8 8 0 0 1 11.99-6.934"/><circle cx="12" cy="8" r="5"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
     <symbol id="i-licence" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
     <symbol id="i-books" viewBox="0 0 24 24"><path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/></symbol>
@@ -1012,7 +1016,7 @@
       { id: 'numbers', icon: 'num', key: 'tileNumbers' },
       { id: 'g1', empty: true },
       { id: 'intro',  icon: 'info',   key: 'tileGuide' },
-      { id: 'g2', empty: true }
+      { id: 'report', icon: 'report', key: 'tileReport' }
     ];
     const GUIDE_TILES = [
       { id: 'credits', icon: 'heart', key: 'tileCredits' },
@@ -1133,7 +1137,7 @@
       { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/']] },
       { name: 'flag-icons', use: 'Country flags (icons/flags/*.svg). By Panayiotis Lipiridis.', lic: 'MIT License.', links: [['Full text', 'licenses/flags-LICENSE.txt'], ['github.com/lipis/flag-icons', 'https://github.com/lipis/flag-icons']] },
       { name: 'Montserrat and Poppins', use: 'Fonts, stored in the fonts folder of this project.', lic: 'SIL Open Font License 1.1.', links: [['Full text: Montserrat', 'fonts/montserrat-OFL.txt'], ['Full text: Poppins', 'fonts/poppins-OFL.txt'], ['fonts.google.com', 'https://fonts.google.com/']] },
-      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, puzzle, focus frame.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] }
+      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, puzzle, focus frame, person with exclamation mark.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] }
     ];
     function loadLegal(cb) {
       const add = (src, done) => { const s = document.createElement('script'); s.src = src; s.onload = done; document.head.appendChild(s); };
@@ -1298,8 +1302,8 @@
       b.dataset.id = t.id;
       b.type = 'button';
       if (t.empty) { b.innerHTML = '<span class="art"></span><span class="cap">&nbsp;</span>'; tilesEl.appendChild(b); return; }
-      b.innerHTML = `<span class="art"><svg class="ico" aria-hidden="true"><use href="#i-${t.icon}"/></svg></span><span class="cap">${tileTitle(t)}</span>`;
-      b.addEventListener('click', () => { if (dragMoved) { dragMoved = false; return; } showContent(tileHead(t), -1, t.id); });
+      b.innerHTML = `<span class="art"><svg class="ico" aria-hidden="true"><use href="#i-${t.icon}"/></svg></span><span class="cap">${tileTitle(t) || '&nbsp;'}</span>`;
+      if (tileTitle(t)) b.addEventListener('click', () => { if (dragMoved) { dragMoved = false; return; } showContent(tileHead(t), -1, t.id); });
       tilesEl.appendChild(b);
     });
 

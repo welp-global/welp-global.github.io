@@ -72,6 +72,7 @@ window.WELP_STRINGS = {
     "tilePrivacy": "Privacy Policy",
     "tileTerms": "Terms of Use",
     "tileCards": "Flashcards",
+    "tileReport": "Bug report",
     "openLink": "Open link",
     "builderSet": "Lesson set",
     "builderDrop": "Drag here",
