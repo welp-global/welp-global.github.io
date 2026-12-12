@@ -1,4 +1,4 @@
-const VERSION = 'welp-2026-12-11-1322';
+const VERSION = 'welp-2026-12-12-0447';
 const CORE = [
   './',
   'index.html',
@@ -86,27 +86,4 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith(cacheFirst(request));
-});
-
-self.addEventListener('message', event => {
-  if (!event.data || event.data.type !== 'offline') return;
-  const src = event.source;
-  const say = m => { try { src.postMessage(m); } catch (e) {} };
-  event.waitUntil(
-    fetch('offline.json', { cache: 'no-cache' }).then(r => r.json()).then(all => {
-      const lang = String(event.data.lang || '');
-      const list = all.filter(u => { const m = /^i18n\/([a-z0-9]+)\/([a-z]+)\.js$/.exec(u); return !m || m[2] === lang || (m[1] === 'legal' && (m[2] === 'index' || m[2] === 'en')); });
-      return list;
-    }).then(list =>
-      caches.open(VERSION).then(cache => {
-        let done = 0, bad = 0;
-        return Promise.all(list.map(url =>
-          fetch(url, { cache: 'no-cache' })
-            .then(r => { if (r.status === 404) return; if (!r.ok) throw new Error(); return cache.put(url, r); })
-            .catch(() => { bad++; })
-            .then(() => { done++; say({ type: 'offline', done, total: list.length, bad, version: VERSION }); })
-        ));
-      })
-    ).catch(() => say({ type: 'offline', fail: true }))
-  );
 });

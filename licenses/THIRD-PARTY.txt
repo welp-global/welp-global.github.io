@@ -13,6 +13,6 @@ Fonts
   Stored in the fonts folder of this project. Full text: fonts/montserrat-OFL.txt and fonts/poppins-OFL.txt
 
 Icons
-  Some inline icon shapes (open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, crossed-out wifi, puzzle)
+  Some inline icon shapes (open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, puzzle, focus frame)
   are based on Lucide (https://lucide.dev/), ISC License.
   Copyright (c) for Lucide contributors; the Lucide license notice must be kept with these shapes.
