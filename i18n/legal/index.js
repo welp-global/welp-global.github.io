@@ -10,5 +10,6 @@ window.WELP_LEGAL_LANGS = [
   { code: "fi", flag: "fi", name: "Suomi" },
   { code: "fr", flag: "fr", name: "Français" },
   { code: "hr", flag: "hr", name: "Hrvatski" },
+  { code: "hu", flag: "hu", name: "Magyar" },
   { code: "uk", flag: "ua", name: "Українська" }
 ];

@@ -1373,7 +1373,7 @@
       curSection = k;
       updateNav();
       { const li = LESSONS.indexOf(l); if (activeSet === null) { markSub(li, k); setHl(li, k); } else rememberPos(activeSet, [li, k]); }
-      contentTitle.dataset.a = `audio/titles/${LESSONS.indexOf(l) + 1}.${k + 1}.mp3`;
+      contentTitle.dataset.a = `audio/lessons/${l.dir}/${LESSONS.indexOf(l) + 1}.${k + 1}.mp3`;
       contentTitle.classList.add('has-audio');
       const run =() => { const v = window.WELP_VIEWS && window.WELP_VIEWS[l.id] && window.WELP_VIEWS[l.id][k]; if (v) v(contentBody); if (done) done(); };
       if (window.WELP_VIEWS && window.WELP_VIEWS[l.id]) { run(); return; }

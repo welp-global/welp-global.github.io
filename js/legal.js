@@ -1,5 +1,5 @@
 (function () {
-  var doc = document.body.dataset.doc;
+  var doc = new URLSearchParams(location.search).get('doc') === 'terms' ? 'terms' : 'privacy';
   var langs = window.WELP_LEGAL_LANGS || [];
   var box = document.getElementById('doc');
   var btn = document.getElementById('lang-btn');
