@@ -3,7 +3,7 @@
   "short_name": "WELP!",
   "start_url": "home.html",
   "scope": "./",
-  "display": "minimal-ui",
+  "display": "fullscreen",
   "background_color": "#05061a",
   "theme_color": "#05061a",
   "icons": [
