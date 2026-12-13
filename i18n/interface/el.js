@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Βιβλία",
     "tileDictation": "Υπαγόρευση",
     "tileDictionary": "Λεξικό",
-    "tileNumbers": "Αριθμοί",
     "tilePronunciation": "Προφορά",
     "pronIntro": "Προαιρετικός αυτοέλεγχος της προφοράς.",
     "pronStep1": "Διάλεξε τρόπο αναπαραγωγής και δείγμα.",

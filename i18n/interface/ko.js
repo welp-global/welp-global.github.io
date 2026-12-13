@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "도서",
     "tileDictation": "받아쓰기",
     "tileDictionary": "사전",
-    "tileNumbers": "숫자",
     "tilePronunciation": "발음",
     "pronIntro": "발음 자가 점검(선택 사항)",
     "pronStep1": "재생 모드와 본보기를 선택하세요.",

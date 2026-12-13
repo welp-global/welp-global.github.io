@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Knihy",
     "tileDictation": "Diktát",
     "tileDictionary": "Slovník",
-    "tileNumbers": "Čísla",
     "tilePronunciation": "Výslovnosť",
     "pronIntro": "Nepovinná sebakontrola výslovnosti.",
     "pronStep1": "Vyber režim prehrávania a ukážku.",

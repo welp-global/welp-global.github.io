@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Knygos",
     "tileDictation": "Diktantas",
     "tileDictionary": "Žodynas",
-    "tileNumbers": "Skaičiai",
     "tilePronunciation": "Tarimas",
     "pronIntro": "Neprivaloma tarimo savikontrolė.",
     "pronStep1": "Pasirink atkūrimo režimą ir pavyzdį.",

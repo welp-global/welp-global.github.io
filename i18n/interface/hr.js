@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Knjige",
     "tileDictation": "Diktat",
     "tileDictionary": "Rječnik",
-    "tileNumbers": "Brojevi",
     "tilePronunciation": "Izgovor",
     "pronIntro": "Neobavezna samoprovjera izgovora.",
     "pronStep1": "Odaberi način reprodukcije i primjer.",

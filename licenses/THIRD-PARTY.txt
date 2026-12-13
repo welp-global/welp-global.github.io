@@ -1,7 +1,7 @@
 Third-party components used by WELP!
 
 Weather data
-  Open-Meteo (https://open-meteo.com/), CC BY 4.0, free for non-commercial use.
+  Open-Meteo (https://open-meteo.com/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), free for non-commercial use.
   Attribution link "Open-Meteo" is shown in the weather block.
 
 Country flags (flags/*.svg)
@@ -13,6 +13,5 @@ Fonts
   Stored in the fonts folder of this project. Full text: fonts/montserrat-OFL.txt and fonts/poppins-OFL.txt
 
 Icons
-  Some inline icon shapes (open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, puzzle, focus frame, person with exclamation mark)
-  are based on Lucide (https://lucide.dev/), ISC License.
-  Copyright (c) for Lucide contributors; the Lucide license notice must be kept with these shapes.
+  Some inline icon shapes are based on Lucide (https://lucide.dev/), ISC License.
+  Copyright (c) 2026 Lucide Icons and Contributors. Full text: licenses/lucide-LICENSE.txt

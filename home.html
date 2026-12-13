@@ -217,7 +217,6 @@
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
     .brand b { font-weight: 800; font-size: 22px; letter-spacing: 0.04em; }
     .brand b span { color: var(--bang); display: inline-block; transform: rotate(8deg); }
-    .brand .beta { width: 30px; height: auto; align-self: flex-start; margin: -2px 0 0 -4px; color: var(--bang); }
     .tools { display: flex; gap: 10px; position: relative; }
     .icon-btn {
       width: 40px; height: 40px; border-radius: 50%;
@@ -771,7 +770,6 @@
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
     <symbol id="i-phones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
     <symbol id="i-dict" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v15Q18.4 19.5 20 22H6.5a1 1 0 0 1 0-5H20M8 13l4-7 4 7M9.1 11h5.8"/></symbol>
-    <symbol id="i-num" viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="currentColor" stroke="none" textLength="20" lengthAdjust="spacingAndGlyphs">123</text></symbol>
     <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6.5 9h.8M10 9h.8M13.5 9h.8M17 9h.8M6.5 12.5h.8M10 12.5h.8M13.5 12.5h.8M17 12.5h.8M8 16h8"/></symbol>
     <symbol id="i-w-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
     <symbol id="i-w-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
@@ -794,7 +792,7 @@
 
   <header class="topbar">
     <a class="brand" href="home.html" title="World English Learning Project!">
-      <b>WELP<span>!</span></b><svg class="beta" viewBox="0 0 46 20" aria-hidden="true"><defs><mask id="beta-mask"><rect width="46" height="20" fill="#fff"/><text x="23" y="14.2" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1" fill="#000" font-family="Poppins, Inter, Arial, sans-serif">BETA</text></mask></defs><rect width="46" height="20" rx="6" fill="currentColor" mask="url(#beta-mask)"/></svg>
+      <b>WELP<span>!</span></b>
     </a>
     <div class="tools">
       <button class="icon-btn" id="data-btn" type="button" aria-haspopup="menu" aria-expanded="false">
@@ -1013,7 +1011,7 @@
       { id: 'typing', icon: 'kbd', key: 'tileTyping' },
       { id: 'dictionary', icon: 'dict', key: 'tileDictionary' },
       { id: 'cards', icon: 'cards', key: 'tileCards' },
-      { id: 'numbers', icon: 'num', key: 'tileNumbers' },
+      { id: 'g2', empty: true },
       { id: 'g1', empty: true },
       { id: 'intro',  icon: 'info',   key: 'tileGuide' },
       { id: 'report', icon: 'report', key: 'tileReport' }
@@ -1026,13 +1024,13 @@
       ...Array.from({ length: 6 }, (_, n) => ({ id: 'g' + (n + 5), empty: true }))
     ];
     const savedList = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-    const TILE_HEAD = { licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use' };
+    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use' };
     const tileHead = t => TILE_HEAD[t.id] || tileTitle(t);
     const tileTitle = t => {
       const g = o => (o && o.home) || {};
       return g(window.WELP_STRINGS)[t.key] ?? '';
     };
-    const TILE_AUDIO = { licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3' };
+    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3' };
     const SUB_ICON = { theory: 'theory', table: 'grid', practice: 'puzzle', pronunciation: 'mic' };
     const LESSONS = [
       { id: 'l001', dir: '001', title: '', sections: [], types: ['theory', 'table', 'pronunciation'], en: ['Alphabet Basics', 'Alphabet Table', 'Letter Pronunciation', 'Match Uppercase and Lowercase', 'Sort the Letters', 'Fill in the Missing Letters', 'Listen and Choose'] },
@@ -1134,10 +1132,10 @@
       });
     }
     const LICENCES = [
-      { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/']] },
+      { name: 'Open-Meteo', use: 'Weather data.', lic: 'CC BY 4.0, free for non-commercial use.', links: [['open-meteo.com', 'https://open-meteo.com/'], ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/']] },
       { name: 'flag-icons', use: 'Country flags (icons/flags/*.svg). By Panayiotis Lipiridis.', lic: 'MIT License.', links: [['Full text', 'licenses/flags-LICENSE.txt'], ['github.com/lipis/flag-icons', 'https://github.com/lipis/flag-icons']] },
       { name: 'Montserrat and Poppins', use: 'Fonts, stored in the fonts folder of this project.', lic: 'SIL Open Font License 1.1.', links: [['Full text: Montserrat', 'fonts/montserrat-OFL.txt'], ['Full text: Poppins', 'fonts/poppins-OFL.txt'], ['fonts.google.com', 'https://fonts.google.com/']] },
-      { name: 'Lucide', use: 'Some icon shapes: open book, headphones, keyboard, playing cards, tic-tac-toe, books, dictionary, weather icons, refresh arrows, palette, puzzle, focus frame, person with exclamation mark.', lic: 'ISC License.', note: 'Copyright (c) for Lucide contributors.', links: [['lucide.dev', 'https://lucide.dev/']] }
+      { name: 'Lucide', use: 'Some icon shapes.', lic: 'ISC License.', note: 'Copyright (c) 2026 Lucide Icons and Contributors.', links: [['Full text', 'licenses/lucide-LICENSE.txt'], ['lucide.dev', 'https://lucide.dev/']] }
     ];
     function loadLegal(cb) {
       const add = (src, done) => { const s = document.createElement('script'); s.src = src; s.onload = done; document.head.appendChild(s); };
@@ -1548,7 +1546,7 @@
         restoring = true; showContent(secTitle(l, v.i, v.k), v.i); restoring = false;
         showSection(l, v.k, endRestore);
       } else {
-        const tl = TILES.find(x => x.id === v.d);
+        const tl = TILES.find(x => x.id === v.d) || GUIDE_TILES.find(x => x.id === v.d);
         if (!tl) { endRestore(); return; }
         restoring = true; showContent(tileHead(tl), v.i, v.d); restoring = false; endRestore();
       }

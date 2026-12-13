@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Böcker",
     "tileDictation": "Diktamen",
     "tileDictionary": "Ordbok",
-    "tileNumbers": "Tal",
     "tilePronunciation": "Uttal",
     "pronIntro": "Valfri självkontroll av uttalet.",
     "pronStep1": "Välj ett uppspelningsläge och en modell.",

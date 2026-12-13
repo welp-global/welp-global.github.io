@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Bækur",
     "tileDictation": "Ritun eftir upplestri",
     "tileDictionary": "Orðabók",
-    "tileNumbers": "Tölur",
     "tilePronunciation": "Framburður",
     "pronIntro": "Valfrjáls prófun á eigin framburði.",
     "pronStep1": "Veldu spilunarham og fyrirmynd.",

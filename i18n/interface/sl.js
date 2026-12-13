@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Knjige",
     "tileDictation": "Narek",
     "tileDictionary": "Slovar",
-    "tileNumbers": "Števila",
     "tilePronunciation": "Izgovorjava",
     "pronIntro": "Neobvezno samopreverjanje izgovorjave.",
     "pronStep1": "Izberi način predvajanja in vzorec.",

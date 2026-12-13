@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Kitaplar",
     "tileDictation": "Dikte",
     "tileDictionary": "Sözlük",
-    "tileNumbers": "Sayılar",
     "tilePronunciation": "Telaffuz",
     "pronIntro": "İsteğe bağlı telaffuz öz değerlendirmesi.",
     "pronStep1": "Bir oynatma modu ve bir ses örneği seç.",

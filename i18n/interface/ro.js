@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Cărți",
     "tileDictation": "Dictare",
     "tileDictionary": "Dicționar",
-    "tileNumbers": "Numere",
     "tilePronunciation": "Pronunție",
     "pronIntro": "Autoverificare opțională a pronunției.",
     "pronStep1": "Alege un mod de redare și un model.",

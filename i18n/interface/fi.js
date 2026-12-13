@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Kirjat",
     "tileDictation": "Sanelu",
     "tileDictionary": "Sanakirja",
-    "tileNumbers": "Numerot",
     "tilePronunciation": "Ääntäminen",
     "pronIntro": "Valinnainen ääntämisen itsearviointi.",
     "pronStep1": "Valitse toistotila ja malli.",

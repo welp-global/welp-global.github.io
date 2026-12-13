@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Boeken",
     "tileDictation": "Dictee",
     "tileDictionary": "Woordenboek",
-    "tileNumbers": "Getallen",
     "tilePronunciation": "Uitspraak",
     "pronIntro": "Optionele zelfcontrole van je uitspraak.",
     "pronStep1": "Kies een afspeelmodus en een voorbeeld.",

@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Könyvek",
     "tileDictation": "Tollbamondás",
     "tileDictionary": "Szótár",
-    "tileNumbers": "Számok",
     "tilePronunciation": "Kiejtés",
     "pronIntro": "Opcionális kiejtés-önellenőrzés.",
     "pronStep1": "Válassz lejátszási módot és mintát.",

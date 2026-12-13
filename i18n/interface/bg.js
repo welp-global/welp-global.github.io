@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Книги",
     "tileDictation": "Диктовка",
     "tileDictionary": "Речник",
-    "tileNumbers": "Числа",
     "tilePronunciation": "Произношение",
     "pronIntro": "Незадължителна самопроверка на произношението.",
     "pronStep1": "Избери режим на възпроизвеждане и образец.",

@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Grāmatas",
     "tileDictation": "Diktāts",
     "tileDictionary": "Vārdnīca",
-    "tileNumbers": "Skaitļi",
     "tilePronunciation": "Izruna",
     "pronIntro": "Neobligāta izrunas pašpārbaude.",
     "pronStep1": "Izvēlies atskaņošanas režīmu un paraugu.",

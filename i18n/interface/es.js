@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Libros",
     "tileDictation": "Dictado",
     "tileDictionary": "Diccionario",
-    "tileNumbers": "Números",
     "tilePronunciation": "Pronunciación",
     "pronIntro": "Autoevaluación opcional de la pronunciación.",
     "pronStep1": "Elige un modo de reproducción y una muestra.",

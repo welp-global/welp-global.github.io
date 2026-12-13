@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Cudeschs",
     "tileDictation": "Dictat",
     "tileDictionary": "Dicziunari",
-    "tileNumbers": "Numers",
     "tilePronunciation": "Pronunzia",
     "pronIntro": "Autocontrolla facultativa da la pronunzia.",
     "pronStep1": "Tscherna in modus da reproducziun ed in model.",

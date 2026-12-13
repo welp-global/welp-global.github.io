@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "Raamatud",
     "tileDictation": "Dikteerimine",
     "tileDictionary": "Sõnastik",
-    "tileNumbers": "Numbrid",
     "tilePronunciation": "Hääldus",
     "pronIntro": "Valikuline häälduse enesekontroll.",
     "pronStep1": "Vali esitusrežiim ja näidis.",

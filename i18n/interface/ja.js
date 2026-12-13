@@ -50,7 +50,6 @@ window.WELP_STRINGS = {
     "tileBooks": "本",
     "tileDictation": "ディクテーション",
     "tileDictionary": "辞書",
-    "tileNumbers": "数字",
     "tilePronunciation": "発音",
     "pronIntro": "発音のセルフチェック（任意）",
     "pronStep1": "再生モードとお手本を選んでください。",
