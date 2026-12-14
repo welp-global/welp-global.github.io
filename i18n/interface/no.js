@@ -61,7 +61,7 @@ window.WELP_STRINGS = {
     "pronHintSR": "Modellen spilles av så snart du velger den, deretter opptaket ditt.",
     "pronHintSRS": "Modellen spilles av så snart du velger den, deretter opptaket ditt og så modellen igjen.",
     "pronHintRS": "Modellen spilles ikke av når du velger den. Etter opptaket hører du først deg selv, deretter modellen.",
-    "pronNoMic": "Mikrofonen er ikke tilgjengelig. Gi tilgang eller åpne siden via HTTPS.",
+    "pronNoMic": "Mikrofonen er ikke tilgjengelig. Gi tilgang eller åpne nettstedet via HTTPS.",
     "pronQuiet": "Ingenting ble hørt. Prøv igjen nærmere mikrofonen.",
     "pronMicCheck": "Det ble fortsatt ikke hørt noe. Sjekk at mikrofonen er koblet til, ikke er slått av og er valgt som inndataenhet i systemets lydinnstillinger.",
     "tileGames": "Spill",

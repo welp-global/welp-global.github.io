@@ -61,7 +61,7 @@ window.WELP_STRINGS = {
     "pronHintSR": "Het voorbeeld wordt direct na je keuze afgespeeld, daarna je opname.",
     "pronHintSRS": "Het voorbeeld wordt direct na je keuze afgespeeld, daarna je opname en dan nog een keer het voorbeeld.",
     "pronHintRS": "Het voorbeeld wordt niet afgespeeld wanneer je het kiest. Na het opnemen hoor je eerst jezelf en daarna het voorbeeld.",
-    "pronNoMic": "De microfoon is niet beschikbaar. Sta toegang toe of open de site via HTTPS.",
+    "pronNoMic": "De microfoon is niet beschikbaar. Sta toegang toe of open de website via HTTPS.",
     "pronQuiet": "Er was niets te horen. Probeer het opnieuw dichter bij de microfoon.",
     "pronMicCheck": "Er was nog steeds niets te horen. Controleer of je microfoon is aangesloten, niet is gedempt en is geselecteerd als invoerapparaat in de geluidsinstellingen van je systeem.",
     "tileGames": "Spellen",

@@ -11,5 +11,13 @@ window.WELP_LEGAL_LANGS = [
   { code: "fr", flag: "fr", name: "Français" },
   { code: "hr", flag: "hr", name: "Hrvatski" },
   { code: "hu", flag: "hu", name: "Magyar" },
+  { code: "is", flag: "is", name: "Íslenska" },
+  { code: "it", flag: "it", name: "Italiano" },
+  { code: "ja", flag: "jp", name: "日本語" },
+  { code: "ko", flag: "kr", name: "한국어" },
+  { code: "lt", flag: "lt", name: "Lietuvių" },
+  { code: "lv", flag: "lv", name: "Latviešu" },
+  { code: "nl", flag: "nl", name: "Nederlands" },
+  { code: "no", flag: "no", name: "Norsk" },
   { code: "uk", flag: "ua", name: "Українська" }
 ];
