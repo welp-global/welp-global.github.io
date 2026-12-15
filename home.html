@@ -1752,7 +1752,7 @@
       let html = '';
       for (let i = 0; i < 7; i++) {
         const dow = (weekStart + i) % 7;
-        const name = DATES ? cap(Array.from(DATES.days[(dow + 6) % 7])[0]) : cap(new Intl.DateTimeFormat(LANG.code, { weekday: 'narrow' }).format(new Date(2024, 0, 7 + dow)));
+        const name = DATES ? cap(Array.from(DATES.days[(dow + 6) % 7])[0] || '') : cap(new Intl.DateTimeFormat(LANG.code, { weekday: 'narrow' }).format(new Date(2024, 0, 7 + dow)));
         if (weekStart === 1 && dow === 0) html += `<button class="wd wd-btn" type="button" data-week="0" title="${h('weekSun')}">${name}</button>`;
         else if (weekStart === 0 && dow === 1) html += `<button class="wd wd-btn" type="button" data-week="1" title="${h('weekMon')}">${name}</button>`;
         else html += `<div class="wd">${name}</div>`;
@@ -2669,11 +2669,19 @@
     const themeDialog = document.getElementById('themes');
     const themeGrid = document.getElementById('theme-grid');
     function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'welp'; }
+    function syncThemeColor() {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const c = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      if (meta && c) meta.setAttribute('content', c);
+    }
     function applyTheme(id) {
       document.documentElement.setAttribute('data-theme', id);
       store('welp-theme', id);
+      syncThemeColor();
       renderThemeCards();
     }
+    syncThemeColor();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeColor);
     function renderThemeCards() {
       themeGrid.textContent = '';
       const coll = new Intl.Collator(LANG.code);
