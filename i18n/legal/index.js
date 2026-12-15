@@ -22,6 +22,7 @@ window.WELP_LEGAL_LANGS = [
   { code: "no", flag: "no", name: "Norsk" },
   { code: "pl", flag: "pl", name: "Polski" },
   { code: "pt", flag: "pt", name: "Português" },
+  { code: "rm", flag: "ch", name: "Rumantsch" },
   { code: "sq", flag: "al", name: "Shqip" },
   { code: "sr", flag: "rs", name: "Српски" },
   { code: "uk", flag: "ua", name: "Українська" }

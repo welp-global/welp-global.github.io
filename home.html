@@ -613,9 +613,21 @@
     .dock-on .set-dock { display: block; }
     .builder.docked { margin-top: 0; }
     .builder.docked .bcols { grid-template-columns: 1fr; }
-    .builder.docked .bcol, .builder.docked .bcol.run { min-height: 0; border: 1px solid var(--card-border); padding: 10px; }
+    .builder.docked .bcol, .builder.docked .bcol.run { min-height: 0; border: 0; padding: 0; background: transparent; overflow: visible; }
+    .builder.docked .bhead { padding: 8px 12px; line-height: normal; margin-bottom: 0; border-radius: 12px; background: var(--mark); color: var(--on-mark); font-size: 14px; font-weight: 600; }
+    .builder.docked .bname { color: inherit; font-weight: inherit; }
+    .builder.docked .bname::placeholder { color: inherit; opacity: 1; }
+    .bchip:not(.bghost) { position: relative; }
+    .bchip > svg.ico:not(.dn) { position: absolute; right: 8px; top: 50%; width: 22px; height: 22px; margin-top: -11px; pointer-events: none; }
+    .bchip > span { padding-right: 26px; }
+    .bchip svg.dn { display: none; }
+    .builder.docked .bchip svg.dn { display: block; position: absolute; left: -26px; top: 50%; width: 19px; height: 19px; margin-top: -9.5px; color: var(--mark); pointer-events: none; }
+    .builder.docked .bchip { line-height: normal; margin-left: 18px; padding: 8px 10px; background: var(--input-solid); font-weight: 500; }
+    .builder.docked .bchip.on { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); font-weight: 600; }
+    .builder.docked .bchip + .bchip { margin-top: -2px; }
+    :root[data-theme="contrast"] .builder.docked .bchip.on { background: color-mix(in srgb, var(--mark) 30%, #000); }
     .builder.docked .bname { pointer-events: none; }
-    .builder.docked .bcol:not(.run), .builder.docked .bslot, .builder.docked .bclr, .builder.docked .grip, .builder.docked .bchip .x, .builder.docked .xz { display: none; }
+    .builder.docked .bcol:not(.run), .builder.docked .bslot, .builder.docked .bclr, .builder.docked .grip { display: none; }
     .bcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; flex: 1 1 auto; min-height: 0; }
     .bcol { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 10px; min-height: 300px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: thin; }
     .bcol.over { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
@@ -625,23 +637,17 @@
     .bname { flex: 1; width: 100%; min-width: 0; font: inherit; font-weight: 700; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 3px 6px; margin-left: -6px; }
     .bname:hover { border-color: var(--card-border); }
     .bname:focus { outline: none; border-color: var(--mark); background: var(--card-bg); }
-    .bchip .grip { align-self: stretch; display: flex; align-items: center; justify-content: center; width: 26px; margin: -7px -6px -7px -10px; flex: none; opacity: .45; cursor: grab; touch-action: none; }
     .bhead .grip { display: flex; align-items: center; justify-content: center; width: 22px; align-self: stretch; flex: none; margin-left: -6px; opacity: .45; cursor: grab; touch-action: none; }
     .bclr { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid var(--card-border); background: var(--input-bg); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+    .bclr.hot { background: #d92d20; border-color: #d92d20; color: #fff; transform: scale(1.15); }
     .bclr:hover:not(.count) { background: color-mix(in srgb, var(--mark) 16%, var(--input-bg)); border-color: color-mix(in srgb, var(--mark) 55%, var(--card-border)); }
     .bclr svg { width: 16px; height: 16px; }
     .bclr.count { background: #d92d20; border-color: #d92d20; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
     .bclr.count:hover { filter: brightness(1.1); }
     .bhead .grip svg { width: 14px; height: 18px; pointer-events: none; }
-    .bchip .grip svg { width: 14px; height: 18px; pointer-events: none; }
-    .bchip .grip:hover { opacity: .9; }
     .bhead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
         .bchip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); font-size: 13px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none; }
     .dim { opacity: .35; }
-    .bchip svg { width: 16px; height: 16px; flex: none; }
-    .bchip .x { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -4px 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; font-size: 20px; line-height: 1; padding: 0; opacity: .65; }
-    .bchip .xz { align-self: stretch; display: flex; align-items: center; margin: -7px -10px -7px auto; padding: 0 12px; cursor: default; }
-    .bchip .x:hover { opacity: 1; background: rgba(128, 128, 128, .22); }
     @keyframes bfull { 0%, 100% { border-color: var(--mark); color: var(--link); } 50% { border-color: #d92d20; color: #d92d20; } }
     .bslot.full { animation: bfull .5s ease-in-out 3; }
     .bslot { border: 2px dashed var(--mark); border-radius: 10px; padding: 7px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; color: var(--link); }
@@ -652,7 +658,7 @@
     .lesson-wrap.bghost .lesson, .lesson-wrap.bghost .sub { box-shadow: 0 10px 24px rgba(0,0,0,.35); }
     @keyframes bblink { 0%, 100% { background: var(--card-bg); } 50% { background: color-mix(in srgb, var(--mark) 45%, var(--card-bg)); } }
     .bchip.blink { animation: bblink 1s ease-in-out 3; }
-    body.tablet-mode .bclr, body.tablet-mode .bhead .grip, body.tablet-mode .bchip .grip, body.tablet-mode .bchip .xz, body.tablet-mode .bslot { display: none; }
+    body.tablet-mode .bclr, body.tablet-mode .bhead .grip, body.tablet-mode .bslot { display: none; }
     @media (max-width: 860px) { .bcols { grid-template-columns: 1fr; } .bcol { min-height: 0; } }
     .lesson-wrap { flex: none; }
     .lesson { flex: none; }
@@ -669,6 +675,7 @@
     .sub:hover { filter: brightness(1.06); }
     .bchip.on { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); font-weight: 600; }
     :root[data-theme="contrast"] .bchip.on { background: color-mix(in srgb, var(--mark) 30%, #000); border: 2px solid #fff; }
+    :root .bchip.bghost.hot { background: #d92d20; border-color: #d92d20; color: #fff; }
     .sub.on { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); border-color: var(--card-border); font-weight: 600; }
     :root[data-theme="contrast"] .sub.on { background: color-mix(in srgb, var(--mark) 30%, #000); border: 2px solid #fff; }
 
@@ -718,7 +725,7 @@
       .col-main > .stage, .col-right > .panel:last-child > .lessons, .col-right > .panel:last-child > .set-dock { flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 40%, transparent) transparent; }
       .col-right > .panel:last-child { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
       .col-right > .panel:last-child > .lt-bar { flex: none; }
-      .col-right > .panel:last-child > .lessons { margin-left: -12px; padding-left: 12px; }
+      .col-right > .panel:last-child > .lessons, .col-right > .panel:last-child > .set-dock { margin-left: -12px; padding-left: 12px; }
       .col-right > .panel:last-child > .lessons, .col-right > .panel:last-child > .set-dock { scrollbar-width: none; }
       .col-right > .panel:last-child > .lessons::-webkit-scrollbar, .col-right > .panel:last-child > .set-dock::-webkit-scrollbar { display: none; }
       .ls-arr { display: grid; flex: none; place-items: center; align-self: center; width: 40px; height: 18px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; visibility: hidden; transition: color .15s, background .15s; }
@@ -1451,6 +1458,13 @@
         if (done && !has) sb.insertAdjacentHTML('beforeend', '<svg class="ico dn"><use href="#i-thumb"/></svg>');
         else if (!done && has) has.remove();
       });
+      document.querySelectorAll('#builder .bchip').forEach(c => {
+        const it = userSets[c.dataset.set] && userSets[c.dataset.set].items[c.dataset.idx];
+        const l = it && LESSONS[it[0]], done = !!(l && d[l.id + ':' + it[1]]);
+        const has = c.querySelector('svg.dn');
+        if (done && !has) c.insertAdjacentHTML('beforeend', '<svg class="ico dn"><use href="#i-thumb"/></svg>');
+        else if (!done && has) has.remove();
+      });
     }
     window.addEventListener('welp-done', refreshDone);
     {
@@ -1846,10 +1860,8 @@
         const c = document.createElement('div');
         c.className = 'bchip';
         c.dataset.set = n; c.dataset.idx = idx;
-        c.innerHTML = GRIP + `<svg class="ico"><use href="#i-${ico(it)}"/></svg>`;
-        c.firstChild.title = h('builderMoveLesson');
+        c.innerHTML = `<svg class="ico"><use href="#i-${ico(it)}"/></svg>`;
         const t = document.createElement('span'); t.textContent = ttl(it); c.appendChild(t);
-        const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.title = h('builderRemove'); x.dataset.rm = n + ':' + idx; const xz = document.createElement('span'); xz.className = 'xz'; xz.appendChild(x); c.appendChild(xz);
         return c;
       }
       function render() {
@@ -1876,6 +1888,7 @@
           cols.appendChild(col);
         });
         markChips();
+        refreshDone();
       }
       function run(n, idx) {
         const it = userSets[n].items[idx];
@@ -1914,9 +1927,6 @@
           save(); render();
           return;
         }
-        const rm = e.target.closest('[data-rm]');
-        if (rm) { const [n, idx] = rm.dataset.rm.split(':').map(Number); const gone = userSets[n].items.splice(idx, 1)[0]; if (setLast[n] && gone && gone[0] === setLast[n][0] && gone[1] === setLast[n][1]) rememberPos(n, null); save(); render(); return; }
-        if (e.target.closest('.xz')) return;
         const c = e.target.closest('.bchip');
         if (c) { run(Number(c.dataset.set), Number(c.dataset.idx)); return; }
         const bc = e.target.closest('.bcol');
@@ -1931,7 +1941,15 @@
       });
       lessonsEl.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
       const target = (x, y) => [...root.querySelectorAll('.bcol')].find(c => { const r = c.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
-      function clearMarks() { root.querySelectorAll('.bline').forEach(x => x.remove()); root.querySelectorAll('.bcol.over').forEach(x => x.classList.remove('over')); }
+      function clearMarks() { root.querySelectorAll('.bline').forEach(x => x.remove()); root.querySelectorAll('.bcol.over').forEach(x => x.classList.remove('over')); root.querySelectorAll('.bclr.hot').forEach(x => x.classList.remove('hot')); }
+      function trashAt(x, y) {
+        if (!d.el.classList.contains('bchip')) return null;
+        const b = root.querySelector('.bcol[data-set="' + d.el.dataset.set + '"] .bclr');
+        if (!b || b.style.visibility === 'hidden') return null;
+        const r = b.getBoundingClientRect();
+        const k = d.trash ? 1.6 : 1;
+        return x >= r.left - 60 * k && x <= r.right + 16 * k && y >= r.top - 16 * k && y <= r.bottom + 8 * k ? b : null;
+      }
       function begin() {
         d.on = true;
         const r = d.el.getBoundingClientRect();
@@ -1965,6 +1983,10 @@
         if (d.colDrag) { follow(x, y); return; }
         d.g.style.left = (x - d.ox) + 'px'; d.g.style.top = (y - d.oy) + 'px';
         clearMarks();
+        d.trash = false;
+        const tb = trashAt(x, y);
+        d.g.classList.toggle('hot', !!tb);
+        if (tb) { tb.classList.add('hot'); d.trash = true; d.col = null; return; }
         const col = target(x, y);
         d.col = col;
         if (!col) return;
@@ -2007,11 +2029,17 @@
         d.g.remove(); clearMarks(); d.src.classList.remove('dim');
         const fromSet = el.dataset.set !== undefined ? Number(el.dataset.set) : null;
         const fromIdx = fromSet !== null ? Number(el.dataset.idx) : -1;
+        if (d.trash && fromSet !== null) {
+          const gone = userSets[fromSet].items.splice(fromIdx, 1)[0];
+          if (setLast[fromSet] && gone && gone[0] === setLast[fromSet][0] && gone[1] === setLast[fromSet][1]) rememberPos(fromSet, null);
+          save();
+          return;
+        }
         let items;
         if (fromSet !== null) items = [userSets[fromSet].items[fromIdx]];
         else if (el.classList.contains('sub')) items = [[Number(el.dataset.i), Number(el.dataset.k)]];
         else items = LESSONS[Number(el.dataset.i)].sections.map((_, k) => [Number(el.dataset.i), k]);
-        if (fromSet !== null && (!col || Number(col.dataset.set) === fromSet)) userSets[fromSet].items.splice(fromIdx, 1);
+        if (fromSet !== null && col && Number(col.dataset.set) === fromSet) userSets[fromSet].items.splice(fromIdx, 1);
         if (col) {
           const have = userSets[Number(col.dataset.set)].items;
           const add = items.filter(it => !have.some(o => o[0] === it[0] && o[1] === it[1]));
@@ -2031,8 +2059,8 @@
       root.addEventListener('contextmenu', e => { if (e.target.closest('.bchip')) e.preventDefault(); });
       lessonsEl.addEventListener('contextmenu', e => { if (e.target.closest('.lesson, .sub')) e.preventDefault(); });
       root.addEventListener('pointerdown', e => {
-        if (root.classList.contains('docked') || !e.target.closest('.grip')) return;
-        const c = e.target.closest('.bchip') || e.target.closest('.bhead') && e.target.closest('.bcol');
+        if (root.classList.contains('docked')) return;
+        const c = e.target.closest('.bchip') || (e.target.closest('.bhead .grip') ? e.target.closest('.bcol') : null);
         if (c) down(e, c);
       });
       lessonsEl.addEventListener('pointerdown', e => {
