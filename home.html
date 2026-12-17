@@ -622,7 +622,7 @@
     .bchip > span { padding-right: 26px; }
     .bchip svg.dn { display: none; }
     .builder.docked .bchip svg.dn { display: block; position: absolute; left: -26px; top: 50%; width: 19px; height: 19px; margin-top: -9.5px; color: var(--mark); pointer-events: none; }
-    .builder.docked .bchip { line-height: normal; margin-left: 18px; padding: 8px 10px; background: var(--input-solid); font-weight: 500; }
+    .builder.docked .bchip { line-height: normal; margin-left: 18px; background: var(--input-solid); font-weight: 500; }
     .builder.docked .bchip.on { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); font-weight: 600; }
     .builder.docked .bchip + .bchip { margin-top: -2px; }
     :root[data-theme="contrast"] .builder.docked .bchip.on { background: color-mix(in srgb, var(--mark) 30%, #000); }
@@ -647,7 +647,7 @@
     .bclr.count:hover { filter: brightness(1.1); }
     .bhead .grip svg { width: 14px; height: 18px; pointer-events: none; }
     .bhead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
-        .bchip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); font-size: 13px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none; }
+        .bchip { display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); font-size: 13px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none; }
     .dim { opacity: .35; }
     @keyframes bfull { 0%, 100% { border-color: var(--mark); color: var(--link); } 50% { border-color: #d92d20; color: #d92d20; } }
     .bslot.full { animation: bfull .5s ease-in-out 3; }
@@ -663,7 +663,8 @@
     @media (max-width: 860px) { .bcols { grid-template-columns: 1fr; } .bcol { min-height: 0; } }
     .lesson-wrap { flex: none; }
     .lesson { flex: none; }
-    .sub { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--sb); color: inherit; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .sub { display: flex; align-items: center; gap: 8px; text-align: left; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--card-border); background: var(--sb); color: inherit; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+    @media (pointer: coarse) { .sub, .bchip { padding-top: 8px; padding-bottom: 8px; } }
         .tile.empty { cursor: default; }
     .sub .bgart { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
     .sub .bgart svg.ico { position: absolute; right: 8px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--mark); }
