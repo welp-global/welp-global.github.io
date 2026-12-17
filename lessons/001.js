@@ -296,13 +296,6 @@
     '.lc .sx-b.bad{background:color-mix(in srgb,#e5484d 28%,var(--input-bg))}' +
     '.lc .sx-b.off{opacity:.35;pointer-events:none}' +
     '@container (max-width:740px){.lc .sx-b{width:68px;height:68px;font-size:28px;border-radius:34px}.lc-opts{gap:10px}.fg-grid{grid-template-columns:max-content;gap:14px}.fg-row{gap:6px}.fg-k,.fg .mx-d{width:46px;height:46px}.fg-k,.fg .mx-c,.fg .sx-b{font-size:19px}.fg .sx-b{width:46px;height:46px;border-radius:23px}.mx-d{width:56px;height:56px}.mx-c{font-size:24px}.sx-boxes{flex-direction:column;align-items:stretch;gap:10px}.sx-in{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}.sx-pool{gap:8px}.sx-b{width:56px;height:56px;font-size:24px;border-radius:28px}}';
-  var SX_EN = {
-    intro: 'Sort the letters into groups: vowels and consonants. Drag each letter into the right container.',
-    done: 'All letters sorted!',
-    mistakes: 'Mistakes: {n}',
-    perfect: 'No mistakes at all!',
-    again: 'Try again'
-  };
   var SX_KEY = 'welp-sort-l001';
   var SX_G = ['Vowels', 'Consonants'];
   function mkx(tag, cls, text) {
@@ -329,29 +322,8 @@
     document.head.appendChild(sc);
   }
   var FG_KEY = 'welp-fill-l001';
-  var FG_EN = {
-    intro: 'Some letters of the alphabet are missing. Drag each missing letter to its place.',
-    done: 'All letters are in place!',
-    mistakes: 'Mistakes: {n}',
-    perfect: 'No mistakes at all!',
-    again: 'Try again'
-  };
   var LC_KEY = 'welp-listen-l001';
-  var LC_EN = {
-    intro: 'Listen to the letter and choose it on the screen. Press the speaker to hear it again.',
-    done: 'All letters recognised!',
-    mistakes: 'Mistakes: {n}',
-    perfect: 'No mistakes at all!',
-    again: 'Try again'
-  };
   var MX_KEY = 'welp-match-l001';
-  var MX_EN = {
-    intro: 'Match each uppercase letter with its lowercase pair. Drag the lowercase letter under the right capital.',
-    done: 'All pairs matched!',
-    mistakes: 'Mistakes: {n}',
-    perfect: 'No mistakes at all!',
-    again: 'Try again'
-  };
   function sxStyle() {
     if (document.getElementById('l001-sx-style')) return;
     var st = document.createElement('style');
@@ -366,7 +338,7 @@
     el.textContent = '';
     var ro = null;
     var L = (window.WELP_LESSONS && window.WELP_LESSONS.l001 && window.WELP_LESSONS.l001.sort) || {};
-    var S = function (k) { return L[k] || SX_EN[k]; };
+    var S = function (k) { return L[k] || ''; };
     var intro = document.createElement('p');
     intro.className = 'sec-intro';
     intro.textContent = S('intro');
@@ -556,7 +528,7 @@
     el.textContent = '';
     var mk = mkx, ro = null;
     var L = (window.WELP_LESSONS && window.WELP_LESSONS.l001 && window.WELP_LESSONS.l001.match) || {};
-    var S = function (k) { return L[k] || MX_EN[k]; };
+    var S = function (k) { return L[k] || ''; };
     var intro = mk('p', 'sec-intro', S('intro'));
     var box = mk('div', 'sx');
     el.appendChild(intro);
@@ -714,7 +686,7 @@
     el.textContent = '';
     var mk = mkx, ro = null;
     var L = (window.WELP_LESSONS && window.WELP_LESSONS.l001 && window.WELP_LESSONS.l001.fill) || {};
-    var S = function (k) { return L[k] || FG_EN[k]; };
+    var S = function (k) { return L[k] || ''; };
     var intro = mk('p', 'sec-intro', S('intro'));
     var box = mk('div', 'sx fg');
     el.appendChild(intro);
@@ -917,7 +889,7 @@
     el.textContent = '';
     var mk = mkx;
     var L = (window.WELP_LESSONS && window.WELP_LESSONS.l001 && window.WELP_LESSONS.l001.listen) || {};
-    var S = function (k) { return L[k] || LC_EN[k]; };
+    var S = function (k) { return L[k] || ''; };
     var ALPHA = D.map(function (r) { return r[0]; });
     var cur = null, started = false, N = 10, COUNTS = [4, 4, 5, 5, 6, 7, 8, 8, 9, 10];
     var SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w w2" d="M18 6.5a8 8 0 0 1 0 11"/></svg>';

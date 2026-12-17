@@ -11,6 +11,34 @@ window.WELP_LESSONS.l001 = {
     'Listen and Choose'
   ],
   tableIntro: 'Get to know the English alphabet. Tap any letter to hear its correct pronunciation. Use the buttons below to practise the letters in groups and to test yourself. Listen and repeat out loud!',
+  sort: {
+    intro: 'Sort the letters into groups: vowels and consonants. Drag each letter into the right container.',
+    done: 'All letters sorted!',
+    mistakes: 'Mistakes: {n}',
+    perfect: 'No mistakes at all!',
+    again: 'Try again'
+  },
+  match: {
+    intro: 'Match each uppercase letter with its lowercase pair. Drag the lowercase letter under the right capital.',
+    done: 'All pairs matched!',
+    mistakes: 'Mistakes: {n}',
+    perfect: 'No mistakes at all!',
+    again: 'Try again'
+  },
+  fill: {
+    intro: 'Some letters of the alphabet are missing. Drag each missing letter to its place.',
+    done: 'All letters are in place!',
+    mistakes: 'Mistakes: {n}',
+    perfect: 'No mistakes at all!',
+    again: 'Try again'
+  },
+  listen: {
+    intro: 'Listen to the letter and choose it on the screen. Press the speaker to hear it again.',
+    done: 'All letters recognised!',
+    mistakes: 'Mistakes: {n}',
+    perfect: 'No mistakes at all!',
+    again: 'Try again'
+  },
   basics: [
     ['p', 'The English alphabet has **26 letters**:'],
     ['p', '{=A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z}'],
