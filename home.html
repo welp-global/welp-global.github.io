@@ -639,7 +639,8 @@
     .bname:focus { outline: none; border-color: var(--mark); background: var(--card-bg); }
     .bhead .grip { display: flex; align-items: center; justify-content: center; width: 22px; align-self: stretch; flex: none; margin-left: -6px; opacity: .45; cursor: grab; touch-action: none; }
     .bclr { flex: none; width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid var(--card-border); background: var(--input-bg); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
-    .bclr.hot { background: #d92d20; border-color: #d92d20; color: #fff; transform: scale(1.15); }
+    body.dnd, body.dnd * { cursor: grabbing !important; }
+    .bclr.hot, .bclr.hot:hover:not(.count) { background: #d92d20; border-color: #d92d20; color: #fff; transform: scale(1.15); }
     .bclr:hover:not(.count) { background: color-mix(in srgb, var(--mark) 16%, var(--input-bg)); border-color: color-mix(in srgb, var(--mark) 55%, var(--card-border)); }
     .bclr svg { width: 16px; height: 16px; }
     .bclr.count { background: #d92d20; border-color: #d92d20; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1952,6 +1953,7 @@
       }
       function begin() {
         d.on = true;
+        document.body.classList.add('dnd');
         const r = d.el.getBoundingClientRect();
         if (d.colDrag) { d.ox = d.x - r.left; d.oy = d.y - r.top; d.el.classList.add('dragging'); return; }
         d.src = d.el.classList.contains('lesson') ? d.el.parentNode : d.el;
@@ -2082,6 +2084,7 @@
       });
       window.addEventListener('touchmove', e => { if (d && d.on) e.preventDefault(); }, { passive: false });
       function end() {
+        document.body.classList.remove('dnd');
         if (!d) return;
         clearTimeout(d.timer);
         if (d.on) { finish(); suppress = true; setTimeout(() => { suppress = false; }, 0); render(); if (d.dup) blinkItems(d.dup.n, d.dup.items, null); if (d.full !== null) flashFull(d.full); }

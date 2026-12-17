@@ -23,7 +23,12 @@ window.WELP_LEGAL_LANGS = [
   { code: "pl", flag: "pl", name: "Polski" },
   { code: "pt", flag: "pt", name: "Português" },
   { code: "rm", flag: "ch", name: "Rumantsch" },
+  { code: "ro", flag: "ro", name: "Română" },
+  { code: "sk", flag: "sk", name: "Slovenčina" },
+  { code: "sl", flag: "si", name: "Slovenščina" },
   { code: "sq", flag: "al", name: "Shqip" },
   { code: "sr", flag: "rs", name: "Српски" },
+  { code: "sv", flag: "se", name: "Svenska" },
+  { code: "tr", flag: "tr", name: "Türkçe" },
   { code: "uk", flag: "ua", name: "Українська" }
 ];
