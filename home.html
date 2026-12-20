@@ -370,6 +370,7 @@
     .report-form { display: grid; gap: 10px; text-align: left; max-width: 520px; }
     .report-form label { font-weight: 600; }
     .report-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+    .report-kinds button { flex: 1 1 auto; text-align: center; }
     .report-kinds button, .report-send {
       font: inherit; color: var(--text); background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 7px 12px; cursor: pointer;
     }
@@ -1151,7 +1152,7 @@
         const hh = k => ((window.WELP_STRINGS && window.WELP_STRINGS.home) || {})[k] || '';
         const form = document.createElement('div'); form.className = 'report-form';
         const mk = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-        const kinds = [['reportKindLesson', 'Lesson'], ['reportKindPractice', 'Exercises or games'], ['reportKindSound', 'Sound'], ['reportKindMic', 'Microphone'], ['reportKindTranslation', 'Translation mistake'], ['reportKindSave', 'Saving progress'], ['reportKindUi', 'Interface'], ['reportKindNotes', 'Notes'], ['reportKindWish', 'Suggestion'], ['reportKindOther', 'Something else']];
+        const kinds = [['reportKindMaterial', 'Learning material'], ['reportKindSound', 'Sound'], ['reportKindMic', 'Microphone'], ['reportKindTranslation', 'Translation mistake'], ['reportKindUi', 'Interface'], ['reportKindNotes', 'Notes'], ['reportKindSave', 'Saving progress'], ['reportKindOther', 'Other']];
         let kind = '';
         const kindBox = mk('div', '', 'report-kinds');
         kinds.forEach(k => {
@@ -1427,7 +1428,7 @@
       curSection = k;
       updateNav();
       { const li = LESSONS.indexOf(l); if (activeSet === null) { markSub(li, k); setHl(li, k); } else rememberPos(activeSet, [li, k]); }
-      contentTitle.dataset.a = `audio/titles/${LESSONS.indexOf(l) + 1}.${k + 1}.mp3`;
+      contentTitle.dataset.a = `audio/titles/${String(LESSONS.indexOf(l) + 1).padStart(3, '0')}.${String(k + 1).padStart(2, '0')}.mp3`;
       contentTitle.classList.add('has-audio');
       const run =() => { const v = window.WELP_VIEWS && window.WELP_VIEWS[l.id] && window.WELP_VIEWS[l.id][k]; if (v) v(contentBody); if (done) done(); };
       if (window.WELP_VIEWS && window.WELP_VIEWS[l.id]) { run(); return; }
@@ -2100,8 +2101,14 @@
         }
         save();
       }
+      function clearGhosts() {
+        document.querySelectorAll('.bghost').forEach(g => g.remove());
+        document.querySelectorAll('.dim').forEach(x => x.classList.remove('dim'));
+        document.body.classList.remove('dnd');
+      }
       function down(e, el) {
         if (e.button > 0) return;
+        if (d) { clearTimeout(d.timer); if (d.colDrag) d.el.classList.remove('dragging'); clearGhosts(); d = null; }
         const grip = !!e.target.closest('.grip');
         d = { el, x: e.clientX, y: e.clientY, on: false, col: null, dup: null, full: null, at: 0, grip, timer: null, colDrag: el.classList.contains('bcol') };
         if (e.pointerType !== 'mouse' && !grip) d.timer = setTimeout(() => { if (d && !d.on) { begin(); move(d.x, d.y); } }, 350);
@@ -2137,9 +2144,12 @@
         clearTimeout(d.timer);
         if (d.on) { finish(); suppress = true; setTimeout(() => { suppress = false; }, 0); render(); if (d.dup) blinkItems(d.dup.n, d.dup.items, null); if (d.full !== null) flashFull(d.full); }
         d = null;
+        clearGhosts();
       }
       window.addEventListener('pointerup', end);
       window.addEventListener('pointercancel', end);
+      window.addEventListener('blur', end);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) end(); });
       render();
     })();
 

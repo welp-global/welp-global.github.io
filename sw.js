@@ -62,9 +62,18 @@ function ranged(request, hit) {
   });
 }
 
-function cacheFirst(request) {
+const refreshed = new Set();
+
+function refresh(event, url) {
+  if (refreshed.has(url)) return;
+  refreshed.add(url);
+  event.waitUntil(fetch(url, { cache: 'no-cache' }).then(response => store(new Request(url), response)).catch(() => refreshed.delete(url)));
+}
+
+function cacheFirst(event) {
+  const request = event.request;
   return caches.match(request).then(hit => {
-    if (hit) return ranged(request, hit);
+    if (hit) { refresh(event, request.url); return ranged(request, hit); }
     return fetch(request).then(response => store(request, response));
   });
 }
@@ -82,8 +91,8 @@ self.addEventListener('fetch', event => {
     return;
   }
   if (request.headers.has('range')) {
-    event.respondWith(caches.match(request.url).then(hit => hit ? ranged(request, hit) : fetch(request)));
+    event.respondWith(caches.match(request.url).then(hit => { if (hit) { refresh(event, request.url); return ranged(request, hit); } return fetch(request); }));
     return;
   }
-  event.respondWith(cacheFirst(request));
+  event.respondWith(cacheFirst(event));
 });

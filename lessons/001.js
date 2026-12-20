@@ -65,7 +65,7 @@
       into.appendChild(e);
     });
   }
-  var audio = null, active = null, seq = null;
+  var audio = null, active = null, seq = null, actx = null, src = null, abuf = {};
   var warm = {}, queue = [], busy = 0;
   function pump() {
     while (busy < 2 && queue.length) {
@@ -77,7 +77,6 @@
     urls.forEach(function (u) { if (!warm[u]) { warm[u] = 1; queue.push(u); } });
     setTimeout(pump, 800);
   }
-  preload([1, 2, 3, 4, 5, 6, 7].map(function (n) { return 'audio/titles/1.' + n + '.mp3'; }));
   var ICON = {
     shuffle: '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
     eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
@@ -92,7 +91,22 @@
     }
     return a;
   }
+  function unlock() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!actx) actx = new C();
+    if (actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function loadBuf(url) {
+    if (abuf[url]) return abuf[url];
+    abuf[url] = fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+      return new Promise(function (ok, no) { unlock().decodeAudioData(b, ok, no); });
+    }).catch(function () { abuf[url] = null; return null; });
+    return abuf[url];
+  }
   function stopSeq() {
+    if (src) { src.onended = null; try { src.stop(); } catch (e) {} src = null; }
     if (!seq) return;
     clearTimeout(seq.t);
     seq.chip.classList.remove('on');
@@ -105,6 +119,7 @@
     stopSeq();
     if (same) return;
     var s = seq = { chip: chip, t: 0 }, i = 0;
+    unlock();
     chip.classList.add('on');
     s.t = setTimeout(step, lead ? 0 : 1000);
     function step() {
@@ -119,11 +134,24 @@
       };
       var go = function () {
         if (seq !== s) return;
-        var a = new Audio(BASE + c.f);
-        audio = a;
-        a.onended = next;
-        a.onerror = next;
-        a.play().catch(next);
+        var url = BASE + c.f;
+        loadBuf(url).then(function (b) {
+          if (seq !== s) return;
+          if (!b || !actx) {
+            var a = new Audio(url);
+            audio = a;
+            a.onended = next;
+            a.onerror = next;
+            a.play().catch(next);
+            return;
+          }
+          var n = actx.createBufferSource();
+          n.buffer = b;
+          n.connect(actx.destination);
+          n.onended = next;
+          src = n;
+          n.start();
+        });
       };
       c.b.classList.add('playing');
       active = c.b;
@@ -1012,5 +1040,7 @@
     document.head.appendChild(sc);
   }
   window.WELP_VIEWS = window.WELP_VIEWS || {};
-  window.WELP_VIEWS.l001 = [basics, table, pronunciation, matchPairs, sortLetters, fillGaps, listenChoose];
+  var VIEWS = [basics, table, pronunciation, matchPairs, sortLetters, fillGaps, listenChoose];
+  window.WELP_VIEWS.l001 = VIEWS;
+  preload(VIEWS.map(function (v, i) { return 'audio/titles/001.' + String(i + 1).padStart(2, '0') + '.mp3'; }));
 })();
