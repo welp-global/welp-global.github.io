@@ -1151,7 +1151,7 @@
         const hh = k => ((window.WELP_STRINGS && window.WELP_STRINGS.home) || {})[k] || '';
         const form = document.createElement('div'); form.className = 'report-form';
         const mk = (tag, text, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-        const kinds = [['reportKindLesson', 'Lesson'], ['reportKindSound', 'Sound or microphone'], ['reportKindSave', 'Saving progress'], ['reportKindOther', 'Something else']];
+        const kinds = [['reportKindLesson', 'Lesson'], ['reportKindPractice', 'Exercises or games'], ['reportKindSound', 'Sound'], ['reportKindMic', 'Microphone'], ['reportKindTranslation', 'Translation mistake'], ['reportKindSave', 'Saving progress'], ['reportKindUi', 'Interface'], ['reportKindNotes', 'Notes'], ['reportKindWish', 'Suggestion'], ['reportKindOther', 'Something else']];
         let kind = '';
         const kindBox = mk('div', '', 'report-kinds');
         kinds.forEach(k => {
@@ -1173,7 +1173,7 @@
           const body = (kind ? kind + '\n\n' : '') + txt + '\n\n---\n' + tech;
           location.href = 'mailto:welp-global@tuta.io?subject=' + encodeURIComponent('WELP! bug report' + (kind ? ': ' + kind : '')) + '&body=' + encodeURIComponent(body);
         });
-        form.append(mk('label', hh('reportDoing') || 'What were you doing?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending.', 'report-note'));
+        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending.', 'report-note'));
         contentBody.appendChild(form);
       }
       else contentBody.textContent = 'The content of this section will appear here.';
