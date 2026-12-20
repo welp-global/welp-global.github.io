@@ -1174,7 +1174,7 @@
           const body = (kind ? kind + '\n\n' : '') + txt + '\n\n---\n' + tech;
           location.href = 'mailto:welp-global@tuta.io?subject=' + encodeURIComponent('WELP! bug report' + (kind ? ': ' + kind : '')) + '&body=' + encodeURIComponent(body);
         });
-        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending.', 'report-note'));
+        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.', 'report-note'));
         contentBody.appendChild(form);
       }
       else contentBody.textContent = 'The content of this section will appear here.';
