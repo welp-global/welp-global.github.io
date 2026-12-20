@@ -1049,13 +1049,13 @@
       ...Array.from({ length: 6 }, (_, n) => ({ id: 'g' + (n + 5), empty: true }))
     ];
     const savedList = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use' };
+    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use', report: 'Bug report' };
     const tileHead = t => TILE_HEAD[t.id] || tileTitle(t);
     const tileTitle = t => {
       const g = o => (o && o.home) || {};
       return g(window.WELP_STRINGS)[t.key] ?? '';
     };
-    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3' };
+    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3', report: 'audio/tiles/bug-report.mp3' };
     const SUB_ICON = { theory: 'theory', table: 'grid', practice: 'puzzle', pronunciation: 'mic' };
     const LESSONS = [
       { id: 'l001', dir: '001', title: '', sections: [], types: ['theory', 'table', 'pronunciation'], en: ['Alphabet Basics', 'Alphabet Table', 'Letter Pronunciation', 'Match Uppercase and Lowercase', 'Sort the Letters', 'Fill in the Missing Letters', 'Listen and Choose'] },
