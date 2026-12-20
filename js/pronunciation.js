@@ -30,7 +30,7 @@
     if (cache[url]) return cache[url];
     cache[url] = fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
       return new Promise(function (ok, no) { ac().decodeAudioData(b, ok, no); });
-    });
+    }).catch(function () { return { fb: url }; });
     return cache[url];
   }
   var playing = null, seqT = 0;
@@ -41,6 +41,12 @@
   function play(b, done, g) {
     if (!b) return;
     stopAll();
+    if (b.fb) {
+      var el = new Audio(b.fb), h = { onended: null, stop: function () { el.pause(); } };
+      el.onended = function () { if (playing === h) { playing = null; if (done) done(); } };
+      playing = h; el.play().catch(function () {});
+      return;
+    }
     var c = ac(), n = c.createBufferSource(), wait = Math.max(0, 0.3 - (performance.now() - warmAt) / 1000);
     var gn = c.createGain(); gn.gain.value = g || 1;
     n.buffer = b; n.connect(gn); gn.connect(c.destination);

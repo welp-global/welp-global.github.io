@@ -77,7 +77,7 @@
     urls.forEach(function (u) { if (!warm[u]) { warm[u] = 1; queue.push(u); } });
     setTimeout(pump, 800);
   }
-  preload([1, 2, 3, 4, 5, 6].map(function (n) { return 'audio/lessons/001/1.' + n + '.mp3'; }));
+  preload([1, 2, 3, 4, 5, 6].map(function (n) { return 'audio/titles/1.' + n + '.mp3'; }));
   var ICON = {
     shuffle: '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
     eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',

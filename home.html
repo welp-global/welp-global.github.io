@@ -634,6 +634,7 @@
     .bcol { background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px; min-height: 300px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; scrollbar-width: thin; }
     .bcol.over { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
     .bcol.run { border: 2px solid var(--mark); padding: 13px; }
+    .builder.moving-over .bcol.run:not(.over) { border: 1px solid var(--card-border); padding: 14px; }
     .bcol, .bslot, .lesson, .sub { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .bcol .bname { user-select: text; -webkit-user-select: text; }
     .bname { flex: 1; width: 100%; min-width: 0; font: inherit; font-weight: 700; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 3px 6px; margin-left: -6px; }
@@ -1384,7 +1385,7 @@
       curSection = k;
       updateNav();
       { const li = LESSONS.indexOf(l); if (activeSet === null) { markSub(li, k); setHl(li, k); } else rememberPos(activeSet, [li, k]); }
-      contentTitle.dataset.a = `audio/lessons/${l.dir}/${LESSONS.indexOf(l) + 1}.${k + 1}.mp3`;
+      contentTitle.dataset.a = `audio/titles/${LESSONS.indexOf(l) + 1}.${k + 1}.mp3`;
       contentTitle.classList.add('has-audio');
       const run =() => { const v = window.WELP_VIEWS && window.WELP_VIEWS[l.id] && window.WELP_VIEWS[l.id][k]; if (v) v(contentBody); if (done) done(); };
       if (window.WELP_VIEWS && window.WELP_VIEWS[l.id]) { run(); return; }
@@ -1945,7 +1946,7 @@
       });
       lessonsEl.addEventListener('click', e => { if (suppress) { e.stopPropagation(); e.preventDefault(); } }, true);
       const target = (x, y) => [...root.querySelectorAll('.bcol')].find(c => { const r = c.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
-      function clearMarks() { root.querySelectorAll('.bline').forEach(x => x.remove()); root.querySelectorAll('.bcol.over').forEach(x => x.classList.remove('over')); root.querySelectorAll('.bclr.hot').forEach(x => x.classList.remove('hot')); }
+      function clearMarks() { root.classList.remove('moving-over'); root.querySelectorAll('.bline').forEach(x => x.remove()); root.querySelectorAll('.bcol.over').forEach(x => x.classList.remove('over')); root.querySelectorAll('.bclr.hot').forEach(x => x.classList.remove('hot')); }
       function trashAt(x, y) {
         if (!d.el.classList.contains('bchip')) return null;
         const b = root.querySelector('.bcol[data-set="' + d.el.dataset.set + '"] .bclr');
@@ -1992,10 +1993,11 @@
         const tb = trashAt(x, y);
         d.g.classList.toggle('hot', !!tb);
         if (tb) { tb.classList.add('hot'); d.trash = true; d.col = null; return; }
-        const col = target(x, y);
+        let col = target(x, y);
+        if (col && d.el.dataset.set !== undefined && col.dataset.set !== d.el.dataset.set) col = null;
         d.col = col;
         if (!col) return;
-        if (col !== d.el.closest('.bcol')) col.classList.add('over');
+        if (col !== d.el.closest('.bcol')) { col.classList.add('over'); root.classList.add('moving-over'); }
         const chips = [...col.querySelectorAll('.bchip:not(.dim)')];
         let at = chips.length;
         for (let n = 0; n < chips.length; n++) { const r = chips[n].getBoundingClientRect(); if (y < r.top + r.height / 2) { at = n; break; } }
@@ -2052,6 +2054,7 @@
           if (have.length + add.length > MAX_SET) d.full = Number(col.dataset.set);
           else have.splice(Math.min(d.at, have.length), 0, ...add);
           if (dup.length) d.dup = { n: Number(col.dataset.set), items: dup };
+          activeSet = Number(col.dataset.set); store('welp-run', String(activeSet));
         }
         save();
       }
