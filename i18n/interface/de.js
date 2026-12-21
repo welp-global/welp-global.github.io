@@ -77,7 +77,7 @@ window.WELP_STRINGS = {
     "reportKindSound": "Ton",
     "reportKindMic": "Mikrofon",
     "reportKindTranslation": "Übersetzungsfehler",
-    "reportKindSave": "Speichern des Fortschritts",
+    "reportKindSave": "Fortschritt speichern",
     "reportKindUi": "Benutzeroberfläche",
     "reportKindNotes": "Notizen",
     "reportKindOther": "Sonstiges",
