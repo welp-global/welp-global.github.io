@@ -19,8 +19,8 @@ window.WELP_LESSONS.l001 = {
     again: 'Bandyk dar kartą'
   },
   match: {
-    intro: 'Suporuok kiekvieną didžiąją raidę su jos mažąja pora. Nutempk mažąją raidę po tinkama didžiąja raide.',
-    done: 'Visos poros surastos!',
+    intro: 'Suporuok kiekvieną didžiąją raidę su atitinkama mažąja raide. Nutempk mažąją raidę po tinkama didžiąja raide.',
+    done: 'Visos poros sudarytos!',
     mistakes: 'Klaidų: {n}',
     perfect: 'Nė vienos klaidos!',
     again: 'Bandyk dar kartą'

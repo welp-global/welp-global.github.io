@@ -57,7 +57,7 @@ window.WELP_LESSONS.l001 = {
     ['ul', [
       'De **apostrof (’)** wordt gebruikt om samentrekkingen aan te geven (~don’t~).',
       'Het **koppelteken (-)** verbindt woorden of woorddelen in samengestelde woorden (~well-known~).',
-      '**Ampersand (&)** is een teken dat het voegwoord (~and~) vervangt. Vroeger werd het zelfs gezien als de 27e letter van het alfabet.'
+      'De **ampersand (&)** is een teken dat het voegwoord (~and~) vervangt. Vroeger werd het zelfs gezien als de 27e letter van het alfabet.'
     ]]
   ]
 };

@@ -10,10 +10,10 @@ window.WELP_LESSONS.l001 = {
     'Egészítsd ki a hiányzó betűket',
     'Hallgasd és válassz'
   ],
-  tableIntro: 'Ismerkedj meg az angol ábécével. Koppints bármelyik betűre, és meghallod a helyes kiejtését. Az alábbi gombokkal gyakorold a betűket csoportonként, és tesztelheted magad is. Hallgasd és ismételd hangosan!',
+  tableIntro: 'Ismerkedj meg az angol ábécével. Koppints bármelyik betűre, és meghallod a helyes kiejtését. Az alábbi gombokkal gyakorold a betűket csoportonként, és teszteld magad is. Hallgasd és ismételd hangosan!',
   sort: {
     intro: 'Rendezd a betűket csoportokba: magánhangzók és mássalhangzók. Húzd mindegyik betűt a megfelelő csoportba.',
-    done: 'Minden betű rendezve van!',
+    done: 'Minden betű a megfelelő csoportba került!',
     mistakes: 'Hibák: {n}',
     perfect: 'Egyetlen hiba nélkül!',
     again: 'Próbáld újra'

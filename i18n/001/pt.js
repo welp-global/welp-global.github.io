@@ -6,14 +6,14 @@ window.WELP_LESSONS.l001 = {
     'Tabela do alfabeto',
     'Pronúncia das letras',
     'Combina maiúsculas e minúsculas',
-    'Ordena as letras',
+    'Classifica as letras',
     'Completa as letras em falta',
     'Ouve e escolhe'
   ],
   tableIntro: 'Conhece o alfabeto inglês. Toca numa letra para ouvires a pronúncia certa. Usa os botões abaixo para praticares as letras por grupos e testares os teus conhecimentos. Ouve e repete em voz alta!',
   sort: {
-    intro: 'Ordena as letras em grupos: vogais e consoantes. Arrasta cada letra para o grupo certo.',
-    done: 'Todas as letras estão ordenadas!',
+    intro: 'Classifica as letras em grupos: vogais e consoantes. Arrasta cada letra para o grupo certo.',
+    done: 'Todas as letras estão classificadas!',
     mistakes: 'Erros: {n}',
     perfect: 'Sem qualquer erro!',
     again: 'Tenta outra vez'
@@ -56,7 +56,7 @@ window.WELP_LESSONS.l001 = {
     ['h', 'Sinais importantes'],
     ['ul', [
       'O **apóstrofo (’)** usa-se para marcar contrações (~don’t~).',
-      'O **hífen (-)** liga palavras ou partes de palavras em palavras compostas (~well-known~).',
+      'O **hífen (-)** liga palavras ou partes de palavras para formar palavras compostas (~well-known~).',
       'O **e comercial (&)** é um sinal que substitui a conjunção (~and~). Antigamente, chegou a ser considerado a 27.ª letra do alfabeto.'
     ]]
   ]

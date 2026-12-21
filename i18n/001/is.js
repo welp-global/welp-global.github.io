@@ -5,7 +5,7 @@ window.WELP_LESSONS.l001 = {
     'Grunnatriði stafrófsins',
     'Stafrófstafla',
     'Framburður bókstafa',
-    'Pörðu saman há- og lágstafi',
+    'Paraðu saman há- og lágstafi',
     'Flokkaðu stafina',
     'Fylltu inn stafina sem vantar',
     'Hlustaðu og veldu'
@@ -15,28 +15,28 @@ window.WELP_LESSONS.l001 = {
     intro: 'Flokkaðu stafina í hópa: sérhljóða og samhljóða. Dragðu hvern staf í réttan hóp.',
     done: 'Allir stafir eru flokkaðir!',
     mistakes: 'Villur: {n}',
-    perfect: 'Engin villa!',
+    perfect: 'Engar villur!',
     again: 'Reyndu aftur'
   },
   match: {
-    intro: 'Finndu litla stafinn sem passar við hvern stóran staf. Dragðu litla stafinn undir réttan stóran staf.',
+    intro: 'Finndu lágstafinn sem passar við hvern hástaf. Dragðu lágstafinn undir réttan hástaf.',
     done: 'Öll pör fundin!',
     mistakes: 'Villur: {n}',
-    perfect: 'Engin villa!',
+    perfect: 'Engar villur!',
     again: 'Reyndu aftur'
   },
   fill: {
     intro: 'Í stafrófinu vantar nokkra stafi. Dragðu hvern staf sem vantar á sinn stað.',
     done: 'Allir stafir eru á sínum stað!',
     mistakes: 'Villur: {n}',
-    perfect: 'Engin villa!',
+    perfect: 'Engar villur!',
     again: 'Reyndu aftur'
   },
   listen: {
     intro: 'Hlustaðu á stafinn og veldu hann á skjánum. Ýttu á hátalarann til að heyra hann aftur.',
-    done: 'Allir stafir þekktir!',
+    done: 'Þú þekktir alla stafina!',
     mistakes: 'Villur: {n}',
-    perfect: 'Engin villa!',
+    perfect: 'Engar villur!',
     again: 'Reyndu aftur'
   },
   basics: [

@@ -6,7 +6,7 @@ window.WELP_LESSONS.l001 = {
     'Tabuľka abecedy',
     'Výslovnosť písmen',
     'Spáruj veľké a malé písmená',
-    'Zoraď písmená',
+    'Roztrieď písmená',
     'Doplň chýbajúce písmená',
     'Počúvaj a vyber'
   ],

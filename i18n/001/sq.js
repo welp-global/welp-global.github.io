@@ -33,7 +33,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Provo sërish'
   },
   listen: {
-    intro: 'Dëgjo shkronjën dhe zgjidhe në ekran. Kliko altoparlantin për ta dëgjuar sërish.',
+    intro: 'Dëgjo shkronjën dhe zgjidhe në ekran. Shtyp altoparlantin për ta dëgjuar sërish.',
     done: 'Të gjitha shkronjat u njohën!',
     mistakes: 'Gabime: {n}',
     perfect: 'Pa asnjë gabim!',

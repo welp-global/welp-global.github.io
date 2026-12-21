@@ -2,18 +2,18 @@ window.WELP_LESSONS = window.WELP_LESSONS || {};
 window.WELP_LESSONS.l001 = {
   title: 'Lezione 1. L’alfabeto',
   sections: [
-    'Le basi dell\'alfabeto',
-    'Tabella dell\'alfabeto',
+    'Le basi dell’alfabeto',
+    'Tabella dell’alfabeto',
     'Pronuncia delle lettere',
     'Abbina maiuscole e minuscole',
-    'Ordina le lettere',
-    'Completa le lettere mancanti',
+    'Classifica le lettere',
+    'Inserisci le lettere mancanti',
     'Ascolta e scegli'
   ],
-  tableIntro: 'Conosci l’alfabeto inglese. Tocca una lettera qualsiasi per ascoltarne la pronuncia corretta. Usa i pulsanti qui sotto per esercitarti sulle lettere a gruppi e per metterti alla prova. Ascolta e ripeti ad alta voce!',
+  tableIntro: 'Conosci l’alfabeto inglese. Tocca una lettera qualsiasi per ascoltarne la pronuncia corretta. Usa i pulsanti qui sotto per esercitarti con le lettere divise in gruppi e per metterti alla prova. Ascolta e ripeti ad alta voce!',
   sort: {
     intro: 'Dividi le lettere in gruppi: vocali e consonanti. Trascina ogni lettera nel gruppo giusto.',
-    done: 'Tutte le lettere sono ordinate!',
+    done: 'Tutte le lettere sono state classificate!',
     mistakes: 'Errori: {n}',
     perfect: 'Nessun errore!',
     again: 'Riprova'

@@ -19,7 +19,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Prøv igjen'
   },
   match: {
-    intro: 'Koble hver store bokstav med den tilhørende lille bokstaven. Dra den lille bokstaven under riktig stor bokstav.',
+    intro: 'Koble hver stor bokstav med den tilhørende lille bokstaven. Dra den lille bokstaven under riktig stor bokstav.',
     done: 'Alle parene er koblet sammen!',
     mistakes: 'Feil: {n}',
     perfect: 'Ingen feil i det hele tatt!',
