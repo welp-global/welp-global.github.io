@@ -2,8 +2,8 @@ window.WELP_LESSONS = window.WELP_LESSONS || {};
 window.WELP_LESSONS.l001 = {
   title: 'Leçon 1. L’alphabet',
   sections: [
-    'Les bases de l\'alphabet',
-    'Tableau de l\'alphabet',
+    'Les bases de l’alphabet',
+    'Tableau de l’alphabet',
     'Prononciation des lettres',
     'Associe majuscules et minuscules',
     'Trie les lettres',
@@ -19,7 +19,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Réessaie'
   },
   match: {
-    intro: 'Trouve pour chaque lettre majuscule sa paire en minuscule. Fais glisser la minuscule sous la bonne majuscule.',
+    intro: 'Trouve la minuscule correspondant à chaque majuscule. Fais glisser la minuscule sous la bonne majuscule.',
     done: 'Toutes les paires sont trouvées !',
     mistakes: 'Erreurs : {n}',
     perfect: 'Aucune erreur !',

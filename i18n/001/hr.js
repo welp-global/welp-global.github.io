@@ -19,7 +19,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Pokušaj ponovno'
   },
   match: {
-    intro: 'Pronađi za svako veliko slovo njegov mali par. Povuci malo slovo ispod pravog velikog.',
+    intro: 'Pronađi odgovarajuće malo slovo za svako veliko slovo. Povuci malo slovo ispod odgovarajućeg velikog slova.',
     done: 'Svi su parovi pronađeni!',
     mistakes: 'Pogreške: {n}',
     perfect: 'Bez ijedne pogreške!',

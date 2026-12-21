@@ -20,7 +20,7 @@ window.WELP_LESSONS.l001 = {
   },
   match: {
     intro: 'Yhdistä jokainen iso kirjain sitä vastaavaan pieneen kirjaimeen. Vedä pieni kirjain oikean ison kirjaimen alle.',
-    done: 'Kaikki parit löytyivät!',
+    done: 'Kaikki parit on yhdistetty!',
     mistakes: 'Virheitä: {n}',
     perfect: 'Ei yhtään virhettä!',
     again: 'Yritä uudelleen'

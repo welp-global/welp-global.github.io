@@ -19,7 +19,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Intentar de nuevo'
   },
   match: {
-    intro: 'Encuentra la pareja en minúscula de cada letra mayúscula. Arrastra la minúscula debajo de la mayúscula correcta.',
+    intro: 'Encuentra la minúscula correspondiente a cada letra mayúscula. Arrastra la minúscula debajo de la mayúscula correcta.',
     done: '¡Todas las parejas encontradas!',
     mistakes: 'Errores: {n}',
     perfect: '¡Sin ningún error!',

@@ -7,7 +7,7 @@ window.WELP_LESSONS.l001 = {
     'Tähtede hääldus',
     'Seo suur- ja väiketähed',
     'Sorteeri tähed',
-    'Täida puuduvad tähed',
+    'Lisa puuduvad tähed',
     'Kuula ja vali'
   ],
   tableIntro: 'Tutvu inglise tähestikuga. Puuduta suvalist tähte, et kuulda selle õiget hääldust. Kasuta allolevaid nuppe, et harjutada tähti rühmade kaupa ja ennast proovile panna. Kuula ja korda valjusti!',
@@ -19,7 +19,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Proovi uuesti'
   },
   match: {
-    intro: 'Leia igale suurtähele selle väiketähe paar. Lohista väiketäht õige suurtähe alla.',
+    intro: 'Leia igale suurtähele vastav väiketäht. Lohista väiketäht õige suurtähe alla.',
     done: 'Kõik paarid on leitud!',
     mistakes: 'Vigu: {n}',
     perfect: 'Ainsatki viga pole!',
@@ -33,7 +33,7 @@ window.WELP_LESSONS.l001 = {
     again: 'Proovi uuesti'
   },
   listen: {
-    intro: 'Kuula tähte ja vali see ekraanilt. Puuduta kõlarit, et seda uuesti kuulata.',
+    intro: 'Kuula tähte ja vali see ekraanilt. Puuduta kõlarit, et tähte uuesti kuulda.',
     done: 'Kõik tähed on ära tuntud!',
     mistakes: 'Vigu: {n}',
     perfect: 'Ainsatki viga pole!',
