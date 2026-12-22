@@ -9,7 +9,8 @@ const CORE = [
   'icon-512.png',
   'apple-touch-icon.png',
   'fonts/fonts.css',
-  'i18n/interface/en.js'
+  'i18n/interface/en.js',
+  'js/dictation.js'
 ];
 
 self.addEventListener('install', event => {

@@ -779,6 +779,62 @@
     .sec-intro ol { padding-left: 22px; }
     @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 currentColor; opacity: .45; } 100% { box-shadow: 0 0 0 24px currentColor; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
+    .dz { max-width: 680px; margin: 0 auto; }
+    .dz [hidden] { display: none !important; }
+    .dz button { font: inherit; color: inherit; cursor: pointer; }
+    .dz button:disabled { opacity: .35; cursor: default; }
+    .dz-i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .dz-side { display: flex; flex-direction: column; gap: 8px; }
+    .dz-levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+    .dz-level, .dz-lesson { font: inherit; color: var(--text); border: 1px solid var(--card-border); background: var(--input-bg); cursor: pointer; font-weight: 600; }
+    .dz-level { height: 36px; padding: 0; border-radius: 9px; font-size: 13px; }
+    .dz-level[aria-pressed="true"] { background: color-mix(in srgb, var(--mark) 30%, var(--input-bg)); border-color: var(--mark); color: var(--link); }
+    .dz-lesson { flex: none; width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px; font-size: 14px; }
+    .dz-lesson[aria-current="true"] { background: var(--mark); color: var(--on-mark); border-color: transparent; }
+    .dz-lesson:disabled { opacity: .5; cursor: default; }
+    .dz-count { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .dz-field { padding: 2px; border-radius: 18px; background: var(--card-border); }
+    .dz-field textarea { display: block; width: 100%; box-sizing: border-box; resize: none; font: inherit; font-size: 18px; color: inherit; background: var(--card-bg); border: 0; border-radius: 16px; padding: 14px 16px; outline: none; }
+    .dz-field:focus-within { background: var(--mark); }
+    .dz-field.dz-right { background: var(--mark); }
+    .dz-pad { position: relative; width: 224px; height: 224px; margin: 18px auto 0; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--shadow); }
+    .dz .dz-k { position: absolute; width: 56px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: none; border: 0; padding: 0; }
+    .dz .dz-k span { font-size: 11px; }
+    .dz .dz-up { left: 83px; top: 2px; }
+    .dz .dz-down { left: 83px; bottom: 2px; }
+    .dz .dz-left { left: 2px; top: 85px; }
+    .dz .dz-right.dz-k { right: 2px; top: 85px; }
+    .dz .dz-play { position: absolute; left: 53px; top: 53px; width: 116px; height: 116px; padding: 0; border: 0; background: none; color: var(--on-mark); }
+    .dz-play > span { position: absolute; inset: 12px; border-radius: 50%; background: var(--mark); display: grid; place-items: center; }
+    .dz-play > span .dz-i { width: 36px; height: 36px; }
+    .dz-play.dz-on > span { animation: dz-breathe 1.8s ease-in-out infinite; }
+    @keyframes dz-breathe { 50% { transform: scale(1.07); } }
+    .dz-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .dz-ring circle { fill: none; stroke: var(--card-border); stroke-width: 4; }
+    .dz-ring .dz-prog { stroke: var(--mark); stroke-linecap: round; stroke-dasharray: 339; stroke-dashoffset: 339; }
+    .dz-soft { display: flex; justify-content: space-between; width: 260px; margin: -34px auto 0; }
+    .dz .dz-sk { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-border); position: relative; }
+    .dz-panel { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .dz .dz-line { display: flex; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
+    .dz-line b, .dz-line small { display: block; }
+    .dz-line small { color: var(--muted); }
+    .dz-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    .dz-actions .dz-actions { margin: 0; }
+    .dz .dz-go, .dz .dz-alt { min-width: 110px; padding: 12px 18px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; }
+    .dz .dz-go { background: var(--mark); color: var(--on-mark); font-weight: 600; }
+    .dz .dz-k { color: var(--mark); }
+    .dz .dz-sk[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 40%, transparent); }
+    .dz .dz-sk, .dz .dz-alt { background: var(--mark); color: var(--on-mark); border-color: transparent; }
+    .dz-result { text-align: center; }
+    .dz-answer { font-size: 20px; margin: 10px 0 4px; }
+    .dz-answer mark { background: none; color: var(--link); font-weight: 700; }
+    .dz-tr { color: var(--muted); margin: 0; }
+    .dz.dz-typing .dz-pad { display: flex; justify-content: center; align-items: center; gap: 14px; width: auto; height: auto; margin-top: 10px; border-radius: 999px; padding: 2px 8px; }
+    .dz.dz-typing .dz-k, .dz.dz-typing .dz-play { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
+    .dz.dz-typing .dz-play { width: 64px; height: 64px; }
+    .dz.dz-typing .dz-play > span { inset: 7px; }
+    .dz.dz-typing .dz-soft { display: none; }
+    @media (prefers-reduced-motion: reduce) { .dz-play.dz-on > span { animation: none; } }
   </style>
 </head>
 <body>
@@ -991,6 +1047,7 @@
       ['001'].forEach(function (d) { document.write('<script src="i18n/' + d + '/' + code + '.js"><\/script>'); });
     })();
   </script>
+  <script src="js/dictation.js"></script>
   <script>
     const welpSound = (() => {
       const live = new Set();
@@ -1042,20 +1099,20 @@
       { id: 'report', icon: 'report', key: 'tileReport' }
     ];
     const GUIDE_TILES = [
-      { id: 'terms', icon: 'list', key: 'tileTerms' },
       { id: 'privacy', icon: 'shield', key: 'tilePrivacy' },
+      { id: 'terms', icon: 'list', key: 'tileTerms' },
       { id: 'licences', icon: 'licence', key: 'tileLicences' },
       { id: 'credits', icon: 'heart', key: 'tileCredits' },
       ...Array.from({ length: 6 }, (_, n) => ({ id: 'g' + (n + 5), empty: true }))
     ];
     const savedList = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use', report: 'Bug report' };
+    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use', report: 'Bug report', dictation: 'Dictation' };
     const tileHead = t => TILE_HEAD[t.id] || tileTitle(t);
     const tileTitle = t => {
       const g = o => (o && o.home) || {};
       return g(window.WELP_STRINGS)[t.key] ?? '';
     };
-    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3', report: 'audio/tiles/bug-report.mp3' };
+    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3', report: 'audio/tiles/bug-report.mp3', dictation: 'audio/tiles/dictation.mp3' };
     const SUB_ICON = { theory: 'theory', table: 'grid', practice: 'puzzle', pronunciation: 'mic' };
     const LESSONS = [
       { id: 'l001', dir: '001', title: '', sections: [], types: ['theory', 'table', 'pronunciation'], en: ['Alphabet Basics', 'Alphabet Table', 'Letter Pronunciation', 'Match Uppercase and Lowercase', 'Sort the Letters', 'Fill in the Missing Letters', 'Listen and Choose'] },
@@ -1101,7 +1158,7 @@
     function saveView(v) { store('welp-view', JSON.stringify(v)); }
     let curTile = null;
     function showContent(title, lessonIndex, tileId) {
-      welpSound.stop(); welpSound.idle(false);
+      welpSound.stop(); welpSound.idle(false); window.welpDictation?.stop();
       const ui = lessonIndex;
       curTile = tileId || null;
       const keepList = lessonIndex < 0 || activeSet !== null;
@@ -1167,16 +1224,39 @@
         const ta = mk('textarea'); ta.id = 'report-text'; ta.maxLength = 1000; ta.placeholder = hh('reportHint') || 'Describe it in a sentence or two';
         const lab = mk('label', hh('reportWhat') || 'What happened?'); lab.htmlFor = 'report-text';
         const send = mk('button', hh('reportSend') || 'Send report', 'report-send'); send.type = 'button';
+        let sent = false, away = false, draft = null;
+        const restore = mk('button', hh('reportRestore') || 'Restore text', 'report-send'); restore.type = 'button'; restore.hidden = true;
+        restore.addEventListener('click', () => {
+          ta.value = draft.text; kind = draft.kind; restore.hidden = true;
+          kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.textContent === kind)));
+        });
+        const watch = e => {
+          if (!form.isConnected) { ['blur', 'focus'].forEach(n => removeEventListener(n, watch)); document.removeEventListener('visibilitychange', watch); return; }
+          if (!sent) return;
+          if (e.type === 'blur' || document.hidden) { away = true; return; }
+          if (!away) return;
+          sent = away = false;
+          draft = { text: ta.value, kind };
+          ta.value = ''; kind = ''; restore.hidden = false;
+          kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        };
+        ['blur', 'focus'].forEach(n => addEventListener(n, watch));
+        document.addEventListener('visibilitychange', watch);
         send.addEventListener('click', () => {
           const txt = ta.value.trim();
           if (!txt) { ta.focus(); return; }
           const tech = ['Language: ' + LANG.code, 'Page: ' + (contentTitle.textContent || ''), 'Screen: ' + screen.width + 'x' + screen.height, 'Browser: ' + navigator.userAgent].join('\n');
           const body = (kind ? kind + '\n\n' : '') + txt + '\n\n---\n' + tech;
-          location.href = 'mailto:welp-global@tuta.io?subject=' + encodeURIComponent('WELP! bug report' + (kind ? ': ' + kind : '')) + '&body=' + encodeURIComponent(body);
+          sent = true; restore.hidden = true;
+          const mail = document.createElement('a');
+          mail.href = 'mailto:welp-global@tuta.io?subject=' + encodeURIComponent('WELP! bug report' + (kind ? ': ' + kind : '')) + '&body=' + encodeURIComponent(body);
+          if (!document.body.classList.contains('tablet-mode') && !(window.matchMedia && matchMedia('(pointer: coarse)').matches)) { mail.target = '_blank'; mail.rel = 'noopener'; }
+          mail.click();
         });
-        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.', 'report-note'));
+        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, restore, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.', 'report-note'));
         contentBody.appendChild(form);
       }
+      else if (tileId === 'dictation') window.welpDictation?.open(contentBody);
       else contentBody.textContent = 'The content of this section will appear here.';
       viewMenu.hidden = true;
       viewContent.hidden = false;
@@ -1211,7 +1291,7 @@
       showContent(tileHead(t), -1, t.id);
     }
     function showMenu() {
-      welpSound.stop(); welpSound.idle(true);
+      welpSound.stop(); welpSound.idle(true); window.welpDictation?.stop();
       store('welp-view', '');
       curLesson = -1; curSection = -1;
       viewContent.hidden = true;
@@ -1239,9 +1319,9 @@
       if (activeSet !== null) cnt.textContent = idx < 0 ? '' : (idx + 1) + '/' + ps.length;
       else cnt.textContent = cl && cl.sections && cl.sections.length && curSection >= 0 ? (curSection + 1) + '/' + cl.sections.length : '';
     }
-    let docked = false, shownDock = false, flipping = false;
+    let docked = '', shownDock = '', flipping = false;
     function syncDock() {
-      const want = !viewContent.hidden && activeSet !== null && curLesson >= 0;
+      const want = !viewContent.hidden && curTile === 'dictation' ? 'dict' : !viewContent.hidden && activeSet !== null && curLesson >= 0 ? 'set' : '';
       if (want === docked) return;
       docked = want;
       if (flipping) return;
@@ -1249,10 +1329,12 @@
       const apply = () => {
         shownDock = docked;
         const b = document.getElementById('builder');
-        panel.classList.toggle('dock-on', docked);
-        b.classList.toggle('docked', docked);
-        b.querySelectorAll('.bname').forEach(i => { i.readOnly = docked; i.tabIndex = docked ? -1 : 0; });
-        (docked ? document.getElementById('set-dock') : viewMenu).appendChild(b);
+        const set = docked === 'set', dock = document.getElementById('set-dock'), side = window.welpDictation?.side;
+        panel.classList.toggle('dock-on', !!docked);
+        b.classList.toggle('docked', set);
+        b.querySelectorAll('.bname').forEach(i => { i.readOnly = set; i.tabIndex = set ? -1 : 0; });
+        (set ? dock : viewMenu).appendChild(b);
+        if (side) { if (docked === 'dict') dock.appendChild(side); else side.remove(); }
       };
       if (restoring || !panel.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { apply(); return; }
       flipping = true;
@@ -1680,7 +1762,7 @@
         p.innerHTML = '<b>Weather is unavailable.</b> Site administrator, please check <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.';
         daysEl.appendChild(p);
       }
-      const geo = q => get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${LANG.code}&format=json`).then(j => j.results || []);
+      const geo = (q, n = 5) => get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=${n}&language=${LANG.code}&format=json`).then(j => j.results || []);
       function saveCity(c) { city = c; store('welp-city', JSON.stringify(c)); input.value = c.name; loadForecast(); }
       function todayStr(z) {
         try { return new Intl.DateTimeFormat('en-CA', { timeZone: z || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return new Date().toLocaleDateString('en-CA'); }
@@ -1780,7 +1862,12 @@
         let tz = '';
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
         const nm = tz.split('/').pop().replace(/_/g, ' ');
-        if (nm && nm !== 'UTC') geo(nm).then(l => { if (l[0]) saveCity({ name: l[0].name, lat: l[0].latitude, lon: l[0].longitude, cc: l[0].country_code || '' }); }).catch(weatherDown);
+        if (nm && nm !== 'UTC') geo(nm, 20).then(l => {
+          const same = z => ({ 'Europe/Kiev': 'Europe/Kyiv', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Saigon': 'Asia/Ho_Chi_Minh' })[z] || z;
+          const local = l.filter(x => same(x.timezone) === same(tz));
+          const m = (local.length ? local : l).sort((a, b) => (b.population || 0) - (a.population || 0))[0];
+          if (m && !city) saveCity({ name: m.name, lat: m.latitude, lon: m.longitude, cc: m.country_code || '' });
+        }).catch(weatherDown);
       }
     })();
 
@@ -2793,7 +2880,7 @@
     document.getElementById('theme-btn').addEventListener('click', () => { renderThemeCards(); themeDialog.showModal(); });
     document.getElementById('themes-close').addEventListener('click', () => themeDialog.close());
     (function () {
-      const KEYS = ['welp-city', 'welp-marks', 'welp-weekstart', 'welp-note', 'welp-tiles', 'welp-guide', 'welp-sets', 'welp-set-last', 'welp-run', 'welp-timer-presets', 'welp-timer-v2', 'welp-last', 'welp-open', 'welp-view', 'welp-theme', 'welp-done', 'welp-hour12', 'welp-ext', 'welp-tablet', 'welp-lang'];
+      const KEYS = ['welp-city', 'welp-marks', 'welp-weekstart', 'welp-note', 'welp-tiles', 'welp-guide', 'welp-sets', 'welp-set-last', 'welp-run', 'welp-timer-presets', 'welp-timer-v2', 'welp-last', 'welp-open', 'welp-view', 'welp-theme', 'welp-dict', 'welp-done', 'welp-hour12', 'welp-ext', 'welp-tablet', 'welp-lang'];
       const btn = document.getElementById('data-btn'), menu = document.getElementById('data-menu'), file = document.getElementById('data-file');
       let pending = null, pendingAt = '';
       btn.title = h('dataBtn');
