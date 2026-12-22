@@ -20,7 +20,7 @@ window.WELP_LESSONS.l001 = {
   },
   match: {
     intro: 'Para ihop varje stor bokstav med motsvarande liten bokstav. Dra den lilla bokstaven under rätt stor bokstav.',
-    done: 'Alla par är ihopparade!',
+    done: 'Alla par har matchats!',
     mistakes: 'Fel: {n}',
     perfect: 'Inga fel alls!',
     again: 'Försök igen'
@@ -34,7 +34,7 @@ window.WELP_LESSONS.l001 = {
   },
   listen: {
     intro: 'Lyssna på bokstaven och välj den på skärmen. Tryck på högtalaren för att höra den igen.',
-    done: 'Alla bokstäver är igenkända!',
+    done: 'Alla bokstäver har identifierats!',
     mistakes: 'Fel: {n}',
     perfect: 'Inga fel alls!',
     again: 'Försök igen'

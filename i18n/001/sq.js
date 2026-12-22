@@ -57,7 +57,7 @@ window.WELP_LESSONS.l001 = {
     ['ul', [
       '**Apostrofi (’)** përdoret për të shënuar forma të shkurtuara (~don’t~).',
       '**Viza lidhëse (-)** bashkon fjalë ose pjesë fjalësh në fjalë të përbëra (~well-known~).',
-      '**Ampersandi (&)** është një simbol që zëvendëson lidhëzën (~and~). Dikur është numëruar edhe si shkronja e 27-të e alfabetit.'
+      '**Ampersandi (&)** është një simbol që zëvendëson lidhëzën (~and~). Dikur numërohej edhe si shkronja e 27-të e alfabetit.'
     ]]
   ]
 };
