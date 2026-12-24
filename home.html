@@ -230,7 +230,7 @@
     :root[data-theme="metal"] .lang-btn { border-color: rgba(0, 0, 0, 0.28); }
     :root[data-theme="contrast"] .lang-btn { border-width: 2px; color: var(--link); }
     .lang-btn:hover { filter: none; }
-    .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible, .tab:focus-visible,
+    .icon-btn:focus-visible, .tile:focus-visible, .lesson:focus-visible,
     .cal-nav button:focus-visible, .theme-card:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     .icon-btn svg { width: 22px; height: 22px; }
     .tm-mini { display: none; position: relative; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28); background: none; color: var(--head-text); font: inherit; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; place-items: center; -webkit-tap-highlight-color: transparent; }
@@ -375,6 +375,7 @@
       font: inherit; color: var(--text); background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 7px 12px; cursor: pointer;
     }
     .report-kinds button[aria-pressed="true"] { background: color-mix(in srgb, var(--mark) 22%, var(--input-bg)); border-color: var(--mark); }
+    .report-kinds.need button { border-color: var(--mark); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mark) 45%, transparent); }
     .report-kinds button:hover, .report-send:hover { border-color: color-mix(in srgb, var(--mark) 55%, var(--card-border)); }
     .report-kinds button:focus-visible, .report-send:focus-visible, .report-form textarea:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
     .report-form textarea { font: inherit; color: var(--text); background: var(--input-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; min-height: 110px; resize: vertical; }
@@ -783,58 +784,40 @@
     .dz [hidden] { display: none !important; }
     .dz button { font: inherit; color: inherit; cursor: pointer; }
     .dz button:disabled { opacity: .35; cursor: default; }
-    .dz-i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .dz-i { width: 22px; height: 22px; flex: none; }
     .dz-side { display: flex; flex-direction: column; gap: 8px; }
-    .dz-levels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+    .dz-side.guide-side { gap: 4px; }
+    .dz-levels { --lt: 34px; display: flex; gap: 8px; gap: round(down, calc((100% - 6 * var(--lt)) / 5), 1px); height: var(--lt); margin-bottom: 4px; flex: none; }
+    @media (pointer: coarse) { .dz-levels { --lt: 38px; } }
     .dz-level, .dz-lesson { font: inherit; color: var(--text); border: 1px solid var(--card-border); background: var(--input-bg); cursor: pointer; font-weight: 600; }
-    .dz-level { height: 36px; padding: 0; border-radius: 9px; font-size: 13px; }
+    .dz-level { width: var(--lt); height: var(--lt); padding: 0; border-radius: 9px; font-size: 13px; }
     .dz-level[aria-pressed="true"] { background: color-mix(in srgb, var(--mark) 30%, var(--input-bg)); border-color: var(--mark); color: var(--link); }
     .dz-lesson { flex: none; width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px; font-size: 14px; }
     .dz-lesson[aria-current="true"] { background: var(--mark); color: var(--on-mark); border-color: transparent; }
     .dz-lesson:disabled { opacity: .5; cursor: default; }
     .dz-count { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
     .dz-field { padding: 2px; border-radius: 18px; background: var(--card-border); }
-    .dz-field textarea { display: block; width: 100%; box-sizing: border-box; resize: none; font: inherit; font-size: 18px; color: inherit; background: var(--card-bg); border: 0; border-radius: 16px; padding: 14px 16px; outline: none; }
-    .dz-field:focus-within { background: var(--mark); }
-    .dz-field.dz-right { background: var(--mark); }
-    .dz-pad { position: relative; width: 224px; height: 224px; margin: 18px auto 0; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--card-border); box-shadow: var(--shadow); }
-    .dz .dz-k { position: absolute; width: 56px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: none; border: 0; padding: 0; }
-    .dz .dz-k span { font-size: 11px; }
-    .dz .dz-up { left: 83px; top: 2px; }
-    .dz .dz-down { left: 83px; bottom: 2px; }
-    .dz .dz-left { left: 2px; top: 85px; }
-    .dz .dz-right.dz-k { right: 2px; top: 85px; }
-    .dz .dz-play { position: absolute; left: 53px; top: 53px; width: 116px; height: 116px; padding: 0; border: 0; background: none; color: var(--on-mark); }
-    .dz-play > span { position: absolute; inset: 12px; border-radius: 50%; background: var(--mark); display: grid; place-items: center; }
-    .dz-play > span .dz-i { width: 36px; height: 36px; }
-    .dz-play.dz-on > span { animation: dz-breathe 1.8s ease-in-out infinite; }
-    @keyframes dz-breathe { 50% { transform: scale(1.07); } }
-    .dz-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
-    .dz-ring circle { fill: none; stroke: var(--card-border); stroke-width: 4; }
-    .dz-ring .dz-prog { stroke: var(--mark); stroke-linecap: round; stroke-dasharray: 339; stroke-dashoffset: 339; }
-    .dz-soft { display: flex; justify-content: space-between; width: 260px; margin: -34px auto 0; }
-    .dz .dz-sk { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 18px; background: var(--card-bg); border: 1px solid var(--card-border); position: relative; }
-    .dz-panel { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .dz .dz-line { display: flex; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; }
-    .dz-line b, .dz-line small { display: block; }
-    .dz-line small { color: var(--muted); }
-    .dz-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
-    .dz-actions .dz-actions { margin: 0; }
-    .dz .dz-go, .dz .dz-alt { min-width: 110px; padding: 12px 18px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; }
-    .dz .dz-go { background: var(--mark); color: var(--on-mark); font-weight: 600; }
-    .dz .dz-k { color: var(--mark); }
-    .dz .dz-sk[aria-pressed="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 40%, transparent); }
-    .dz .dz-sk, .dz .dz-alt { background: var(--mark); color: var(--on-mark); border-color: transparent; }
-    .dz-result { text-align: center; }
-    .dz-answer { font-size: 20px; margin: 10px 0 4px; }
-    .dz-answer mark { background: none; color: var(--link); font-weight: 700; }
-    .dz-tr { color: var(--muted); margin: 0; }
-    .dz.dz-typing .dz-pad { display: flex; justify-content: center; align-items: center; gap: 14px; width: auto; height: auto; margin-top: 10px; border-radius: 999px; padding: 2px 8px; }
-    .dz.dz-typing .dz-k, .dz.dz-typing .dz-play { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
-    .dz.dz-typing .dz-play { width: 64px; height: 64px; }
-    .dz.dz-typing .dz-play > span { inset: 7px; }
-    .dz.dz-typing .dz-soft { display: none; }
-    @media (prefers-reduced-motion: reduce) { .dz-play.dz-on > span { animation: none; } }
+    .dz-field:focus-within, .dz-field.dz-right { background: var(--mark); }
+    .dz-box { background: var(--card-bg); border-radius: 16px; overflow: hidden; }
+    .dz-edit { display: grid; }
+    .dz-field textarea, .dz-view { grid-area: 1 / 1; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: 18px; line-height: 1.6; letter-spacing: normal; text-align: left; overflow-wrap: anywhere; }
+    .dz-field textarea { display: block; resize: none; color: inherit; background: none; outline: none; }
+    .dz-view { pointer-events: none; white-space: pre-wrap; }
+    .dz-checked textarea { color: transparent; }
+    .dz-view mark { background: none; color: var(--link); font-weight: 700; }
+    .dz-view u { text-decoration: underline 3px #ef4444; text-underline-offset: 4px; }
+    .dz-thumb { width: 26px; height: 26px; color: var(--link); vertical-align: -5px; }
+    .dz-tr { color: var(--muted); padding: 0 16px 14px; }
+    .dz-tr:empty { display: none; }
+    .dz-bar { max-width: 360px; margin: 18px auto 0; padding: 14px 20px 16px; border-radius: 26px; border: 1px solid var(--card-border); background: linear-gradient(180deg, var(--input-bg), var(--card-bg)); box-shadow: var(--shadow); }
+    .dz-seek { height: 6px; border-radius: 3px; background: var(--card-border); overflow: hidden; }
+    .dz-seek span { display: block; width: 0; height: 100%; background: var(--mark); }
+    .dz-row { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+    .dz .dz-step, .dz .dz-play { display: grid; place-items: center; padding: 0; border-radius: 50%; color: var(--on-mark); border: 2px solid color-mix(in srgb, var(--mark) 55%, #fff); background: linear-gradient(180deg, color-mix(in srgb, var(--mark) 60%, #fff) 0%, var(--mark) 48%, color-mix(in srgb, var(--mark) 75%, #000) 52%, var(--mark) 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+    .dz .dz-step { width: 46px; height: 46px; }
+    .dz .dz-play { width: 76px; height: 76px; }
+    .dz-play .dz-i { width: 36px; height: 36px; }
+    .dz-i { fill: currentColor; }
   </style>
 </head>
 <body>
@@ -1098,21 +1081,37 @@
       { id: 'intro',  icon: 'info',   key: 'tileGuide' },
       { id: 'report', icon: 'report', key: 'tileReport' }
     ];
-    const GUIDE_TILES = [
+    const GUIDE = [
+      { id: 'p1' }, { id: 'p2' }, { id: 'p3' },
       { id: 'privacy', icon: 'shield', key: 'tilePrivacy' },
       { id: 'terms', icon: 'list', key: 'tileTerms' },
       { id: 'licences', icon: 'licence', key: 'tileLicences' },
-      { id: 'credits', icon: 'heart', key: 'tileCredits' },
-      ...Array.from({ length: 6 }, (_, n) => ({ id: 'g' + (n + 5), empty: true }))
+      { id: 'credits', icon: 'heart', key: 'tileCredits' }
     ];
+    const guideSide = document.createElement('div'); guideSide.className = 'dz-side guide-side';
+    const guideAt = () => GUIDE.findIndex(x => x.id === curTile);
+    function openGuide(n) { const t = GUIDE[n]; if (t) showContent(tileHead(t), -1, t.id); }
+    function renderGuide() {
+      guideSide.textContent = '';
+      GUIDE.forEach((t, n) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'sub' + (t.id === curTile ? ' on' : '');
+        if (t.icon) b.innerHTML = `<span class="bgart"><svg class="ico"><use href="#i-${t.icon}"/></svg></span>`;
+        const tx = document.createElement('span');
+        tx.textContent = t.key ? `1.${n + 1} ${tileTitle(t)}` : '\u00a0';
+        b.appendChild(tx);
+        if (t.id === curTile) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => openGuide(n));
+        guideSide.appendChild(b);
+      });
+    }
     const savedList = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
-    const TILE_HEAD = { intro: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use', report: 'Bug report', dictation: 'Dictation' };
+    const TILE_HEAD = { intro: 'Guide', p1: 'Guide', p2: 'Guide', p3: 'Guide', licences: 'Licences', privacy: 'Privacy Policy', terms: 'Terms of Use', report: 'Bug report', dictation: 'Dictation' };
     const tileHead = t => TILE_HEAD[t.id] || tileTitle(t);
     const tileTitle = t => {
       const g = o => (o && o.home) || {};
       return g(window.WELP_STRINGS)[t.key] ?? '';
     };
-    const TILE_AUDIO = { intro: 'audio/tiles/guide.mp3', licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3', report: 'audio/tiles/bug-report.mp3', dictation: 'audio/tiles/dictation.mp3' };
+    const TILE_AUDIO = { licences: 'audio/tiles/licenses.mp3', privacy: 'audio/tiles/privacy-policy.mp3', terms: 'audio/tiles/terms-of-use.mp3', report: 'audio/tiles/bug-report.mp3', dictation: 'audio/tiles/dictation.mp3' };
     const SUB_ICON = { theory: 'theory', table: 'grid', practice: 'puzzle', pronunciation: 'mic' };
     const LESSONS = [
       { id: 'l001', dir: '001', title: '', sections: [], types: ['theory', 'table', 'pronunciation'], en: ['Alphabet Basics', 'Alphabet Table', 'Letter Pronunciation', 'Match Uppercase and Lowercase', 'Sort the Letters', 'Fill in the Missing Letters', 'Listen and Choose'] },
@@ -1160,6 +1159,7 @@
     function showContent(title, lessonIndex, tileId) {
       welpSound.stop(); welpSound.idle(false); window.welpDictation?.stop();
       const ui = lessonIndex;
+      if (tileId === 'intro') tileId = 'p1';
       curTile = tileId || null;
       const keepList = lessonIndex < 0 || activeSet !== null;
       curLesson = lessonIndex; curSection = -1;
@@ -1170,19 +1170,7 @@
       if (TILE_AUDIO[tileId]) { contentTitle.dataset.a = TILE_AUDIO[tileId]; contentTitle.classList.add('has-audio'); }
       saveView({ t: title, i: lessonIndex, d: tileId });
       contentTitle.textContent = title;
-      if (tileId === 'intro') {
-        contentBody.textContent = '';
-        const grid = document.createElement('div'); grid.className = 'tiles'; grid.dataset.key = 'welp-guide';
-        const sv = savedList('welp-guide');
-        [...GUIDE_TILES].sort((p, q) => { const i = sv.indexOf(p.id), j = sv.indexOf(q.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }).forEach(t => {
-          const b = document.createElement('button'); b.type = 'button'; b.className = 'tile' + (t.empty ? ' empty' : ''); b.dataset.id = t.id;
-          if (t.empty) b.innerHTML = '<span class="art"></span><span class="cap">&nbsp;</span>';
-          else { b.innerHTML = `<span class="art"><svg class="ico"><use href="#i-${t.icon}"/></svg></span><span class="cap"></span>`; b.lastChild.textContent = tileTitle(t); }
-          if (t.id === 'licences' || t.id === 'privacy' || t.id === 'terms') b.addEventListener('click', () => { if (dragMoved) { dragMoved = false; return; } showContent(tileHead(t), -1, t.id); });
-          grid.appendChild(b);
-        });
-        contentBody.appendChild(grid);
-      }
+      if (/^p[123]$/.test(tileId)) contentBody.textContent = '';
       else if (tileId === 'licences') {
         contentBody.textContent = '';
         const box = document.createElement('div'); box.className = 'lic-list';
@@ -1224,36 +1212,30 @@
         const ta = mk('textarea'); ta.id = 'report-text'; ta.maxLength = 1000; ta.placeholder = hh('reportHint') || 'Describe it in a sentence or two';
         const lab = mk('label', hh('reportWhat') || 'What happened?'); lab.htmlFor = 'report-text';
         const send = mk('button', hh('reportSend') || 'Send report', 'report-send'); send.type = 'button';
-        let sent = false, away = false, draft = null;
-        const restore = mk('button', hh('reportRestore') || 'Restore text', 'report-send'); restore.type = 'button'; restore.hidden = true;
-        restore.addEventListener('click', () => {
-          ta.value = draft.text; kind = draft.kind; restore.hidden = true;
-          kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.textContent === kind)));
-        });
-        const watch = e => {
-          if (!form.isConnected) { ['blur', 'focus'].forEach(n => removeEventListener(n, watch)); document.removeEventListener('visibilitychange', watch); return; }
+        let sent = false, away = false;
+        const watch = () => {
+          if (!form.isConnected) { document.removeEventListener('visibilitychange', watch); return; }
           if (!sent) return;
-          if (e.type === 'blur' || document.hidden) { away = true; return; }
+          if (document.hidden) { away = true; return; }
           if (!away) return;
-          sent = away = false;
-          draft = { text: ta.value, kind };
-          ta.value = ''; kind = ''; restore.hidden = false;
-          kindBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          document.removeEventListener('visibilitychange', watch);
+          showMenu();
         };
-        ['blur', 'focus'].forEach(n => addEventListener(n, watch));
         document.addEventListener('visibilitychange', watch);
+        kindBox.addEventListener('click', () => kindBox.classList.toggle('need', !kind));
         send.addEventListener('click', () => {
           const txt = ta.value.trim();
+          if (!kind) { kindBox.classList.add('need'); kindBox.querySelector('button').focus(); return; }
           if (!txt) { ta.focus(); return; }
           const tech = ['Language: ' + LANG.code, 'Page: ' + (contentTitle.textContent || ''), 'Screen: ' + screen.width + 'x' + screen.height, 'Browser: ' + navigator.userAgent].join('\n');
           const body = (kind ? kind + '\n\n' : '') + txt + '\n\n---\n' + tech;
-          sent = true; restore.hidden = true;
+          sent = true;
           const mail = document.createElement('a');
           mail.href = 'mailto:welp-global@tuta.io?subject=' + encodeURIComponent('WELP! bug report' + (kind ? ': ' + kind : '')) + '&body=' + encodeURIComponent(body);
           if (!document.body.classList.contains('tablet-mode') && !(window.matchMedia && matchMedia('(pointer: coarse)').matches)) { mail.target = '_blank'; mail.rel = 'noopener'; }
           mail.click();
         });
-        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, restore, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.', 'report-note'));
+        form.append(mk('label', hh('reportWhere') || 'Where did it go wrong?'), kindBox, lab, ta, send, mk('p', hh('reportNote') || 'This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.', 'report-note'));
         contentBody.appendChild(form);
       }
       else if (tileId === 'dictation') window.welpDictation?.open(contentBody);
@@ -1280,16 +1262,7 @@
       };
       if (window.WELP_LEGAL_LANGS) go(); else add('i18n/legal/index.js', go);
     }
-    function backParent() {
-      if (curTile === 'licences' || curTile === 'credits' || curTile === 'privacy' || curTile === 'terms') return 'intro';
-      return null;
-    }
-    function goBack() {
-      const parent = backParent();
-      const t = parent && TILES.find(x => x.id === parent);
-      if (!t) { showMenu(); return; }
-      showContent(tileHead(t), -1, t.id);
-    }
+    function goBack() { showMenu(); }
     function showMenu() {
       welpSound.stop(); welpSound.idle(true); window.welpDictation?.stop();
       store('welp-view', '');
@@ -1304,12 +1277,19 @@
       const page = inContent && curLesson >= 0;
       document.getElementById('nv-bot').hidden = !inContent;
       if (navReady) {
-        document.getElementById('nv-menu').title = backParent() ? (h('navUp') || 'Up one level') : (h('navHome') || 'Back to home');
+        document.getElementById('nv-menu').title = h('navHome') || 'Back to home';
         document.getElementById('nv-prev').title = h('navPrev') || 'Previous page';
         document.getElementById('nv-next').title = h('navNext') || 'Next page';
       }
-      document.getElementById('nv-rail').hidden = !page;
-      document.getElementById('nv-top').hidden = !page;
+      const gi = inContent ? guideAt() : -1;
+      if (gi >= 0) renderGuide();
+      document.getElementById('nv-rail').hidden = !page && gi < 0;
+      document.getElementById('nv-top').hidden = !page && gi < 0;
+      if (gi >= 0) {
+        document.getElementById('nv-prev').disabled = gi === 0;
+        document.getElementById('nv-next').disabled = gi === GUIDE.length - 1;
+        document.getElementById('nv-count').textContent = (gi + 1) + '/' + GUIDE.length;
+      }
       if (!page) return;
       const ps = activeSet !== null ? userSets[activeSet].items : pages();
       const idx = ps.findIndex(p => p[0] === curLesson && p[1] === curSection);
@@ -1321,7 +1301,7 @@
     }
     let docked = '', shownDock = '', flipping = false;
     function syncDock() {
-      const want = !viewContent.hidden && curTile === 'dictation' ? 'dict' : !viewContent.hidden && activeSet !== null && curLesson >= 0 ? 'set' : '';
+      const want = !viewContent.hidden && curTile === 'dictation' ? 'dict' : !viewContent.hidden && guideAt() >= 0 ? 'guide' : !viewContent.hidden && activeSet !== null && curLesson >= 0 ? 'set' : '';
       if (want === docked) return;
       docked = want;
       if (flipping) return;
@@ -1335,6 +1315,7 @@
         b.querySelectorAll('.bname').forEach(i => { i.readOnly = set; i.tabIndex = set ? -1 : 0; });
         (set ? dock : viewMenu).appendChild(b);
         if (side) { if (docked === 'dict') dock.appendChild(side); else side.remove(); }
+        if (docked === 'guide') dock.appendChild(guideSide); else guideSide.remove();
       };
       if (restoring || !panel.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { apply(); return; }
       flipping = true;
@@ -1360,6 +1341,7 @@
       if (k >= 0) { showContent(secTitle(l, i, k), i); showSection(l, k); } else showContent(l.title, i);
     }
     function goSection(d) {
+      if (guideAt() >= 0) { openGuide(guideAt() + d); return; }
       let ps = activeSet !== null ? userSets[activeSet].items : pages();
       let idx = ps.findIndex(p => p[0] === curLesson && p[1] === curSection);
       if (idx < 0 && activeSet !== null) { activeSet = null; store('welp-run', ''); ps = pages(); idx = ps.findIndex(p => p[0] === curLesson && p[1] === curSection); }
@@ -1515,7 +1497,7 @@
       const run =() => { const v = window.WELP_VIEWS && window.WELP_VIEWS[l.id] && window.WELP_VIEWS[l.id][k]; if (v) v(contentBody); if (done) done(); };
       if (window.WELP_VIEWS && window.WELP_VIEWS[l.id]) { run(); return; }
       const el = document.createElement('script');
-      el.src = 'lessons/' + l.dir + '.js?' + Date.now();
+      el.src = 'lessons/' + l.dir + '.js';
       el.onload = () => { el.remove(); run(); };
       el.onerror = () => { el.remove(); if (done) done(); };
       document.head.appendChild(el);
@@ -1690,7 +1672,7 @@
         restoring = true; showContent(secTitle(l, v.i, v.k), v.i); restoring = false;
         showSection(l, v.k, endRestore);
       } else {
-        const tl = TILES.find(x => x.id === v.d) || GUIDE_TILES.find(x => x.id === v.d);
+        const tl = TILES.find(x => x.id === v.d) || GUIDE.find(x => x.id === v.d);
         if (!tl) { endRestore(); return; }
         restoring = true; showContent(tileHead(tl), v.i, v.d); restoring = false; endRestore();
       }
@@ -2880,7 +2862,7 @@
     document.getElementById('theme-btn').addEventListener('click', () => { renderThemeCards(); themeDialog.showModal(); });
     document.getElementById('themes-close').addEventListener('click', () => themeDialog.close());
     (function () {
-      const KEYS = ['welp-city', 'welp-marks', 'welp-weekstart', 'welp-note', 'welp-tiles', 'welp-guide', 'welp-sets', 'welp-set-last', 'welp-run', 'welp-timer-presets', 'welp-timer-v2', 'welp-last', 'welp-open', 'welp-view', 'welp-theme', 'welp-dict', 'welp-done', 'welp-hour12', 'welp-ext', 'welp-tablet', 'welp-lang'];
+      const KEYS = ['welp-city', 'welp-marks', 'welp-weekstart', 'welp-note', 'welp-tiles', 'welp-sets', 'welp-set-last', 'welp-run', 'welp-timer-presets', 'welp-timer-v2', 'welp-last', 'welp-open', 'welp-view', 'welp-theme', 'welp-dict', 'welp-done', 'welp-hour12', 'welp-ext', 'welp-tablet', 'welp-lang'];
       const btn = document.getElementById('data-btn'), menu = document.getElementById('data-menu'), file = document.getElementById('data-file');
       let pending = null, pendingAt = '';
       btn.title = h('dataBtn');

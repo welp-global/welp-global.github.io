@@ -1,17 +1,15 @@
 (function () {
-  const SPEEDS = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 1.1, 1.2];
   const ICONS = {
-    play: '<path d="M7 4l13 8-13 8z"/>', pause: '<path d="M8 5v14M16 5v14"/>',
-    prev: '<path d="M19 5l-10 7 10 7zM5 5v14"/>', next: '<path d="M5 5l10 7-10 7zM19 5v14"/>',
-    repeat: '<path d="M4 12V9a3 3 0 0 1 3-3h13l-3-3M20 12v3a3 3 0 0 1-3 3H4l3 3"/>',
-    gauge: '<path d="M4 18a9 9 0 1 1 16 0M12 14l4-4"/>',
-    gear: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-    text: '<path d="M5 6h14M5 12h14M5 18h9"/>'
+    play: '<path d="M8 5l12 7-12 7z"/>', pause: '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',
+    prev: '<path d="M5 5h3v14H5zM14 5v14l-6-7zM20 5v14l-6-7z"/>', next: '<path d="M16 5h3v14h-3zM4 5l6 7-6 7zM10 5l6 7-6 7z"/>'
   };
-  const cfg = { speed: 1, repeat: 0, pause: 1 };
-  try { Object.assign(cfg, JSON.parse(localStorage.getItem('welp-dict') || '{}')); } catch (e) {}
+  const cfg = { pos: null };
+  try {
+    const v = JSON.parse(localStorage.getItem('welp-dict'));
+    if (v && Array.isArray(v.pos)) cfg.pos = v.pos;
+  } catch (e) {}
   const save = () => { try { localStorage.setItem('welp-dict', JSON.stringify(cfg)); } catch (e) {} };
-  let root = null, lang = 'en', audio = null, timer = 0, frame = 0;
+  let root = null, lang = 'en', audio = null, frame = 0;
 
   const side = document.createElement('div'); side.className = 'dz-side';
   let level = '';
@@ -23,10 +21,22 @@
   const norm = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}']/gu, '');
   const words = t => t.trim().split(/\s+/).filter(w => norm(w));
 
+  function matched(typed, target) {
+    const keys = w => [...w].map((c, i) => [norm(c), i]).filter(x => x[0]);
+    const a = keys(typed), b = keys(target);
+    const m = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) m[i][j] = a[i][0] === b[j][0] ? m[i + 1][j + 1] + 1 : Math.max(m[i + 1][j], m[i][j + 1]);
+    const hit = new Set();
+    for (let i = 0, j = 0; i < a.length && j < b.length;) {
+      if (a[i][0] === b[j][0]) { hit.add(b[j][1]); i++; j++; }
+      else if (m[i + 1][j] >= m[i][j + 1]) i++; else j++;
+    }
+    return hit;
+  }
+
   function stop() {
-    clearTimeout(timer); cancelAnimationFrame(frame);
+    cancelAnimationFrame(frame);
     if (audio) { audio.pause(); audio.onended = null; audio = null; }
-    if (root) root.querySelectorAll('.dz-on').forEach(x => x.classList.remove('dz-on'));
   }
 
   function load(src, done) {
@@ -61,131 +71,88 @@
   }
 
   function resume() {
-    const [id, index] = Array.isArray(cfg.pos) ? cfg.pos : [];
+    const [id, index] = cfg.pos || [];
     const lesson = window.WELP_DICT.find(x => x.id === id) || window.WELP_DICT[0];
     player(lesson, lesson.parts[index] ? index : 0);
   }
 
   function player(lesson, index) {
+    const typing = document.activeElement && root.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA';
     stop(); root.textContent = '';
-    cfg.pos = [lesson.id, index]; save(); list(lesson);
+    cfg.pos = [lesson.id, index]; save();
+    list(lesson);
     const [text, src] = lesson.parts[index];
     root.appendChild(el('div', 'dz-count', `${index + 1} / ${lesson.parts.length} · ${lesson.level}`));
 
-    const field = el('div', 'dz-field');
+    const field = el('div', 'dz-field'), box = el('div', 'dz-box'), edit = el('div', 'dz-edit');
     const input = el('textarea'); input.rows = 3; input.placeholder = s('dictPh', 'Type what you hear…');
-    input.setAttribute('autocomplete', 'off'); input.setAttribute('autocorrect', 'off'); input.setAttribute('autocapitalize', 'off'); input.spellcheck = false;
-    field.appendChild(input);
-    const result = el('div', 'dz-result'); result.setAttribute('aria-live', 'polite');
+    input.setAttribute('autocomplete', 'off'); input.setAttribute('autocorrect', 'off'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('enterkeyhint', 'done'); input.spellcheck = false;
+    const view = el('div', 'dz-view'); view.setAttribute('aria-live', 'polite');
+    const note = el('div', 'dz-tr');
+    edit.append(input, view); box.append(edit, note); field.appendChild(box);
 
-    let ring, playBtn;
-    const state = on => { playBtn.classList.toggle('dz-on', on); playBtn.lastChild.innerHTML = icon(on ? 'pause' : 'play'); };
-    const halt = () => { stop(); state(false); };
-    const tick = a => { if (audio !== a) return; if (a.duration) ring.style.strokeDashoffset = 339 * (1 - a.currentTime / a.duration); frame = requestAnimationFrame(() => tick(a)); };
-    const play = (file, left) => {
-      halt();
-      const a = audio = new Audio(file);
-      a.defaultPlaybackRate = a.playbackRate = cfg.speed;
-      a.onended = () => {
-        ring.style.strokeDashoffset = 0;
-        if (left > 0) timer = setTimeout(() => play(file, left - 1), cfg.pause * 1000);
-        else halt();
-      };
-      state(true); tick(a);
-      a.play().catch(() => { if (audio === a) halt(); });
-    };
-    const toggle = () => { if (playBtn.classList.contains('dz-on')) halt(); else play(src, cfg.repeat); };
-    const jump = n => { if (n >= 0 && n < lesson.parts.length) player(lesson, n); };
-
-    const pad = el('div', 'dz-pad');
-    const speed = btn('dz-k dz-up', icon('gauge') + '<span></span>', () => {
-      cfg.speed = SPEEDS[(SPEEDS.indexOf(cfg.speed) + 1) % SPEEDS.length]; save(); labels();
-      if (audio) audio.playbackRate = cfg.speed;
-    });
-    const rep = btn('dz-k dz-down', icon('repeat') + '<span></span>', () => { cfg.repeat = (cfg.repeat + 1) % 4; save(); labels(); });
-    const labels = () => { speed.lastChild.textContent = cfg.speed + 'x'; rep.lastChild.textContent = '×' + (cfg.repeat + 1); };
-    playBtn = btn('dz-play', '<svg class="dz-ring" viewBox="0 0 116 116"><circle cx="58" cy="58" r="54"/><circle class="dz-prog" cx="58" cy="58" r="54"/></svg><span></span>', toggle);
-    playBtn.lastChild.innerHTML = icon('play');
-    ring = playBtn.querySelector('.dz-prog');
-    const prev = btn('dz-k dz-left', icon('prev'), () => jump(index - 1)); prev.disabled = index === 0;
-    const next = btn('dz-k dz-right', icon('next'), () => jump(index + 1)); next.disabled = index === lesson.parts.length - 1;
-    pad.append(speed, prev, playBtn, next, rep);
-    labels();
-
-    const panel = el('div', 'dz-panel'); panel.hidden = true;
-    let shown = '';
-    const toggleSoft = (which, fill) => {
-      shown = shown === which ? '' : which;
-      panel.textContent = ''; panel.hidden = !shown;
-      settings.setAttribute('aria-pressed', String(shown === 'set'));
-      full.setAttribute('aria-pressed', String(shown === 'text'));
-      if (shown) fill();
-    };
-    const settings = btn('dz-sk', icon('gear'), () => toggleSoft('set', () => {
-      panel.appendChild(el('span', '', s('dictPause', 'Pause between repeats')));
-      const row = el('div', 'dz-chips');
-      [1, 2, 3].forEach(n => {
-        const c = btn('dz-chip', n + ' s', () => { cfg.pause = n; save(); row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === c))); });
-        c.setAttribute('aria-pressed', String(cfg.pause === n)); row.appendChild(c);
-      });
-      panel.appendChild(row);
-    }));
-    const full = btn('dz-sk', icon('text'), () => toggleSoft('text', () => {
-      lesson.parts.forEach(([t, file], n) => {
-        const row = btn('dz-line', icon('play') + '<span><b></b><small></small></span>', () => play(file, 0));
-        row.querySelector('b').textContent = t; row.querySelector('small').textContent = tr(lesson.id, n);
-        panel.appendChild(row);
-      });
-    }));
-    const soft = el('div', 'dz-soft'); soft.append(settings, full);
-
-    const answer = solved => {
-      result.textContent = '';
+    let solved = false;
+    const clear = () => { view.textContent = ''; note.textContent = ''; solved = false; field.classList.remove('dz-checked', 'dz-right'); };
+    const check = () => {
+      clear();
       const target = words(text), typed = words(input.value);
       let n = 0;
       while (n < target.length && typed[n] !== undefined && norm(typed[n]) === norm(target[n])) n++;
-      const right = n === target.length && typed.length === target.length;
-      field.classList.toggle('dz-right', right);
-      if (right || solved) {
-        result.appendChild(el('p', 'dz-answer', text));
-        const t = tr(lesson.id, index); if (t) result.appendChild(el('p', 'dz-tr', t));
-        check.hidden = true; skip.hidden = true; after.hidden = false;
+      field.classList.add('dz-checked');
+      if (n === target.length && typed.length === target.length) {
+        solved = true; field.classList.add('dz-right');
+        view.append(text + ' ');
+        view.insertAdjacentHTML('beforeend', '<svg class="ico dz-thumb"><use href="#i-thumb"/></svg>');
+        note.textContent = tr(lesson.id, index);
         return;
       }
-      result.appendChild(el('b', '', s('dictWrong', 'Try again')));
-      const line = el('p', 'dz-answer');
       target.forEach((w, i) => {
-        if (i) line.append(' ');
-        if (i < n) line.append(w);
-        else if (i === n) line.appendChild(el('mark', '', w));
-        else line.append(w.replace(/[\p{L}\p{N}]/gu, '*'));
+        if (i) view.append(' ');
+        if (i < n) view.append(w);
+        else if (i === n) {
+          const hit = matched(typed[i] || '', w), mark = el('mark');
+          [...w].forEach((c, k) => mark.append(typed[i] && norm(c) && !hit.has(k) ? el('u', '', c) : c));
+          view.appendChild(mark);
+        } else view.append(w.replace(/[\p{L}\p{N}]/gu, '*'));
       });
-      result.appendChild(line);
     };
 
-    const actions = el('div', 'dz-actions');
-    const check = btn('dz-go', '', () => answer(false)); check.textContent = s('dictCheck', 'Check');
-    const skip = btn('dz-alt', '', () => answer(true)); skip.textContent = s('dictSkip', 'Skip');
-    const after = el('div', 'dz-actions'); after.hidden = true;
-    const again = btn('dz-alt', '', () => play(src, 0)); again.textContent = s('dictRepeat', 'Repeat');
-    const onward = btn('dz-go', '', () => { if (index < lesson.parts.length - 1) { jump(index + 1); return; }
-      const all = window.WELP_DICT;
-      player(all[(all.indexOf(lesson) + 1) % all.length], 0); });
-    onward.textContent = s('dictNext', 'Next');
-    after.append(again, onward);
-    actions.append(check, skip, after);
+    let playBtn, fill;
+    const state = on => { playBtn.innerHTML = icon(on ? 'pause' : 'play'); };
+    const halt = () => { stop(); state(false); };
+    const tick = a => { if (audio !== a) return; if (a.duration) fill.style.width = 100 * a.currentTime / a.duration + '%'; frame = requestAnimationFrame(() => tick(a)); };
+    const play = () => {
+      halt();
+      const a = audio = new Audio(src);
+      a.onended = () => { fill.style.width = '100%'; halt(); };
+      state(true); tick(a);
+      a.play().catch(() => { if (audio === a) halt(); });
+    };
+    const jump = (to, n) => { player(to, n); root.querySelector('.dz-play').click(); };
 
-    input.addEventListener('input', () => { if (!after.hidden) { after.hidden = true; check.hidden = false; skip.hidden = false; result.textContent = ''; field.classList.remove('dz-right'); } });
+    const bar = el('div', 'dz-bar');
+    const seek = el('div', 'dz-seek'); fill = el('span'); seek.appendChild(fill);
+    const prev = btn('dz-step', icon('prev'), () => jump(lesson, index - 1));
+    playBtn = btn('dz-play', icon('play'), () => { if (audio) halt(); else play(); });
+    const next = btn('dz-step', icon('next'), () => jump(lesson, index + 1));
+    prev.disabled = index === 0;
+    next.disabled = index === lesson.parts.length - 1;
+    const row = el('div', 'dz-row'); row.append(prev, playBtn, next);
+    bar.append(seek, row);
+    bar.addEventListener('pointerdown', e => e.preventDefault());
+
+    input.addEventListener('input', clear);
+    input.addEventListener('pointerdown', () => { if (!solved) clear(); });
     input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') { e.preventDefault(); if (after.hidden) answer(false); else onward.click(); }
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (!solved) { check(); return; }
+      if (index < lesson.parts.length - 1) { jump(lesson, index + 1); return; }
+      const all = window.WELP_DICT;
+      jump(all[(all.indexOf(lesson) + 1) % all.length], 0);
     });
-    if (window.matchMedia && matchMedia('(pointer: coarse)').matches) {
-      input.addEventListener('focus', () => root.classList.add('dz-typing'));
-      input.addEventListener('blur', () => root.classList.remove('dz-typing'));
-    }
-    pad.addEventListener('pointerdown', e => e.preventDefault());
-    root.classList.remove('dz-typing');
-    root.append(field, pad, soft, panel, actions, result);
+    root.append(field, bar);
+    if (typing) input.focus();
   }
 
   window.welpDictation = { open, stop, side };

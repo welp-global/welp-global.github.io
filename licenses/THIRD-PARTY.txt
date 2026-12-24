@@ -4,9 +4,8 @@ Weather data
   Open-Meteo (https://open-meteo.com/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), free for non-commercial use.
   Attribution link "Open-Meteo" is shown in the weather block.
 
-Country flags (flags/*.svg)
+Country flags (icons/flags/*.svg)
   flag-icons by Panayiotis Lipiridis, MIT License. Full text: licenses/flags-LICENSE.txt
-  (the original LICENSE file also stays in the flags folder).
 
 Fonts
   Montserrat and Poppins (https://fonts.google.com/), SIL Open Font License 1.1.
