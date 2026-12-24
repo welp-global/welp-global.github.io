@@ -668,7 +668,7 @@
     .dim { opacity: .35; }
     @keyframes bfull { 0%, 100% { border-color: var(--mark); color: var(--link); } 50% { border-color: #d92d20; color: #d92d20; } }
     .bslot.full { animation: bfull .5s ease-in-out 3; }
-    .bslot { border: 2px dashed var(--mark); border-radius: 10px; padding: 7px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; color: var(--link); }
+    .bslot { border: 2px dashed var(--mark); border-radius: 10px; padding: 7px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; text-align: center; color: var(--link); }
     .bline { height: 3px; border-radius: 2px; background: var(--mark); flex: none; }
     .bcol.dragging { position: relative; z-index: 5; pointer-events: none; opacity: .9; transition: none; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
     .bghost { position: fixed; z-index: 60; pointer-events: none; opacity: .92; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
@@ -780,11 +780,10 @@
     .sec-intro ol { padding-left: 22px; }
     @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 currentColor; opacity: .45; } 100% { box-shadow: 0 0 0 24px currentColor; opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
-    .dz { max-width: 680px; margin: 0 auto; }
+    .dz { color: var(--text); text-align: left; }
     .dz [hidden] { display: none !important; }
     .dz button { font: inherit; color: inherit; cursor: pointer; }
     .dz button:disabled { opacity: .35; cursor: default; }
-    .dz-i { width: 22px; height: 22px; flex: none; }
     .dz-side { display: flex; flex-direction: column; gap: 8px; }
     .dz-side.guide-side { gap: 4px; }
     .dz-levels { --lt: 34px; display: flex; gap: 8px; gap: round(down, calc((100% - 6 * var(--lt)) / 5), 1px); height: var(--lt); margin-bottom: 4px; flex: none; }
@@ -793,15 +792,16 @@
     .dz-level { width: var(--lt); height: var(--lt); padding: 0; border-radius: 9px; font-size: 13px; }
     .dz-level[aria-pressed="true"] { background: color-mix(in srgb, var(--mark) 30%, var(--input-bg)); border-color: var(--mark); color: var(--link); }
     .dz-lesson { flex: none; width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px; font-size: 14px; }
-    .dz-lesson[aria-current="true"] { background: var(--mark); color: var(--on-mark); border-color: transparent; }
-    .dz-lesson:disabled { opacity: .5; cursor: default; }
-    .dz-count { text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-    .dz-field { padding: 2px; border-radius: 18px; background: var(--card-border); }
-    .dz-field:focus-within, .dz-field.dz-right { background: var(--mark); }
-    .dz-box { background: var(--card-bg); border-radius: 16px; overflow: hidden; }
+    .dz-lesson[aria-expanded="true"] { background: var(--mark); color: var(--on-mark); border-color: transparent; }
+    .dz-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-left: 26px; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--input-bg); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }
+    .dz-item[aria-current="true"] { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); font-weight: 600; }
+    .dz-lv { flex: none; font-size: 11px; font-weight: 600; color: var(--link); }
+    .dz-win { padding: 2px; border-radius: 18px; background: var(--card-border); }
+    .dz-win:focus-within, .dz-win.dz-right { background: var(--mark); }
+    .dz-box { container-type: inline-size; background: var(--card-bg); border-radius: 16px; overflow: hidden; }
     .dz-edit { display: grid; }
-    .dz-field textarea, .dz-view { grid-area: 1 / 1; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: 18px; line-height: 1.6; letter-spacing: normal; text-align: left; overflow-wrap: anywhere; }
-    .dz-field textarea { display: block; resize: none; color: inherit; background: none; outline: none; }
+    .dz-win textarea, .dz-view { grid-area: 1 / 1; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: 18px; line-height: 1.6; letter-spacing: normal; text-align: left; overflow-wrap: anywhere; }
+    .dz-win textarea { align-self: stretch; display: block; resize: none; color: inherit; background: none; outline: none; }
     .dz-view { pointer-events: none; white-space: pre-wrap; }
     .dz-checked textarea { color: transparent; }
     .dz-view mark { background: none; color: var(--link); font-weight: 700; }
@@ -809,15 +809,29 @@
     .dz-thumb { width: 26px; height: 26px; color: var(--link); vertical-align: -5px; }
     .dz-tr { color: var(--muted); padding: 0 16px 14px; }
     .dz-tr:empty { display: none; }
-    .dz-bar { max-width: 360px; margin: 18px auto 0; padding: 14px 20px 16px; border-radius: 26px; border: 1px solid var(--card-border); background: linear-gradient(180deg, var(--input-bg), var(--card-bg)); box-shadow: var(--shadow); }
-    .dz-seek { height: 6px; border-radius: 3px; background: var(--card-border); overflow: hidden; }
-    .dz-seek span { display: block; width: 0; height: 100%; background: var(--mark); }
-    .dz-row { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
-    .dz .dz-step, .dz .dz-play { display: grid; place-items: center; padding: 0; border-radius: 50%; color: var(--on-mark); border: 2px solid color-mix(in srgb, var(--mark) 55%, #fff); background: linear-gradient(180deg, color-mix(in srgb, var(--mark) 60%, #fff) 0%, var(--mark) 48%, color-mix(in srgb, var(--mark) 75%, #000) 52%, var(--mark) 100%); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
-    .dz .dz-step { width: 46px; height: 46px; }
-    .dz .dz-play { width: 76px; height: 76px; }
-    .dz-play .dz-i { width: 36px; height: 36px; }
-    .dz-i { fill: currentColor; }
+    .dz-bar { padding: 8px 16px 12px; border-top: 1px solid var(--card-border); background: var(--input-bg); }
+    .dz-line { display: flex; align-items: center; gap: 14px; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .dz-seek { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 20px; margin: 0; background: none; cursor: pointer; }
+    .dz-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--mark) var(--p, 0%), var(--card-border) var(--p, 0%)); }
+    .dz-seek::-moz-range-track { height: 4px; border-radius: 2px; background: var(--card-border); }
+    .dz-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--mark); }
+    .dz-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 4px solid var(--card-bg); background: var(--mark); box-shadow: 0 0 0 1px var(--card-border); }
+    .dz-seek::-moz-range-thumb { box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--card-bg); background: var(--mark); box-shadow: 0 0 0 1px var(--card-border); }
+    .dz-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+    .dz-count { min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
+    .dz-btns { grid-column: 2; display: flex; align-items: center; gap: 10px; }
+    .dz .dz-btn, .dz .dz-play { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; }
+    .dz .dz-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--mark) 16%, transparent); }
+    .dz .dz-play { width: 52px; height: 52px; border: 3px solid transparent; background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, linear-gradient(135deg, var(--accent1), var(--link)) border-box; }
+    .dz-i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .dz-i .f { fill: currentColor; }
+    .dz-i text { fill: currentColor; stroke: none; font-size: 8px; font-weight: 700; text-anchor: middle; }
+    @container (max-width: 520px) {
+      .dz-bar { padding: 8px 10px 10px; }
+      .dz-row { grid-template-columns: 1fr; justify-items: center; }
+      .dz-btns { grid-column: 1; gap: 0; }
+      .dz .dz-btn { width: 34px; }
+    }
   </style>
 </head>
 <body>
@@ -1128,7 +1142,7 @@
 
     let navReady = false;
     let userSets = [{ items: [], name: '', num: 1 }, { items: [], name: '', num: 2 }, { items: [], name: '', num: 3 }];
-    try { const v = JSON.parse(localStorage.getItem('welp-sets')); if (Array.isArray(v)) userSets = userSets.map((e, n) => v[n] ? { items: Array.isArray(v[n].items) ? v[n].items : [], name: typeof v[n].name === 'string' ? v[n].name : '', num: [1, 2, 3].includes(v[n].num) ? v[n].num : n + 1 } : e); } catch (e) {}
+    try { const v = JSON.parse(localStorage.getItem('welp-sets')); if (Array.isArray(v)) userSets = userSets.map((e, n) => v[n] ? { items: Array.isArray(v[n].items) ? v[n].items : [], name: typeof v[n].name === 'string' ? v[n].name : '', num: [1, 2, 3].includes(v[n].num) ? v[n].num : n + 1, auto: Number.isInteger(v[n].auto) ? v[n].auto : null } : e); } catch (e) {}
     let activeSet = (() => { try { const v = localStorage.getItem('welp-run'); return v === '0' || v === '1' || v === '2' ? Number(v) : null; } catch (e) { return null; } })();
     let curLesson = -1, curSection = -1, titleAudio = null, restoring = false;
     const secTitle = (l, i, k) => `${i + 1}.${k + 1} ${(l.en && l.en[k]) || l.sections[k]}`;
@@ -1997,11 +2011,11 @@
           else { clr.innerHTML = '<svg class="ico"><use href="#i-trash"/></svg>'; clr.title = h('builderClear'); }
           const syncClr = () => { clr.style.visibility = pending || st.items.length || st.name ? 'visible' : 'hidden'; };
           syncClr();
-          hd.appendChild(nameInput(st.name, `${h('builderSet')} ${st.num}`, v => { st.name = v; save(); syncClr(); }));
+          hd.appendChild(nameInput(st.name, LESSONS[st.auto]?.title || `${h('builderSet')} ${st.num}`, v => { st.name = v; save(); syncClr(); }));
           hd.appendChild(clr);
           col.appendChild(hd);
           st.items.forEach((it, idx) => col.appendChild(chip(it, n, idx)));
-          const sl = document.createElement('div'); sl.className = 'bslot'; sl.textContent = h('builderDrop'); col.appendChild(sl);
+          const sl = document.createElement('div'); sl.className = 'bslot'; sl.textContent = '+'; col.appendChild(sl);
           cols.appendChild(col);
         });
         markChips();
@@ -2029,7 +2043,7 @@
           if (cl.classList.contains('count')) {
             const u = undoClr; endUndo();
             if (u && u.st === st && !st.items.length && !st.name) {
-              st.items = u.items; st.name = u.name;
+              st.items = u.items; st.name = u.name; st.auto = u.auto;
               if (u.pos) rememberPos(n, u.pos);
               if (u.active) { activeSet = n; store('welp-run', String(n)); }
               save();
@@ -2038,8 +2052,8 @@
             return;
           }
           endUndo();
-          undoClr = { st, items: st.items, name: st.name, pos: setLast[n], active: activeSet === n, left: 5, btn: null, timer: setInterval(tickUndo, 1000) };
-          st.items = []; st.name = ''; rememberPos(n, null);
+          undoClr = { st, items: st.items, name: st.name, auto: st.auto, pos: setLast[n], active: activeSet === n, left: 5, btn: null, timer: setInterval(tickUndo, 1000) };
+          st.items = []; st.name = ''; st.auto = null; rememberPos(n, null);
           if (activeSet === n) { activeSet = null; store('welp-run', ''); }
           save(); render();
           return;
@@ -2151,6 +2165,7 @@
         if (d.trash && fromSet !== null) {
           const gone = userSets[fromSet].items.splice(fromIdx, 1)[0];
           if (setLast[fromSet] && gone && gone[0] === setLast[fromSet][0] && gone[1] === setLast[fromSet][1]) rememberPos(fromSet, null);
+          if (!userSets[fromSet].items.length) userSets[fromSet].auto = null;
           save();
           return;
         }
@@ -2164,7 +2179,12 @@
           const add = items.filter(it => !have.some(o => o[0] === it[0] && o[1] === it[1]));
           const dup = items.filter(it => !add.includes(it));
           if (have.length + add.length > MAX_SET) d.full = Number(col.dataset.set);
-          else have.splice(Math.min(d.at, have.length), 0, ...add);
+          else {
+            const st = userSets[Number(col.dataset.set)];
+            have.splice(Math.min(d.at, have.length), 0, ...add);
+            if (el.classList.contains('lesson') && have.every(o => o[0] === items[0][0])) st.auto = items[0][0];
+            else if (have.some(o => o[0] !== st.auto)) st.auto = null;
+          }
           if (dup.length) d.dup = { n: Number(col.dataset.set), items: dup };
           activeSet = Number(col.dataset.set); store('welp-run', String(activeSet));
         }
@@ -2972,7 +2992,7 @@
     function tt(k, d) { return h(k) || d; }
     function syncTitle() { dial.title = running ? tt('timerPause', 'Pause') : tt('timerStart', 'Start'); document.getElementById('tm-mini').title = dial.title; }
     syncTitle();
-    function presetTitles() { Array.prototype.forEach.call(presetsEl.children, function (el, k) { el.title = k === sel ? tt('timerEdit', 'Double-click to change the time') : ''; }); }
+    function presetTitles() { Array.prototype.forEach.call(presetsEl.children, function (el, k) { el.title = k === sel ? tt('timerEdit', 'Double-click changes the time') : ''; }); }
     var lastShown = null, longDone = false, actx = null;
     function audio() {
       try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {}
