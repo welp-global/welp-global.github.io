@@ -1042,5 +1042,5 @@
   window.WELP_VIEWS = window.WELP_VIEWS || {};
   var VIEWS = [basics, table, pronunciation, matchPairs, sortLetters, fillGaps, listenChoose];
   window.WELP_VIEWS.l001 = VIEWS;
-  preload(VIEWS.map(function (v, i) { return 'audio/titles/001.' + String(i + 1).padStart(2, '0') + '.mp3'; }));
+  preload(VIEWS.map(function (v, i) { return 'audio/titles/001/' + String(i + 1).padStart(2, '0') + '.mp3'; }));
 })();

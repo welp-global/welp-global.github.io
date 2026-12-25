@@ -18,7 +18,7 @@
 
   const side = document.createElement('div'); side.className = 'dz-side';
   let level = '';
-  const FOLDERS = [['dictWords', 'Words'], ['dictPhrases', 'Phrases'], ['dictTopics', 'Topics'], ['dictNumbers', 'Numbers'], ['dictIrregular', 'Irregular Verbs'], ['dictSpelling', 'Spelling Traps'], ['dictSentences', 'Sentences'], ['dictPhrasal', 'Phrasal Verbs'], ['dictIdioms', 'Idioms and Slang'], ['dictTexts', 'Mini-Texts']];
+  const FOLDERS = [['dictWords', 'Words'], ['dictNumbers', 'Numbers'], ['dictPhrases', 'Phrases'], ['dictDialogues', 'Dialogues'], ['dictTexts', 'Mini-Texts'], ['dictRiddles', 'Riddles'], ['dictSpelling', 'Spelling Traps'], ['dictIrregular', 'Irregular Verbs'], ['dictPhrasal', 'Phrasal Verbs'], ['dictIdioms', 'Idioms and Slang']];
   const s = (k, en) => ((window.WELP_STRINGS && window.WELP_STRINGS.home) || {})[k] || en;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const icon = (n, off) => `<svg viewBox="0 0 24 24" class="dz-i">${ICONS[n]}${off ? '<path d="M4 3l16 18"/>' : ''}</svg>`;
@@ -67,6 +67,7 @@
   }
 
   function list(current) {
+    const dock = side.parentElement, top = dock ? dock.scrollTop : 0;
     side.textContent = '';
     const bar = el('div', 'dz-levels');
     ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].forEach(l => {
@@ -81,13 +82,16 @@
       head.setAttribute('aria-expanded', String(open === key));
       side.appendChild(head);
       if (open !== key) return;
-      window.WELP_DICT.filter(x => x.folder === key && (!level || x.level === level)).forEach((x, k) => {
+      window.WELP_DICT.filter(x => x.folder === key).forEach((x, k) => {
+        if (level && x.level && x.level !== level) return;
         const b = btn('dz-item', '', () => player(x, 0));
-        b.append(el('span', '', `${n + 1}.${k + 1} ${x.title}`), el('span', 'dz-lv', x.level));
+        b.appendChild(el('span', '', `${n + 1}.${k + 1} ${x.title}`));
+        if (x.level) b.appendChild(el('span', 'dz-lv', x.level));
         if (x === current) b.setAttribute('aria-current', 'true');
         side.appendChild(b);
       });
     });
+    if (dock) dock.scrollTop = top;
   }
 
   function resume() {
@@ -187,7 +191,7 @@
 
     const btns = el('div', 'dz-btns');
     btns.append(shuffle.b, prev, btn('dz-btn', icon('back'), () => skip(-10)), playBtn, btn('dz-btn', icon('fwd'), () => skip(30)), next, repeat.b);
-    const row = el('div', 'dz-row'); row.append(el('div', 'dz-count', `${index + 1} / ${count} · ${lesson.level}`), btns);
+    const row = el('div', 'dz-row'); row.append(el('div', 'dz-count', `${index + 1} / ${count}${lesson.level ? ' · ' + lesson.level : ''}`), btns);
     bar.append(line, row);
     bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
     box.appendChild(bar);

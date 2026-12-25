@@ -1,7 +1,37 @@
 window.WELP_DICT = [
-  { id: 'demo-1', title: 'Test', level: 'A1', folder: 'dictWords', parts: [
+  { id: 'demo-1', title: 'Test', folder: 'dictWords', parts: [
     ['and', 'audio/words/and.mp3'],
     ['vowels', 'audio/words/vowels.mp3'],
     ['consonants', 'audio/words/consonants.mp3']
-  ] }
+  ] },
+  { id: 'dlg-1', title: 'My Family', level: 'A1', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-2', title: 'My School Day', level: 'A2', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-3', title: 'At the Café', level: 'B1', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-4', title: 'In the Shop', level: 'B2', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-5', title: 'My Pet', level: 'C1', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-6', title: 'Food and Drinks', level: 'C2', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-7', title: 'Weekend Plans', level: 'A1', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-8', title: 'The Weather', level: 'A2', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-9', title: 'My Birthday', level: 'B1', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'dlg-10', title: 'Asking the Way', level: 'B2', folder: 'dictDialogues', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-1', title: 'My Family', level: 'A1', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-2', title: 'My School Day', level: 'A2', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-3', title: 'At the Café', level: 'B1', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-4', title: 'In the Shop', level: 'B2', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-5', title: 'My Pet', level: 'C1', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-6', title: 'Food and Drinks', level: 'C2', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-7', title: 'Weekend Plans', level: 'A1', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-8', title: 'The Weather', level: 'A2', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-9', title: 'My Birthday', level: 'B1', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'txt-10', title: 'Asking the Way', level: 'B2', folder: 'dictTexts', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-1', title: 'My Family', level: 'A1', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-2', title: 'My School Day', level: 'A2', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-3', title: 'At the Café', level: 'B1', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-4', title: 'In the Shop', level: 'B2', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-5', title: 'My Pet', level: 'C1', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-6', title: 'Food and Drinks', level: 'C2', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-7', title: 'Weekend Plans', level: 'A1', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-8', title: 'The Weather', level: 'A2', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-9', title: 'My Birthday', level: 'B1', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] },
+  { id: 'rid-10', title: 'Asking the Way', level: 'B2', folder: 'dictRiddles', parts: [['and', 'audio/words/and.mp3']] }
 ];
