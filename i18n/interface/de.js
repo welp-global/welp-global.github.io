@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Es öffnet sich deine E-Mail-App mit einer fertigen Nachricht. Sprache, aktuelle Seite und Browserdaten werden hinzugefügt; du kannst sie vor dem Senden bearbeiten oder löschen. Du kannst der E-Mail einen Screenshot anhängen.",
     "openLink": "Link öffnen",
     "builderSet": "Lektionsset",
+    "builderDrop": "Hierher ziehen",
     "extExpand": "Bereiche ausklappen",
     "extCollapse": "Bereiche einklappen",
     "navPrev": "Vorherige Seite",

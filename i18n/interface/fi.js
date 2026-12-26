@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Sähköpostisovelluksesi avautuu, ja viesti on valmiina. Viestiin lisätään kieli, nykyinen sivu ja selaimen tiedot; voit muokata tai poistaa ne ennen lähettämistä. Voit liittää sähköpostiin kuvakaappauksen.",
     "openLink": "Avaa linkki",
     "builderSet": "Oppituntisarja",
+    "builderDrop": "Vedä tähän",
     "extExpand": "Laajenna paneelit",
     "extCollapse": "Supista paneelit",
     "navPrev": "Edellinen sivu",

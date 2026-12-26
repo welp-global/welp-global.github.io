@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Avaneb sinu e-posti rakendus eeltäidetud kirjaga. Kirjale lisatakse keel, praegune leht ja brauseri andmed; enne saatmist saad neid muuta või kustutada. E-kirjale saad lisada ekraanipildi.",
     "openLink": "Ava link",
     "builderSet": "Tundide komplekt",
+    "builderDrop": "Lohista siia",
     "extExpand": "Laienda paneele",
     "extCollapse": "Ahenda paneele",
     "navPrev": "Eelmine leht",

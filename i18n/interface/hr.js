@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Otvorit će se tvoja aplikacija za e-poštu s unaprijed pripremljenom porukom. U poruku se dodaju jezik, trenutačna stranica i podaci o pregledniku; možeš ih izmijeniti ili izbrisati prije slanja. E-poruci možeš priložiti snimku zaslona.",
     "openLink": "Otvori poveznicu",
     "builderSet": "Skup lekcija",
+    "builderDrop": "Povuci ovdje",
     "extExpand": "Proširi panele",
     "extCollapse": "Skupi panele",
     "navPrev": "Prethodna stranica",

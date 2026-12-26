@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Ton application de messagerie s’ouvrira avec un message prérempli. La langue, la page actuelle et des informations sur le navigateur y seront ajoutées ; tu pourras les modifier ou les supprimer avant l’envoi. Tu peux joindre une capture d’écran à l’e-mail.",
     "openLink": "Ouvrir le lien",
     "builderSet": "Ensemble de leçons",
+    "builderDrop": "Glisse ici",
     "extExpand": "Développer les panneaux",
     "extCollapse": "Réduire les panneaux",
     "navPrev": "Page précédente",

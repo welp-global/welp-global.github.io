@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Atsidarys tavo el. pašto programa su paruoštu laišku. Į jį bus įtraukta kalba, dabartinis puslapis ir naršyklės duomenys; prieš siunčiant gali juos pakeisti arba ištrinti. Prie laiško gali pridėti ekrano nuotrauką.",
     "openLink": "Atidaryti nuorodą",
     "builderSet": "Pamokų rinkinys",
+    "builderDrop": "Vilk čia",
     "extExpand": "Išplėsti skydelius",
     "extCollapse": "Sutraukti skydelius",
     "navPrev": "Ankstesnis puslapis",

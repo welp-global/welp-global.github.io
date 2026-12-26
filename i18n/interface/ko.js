@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "이메일 앱이 열리며 미리 작성된 메시지가 표시됩니다. 언어, 현재 페이지, 브라우저 정보가 자동으로 추가되며, 보내기 전에 수정하거나 삭제할 수 있습니다. 이메일에 스크린샷을 첨부할 수도 있습니다.",
     "openLink": "링크 열기",
     "builderSet": "레슨 세트",
+    "builderDrop": "여기로 드래그하세요",
     "extExpand": "패널 펼치기",
     "extCollapse": "패널 접기",
     "navPrev": "이전 페이지",

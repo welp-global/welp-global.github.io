@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "This opens your email app with a ready message. The language, current page and browser details are added to it; you can edit or delete them before sending. You can attach a screenshot to the email.",
     "openLink": "Open link",
     "builderSet": "Lesson set",
+    "builderDrop": "Drag here",
     "extExpand": "Expand panels",
     "extCollapse": "Collapse panels",
     "navPrev": "Previous page",

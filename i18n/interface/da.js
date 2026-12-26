@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Din mailapp åbnes med en færdig besked. Sproget, den aktuelle side og oplysninger om browseren tilføjes; du kan redigere eller slette dem, før du sender. Du kan vedhæfte et skærmbillede til mailen.",
     "openLink": "Åbn link",
     "builderSet": "Lektionssæt",
+    "builderDrop": "Træk herhen",
     "extExpand": "Udvid panelerne",
     "extCollapse": "Fold panelerne sammen",
     "navPrev": "Forrige side",

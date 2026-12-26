@@ -668,7 +668,7 @@
     .dim { opacity: .35; }
     @keyframes bfull { 0%, 100% { border-color: var(--mark); color: var(--link); } 50% { border-color: #d92d20; color: #d92d20; } }
     .bslot.full { animation: bfull .5s ease-in-out 3; }
-    .bslot { border: 2px dashed var(--mark); border-radius: 10px; padding: 7px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; text-align: center; color: var(--link); }
+    .bslot { border: 2px dashed var(--mark); border-radius: 10px; padding: 7px 10px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; color: var(--link); }
     .bline { height: 3px; border-radius: 2px; background: var(--mark); flex: none; }
     .bcol.dragging { position: relative; z-index: 5; pointer-events: none; opacity: .9; transition: none; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
     .bghost { position: fixed; z-index: 60; pointer-events: none; opacity: .92; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
@@ -796,10 +796,24 @@
     .dz-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; margin-left: 26px; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--input-bg); color: var(--text); font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; }
     .dz-item[aria-current="true"] { background: color-mix(in srgb, var(--accent1) 22%, var(--card-bg)); font-weight: 600; }
     .dz-lv { flex: none; font-size: 11px; font-weight: 600; color: var(--link); }
+    .dz { display: flex; flex-direction: column; gap: 12px; }
+    .dz-zone { display: contents; }
+    .dz-moving { position: relative; z-index: 5; }
+    .dz-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    @media (max-width: 700px) { .dz-pair { grid-template-columns: minmax(0, 1fr); } }
+    .dz .dz-add { display: flex; align-items: center; justify-content: center; width: 100%; height: 324px; padding: 0; border: 0; border-radius: 18px; background: var(--input-bg); cursor: pointer; }
+    .dz .dz-add::before { content: ''; width: 36px; height: 36px; border: 2px solid var(--mark); border-radius: 50%; background: linear-gradient(var(--link) 0 0) center / 14px 2px no-repeat, linear-gradient(var(--link) 0 0) center / 2px 14px no-repeat; }
+    .dz .dz-add-big { height: 60px; }
+    .dz .dz-add-big::before { width: 40px; height: 40px; background-size: 20px 2px, 2px 20px; }
+    .dz .dz-x { display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin: -4px -6px -4px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+    .dz .dz-x:hover { background: color-mix(in srgb, var(--mark) 16%, transparent); }
     .dz-win { padding: 2px; border-radius: 18px; background: var(--card-border); }
-    .dz-win:focus-within, .dz-win.dz-right { background: var(--mark); }
     .dz-box { container-type: inline-size; background: var(--card-bg); border-radius: 16px; overflow: hidden; }
-    .dz-edit { display: grid; }
+    .dz-grip { display: flex; flex: none; margin-left: -6px; opacity: .45; cursor: grab; touch-action: none; }
+    .dz-grip svg { width: 14px; height: 18px; }
+    .dz-name { flex: 1; min-width: 0; } .dz-name:empty::before { content: '\00a0'; }
+    .dz-head { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--card-border); background: var(--input-bg); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+    .dz-edit { display: grid; grid-template-rows: minmax(100%, max-content); height: 175px; overflow-y: auto; }
     .dz-win textarea, .dz-view { grid-area: 1 / 1; box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: 14px 16px; border: 0; font: inherit; font-size: 18px; line-height: 1.6; letter-spacing: normal; text-align: left; overflow-wrap: anywhere; }
     .dz-win textarea { align-self: stretch; display: block; resize: none; color: inherit; background: none; outline: none; }
     .dz-view { pointer-events: none; white-space: pre-wrap; }
@@ -817,19 +831,24 @@
     .dz-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--mark); }
     .dz-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 4px solid var(--card-bg); background: var(--mark); box-shadow: 0 0 0 1px var(--card-border); }
     .dz-seek::-moz-range-thumb { box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--card-bg); background: var(--mark); box-shadow: 0 0 0 1px var(--card-border); }
-    .dz-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 8px; }
+    .dz-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-top: 8px; }
     .dz-count { min-width: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
-    .dz-btns { grid-column: 2; display: flex; align-items: center; gap: 10px; }
+    .dz-lead { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .dz-btns { display: flex; align-items: center; gap: 10px; }
     .dz .dz-btn, .dz .dz-play { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; }
     .dz .dz-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--mark) 16%, transparent); }
-    .dz .dz-play { width: 52px; height: 52px; border: 3px solid transparent; background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, linear-gradient(135deg, var(--accent1), var(--link)) border-box; }
+    .dz .dz-play { width: 52px; height: 52px; border: 3px solid transparent; background: var(--card-bg); }
+    .dz .dz-win:focus-within .dz-play { border-color: var(--mark); }
     .dz-i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .dz-i .f { fill: currentColor; }
-    .dz-i text { fill: currentColor; stroke: none; font-size: 8px; font-weight: 700; text-anchor: middle; }
+    .dz .dz-repeat { position: relative; }
+    .dz-repeat .dz-i { width: 30px; height: 30px; }
+    .dz-gap { position: absolute; right: -4px; bottom: 0; display: grid; place-items: center; min-width: 17px; height: 17px; padding: 0 2px; border-radius: 9px; background: var(--mark); color: var(--on-mark); font-size: 10px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none; }
+    .dz-i text { fill: currentColor; stroke: none; font-size: 9.5px; font-weight: 700; text-anchor: middle; }
     @container (max-width: 520px) {
-      .dz-bar { padding: 8px 10px 10px; }
-      .dz-row { grid-template-columns: 1fr; justify-items: center; }
-      .dz-btns { grid-column: 1; gap: 0; }
+      .dz-bar { padding: 8px 10px 12px; }
+      .dz-row { gap: 4px; }
+      .dz-btns { gap: 0; }
       .dz .dz-btn { width: 34px; }
     }
   </style>
@@ -2016,7 +2035,7 @@
           hd.appendChild(clr);
           col.appendChild(hd);
           st.items.forEach((it, idx) => col.appendChild(chip(it, n, idx)));
-          const sl = document.createElement('div'); sl.className = 'bslot'; sl.textContent = '+'; col.appendChild(sl);
+          const sl = document.createElement('div'); sl.className = 'bslot'; sl.textContent = h('builderDrop'); col.appendChild(sl);
           cols.appendChild(col);
         });
         markChips();

@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Aplicația ta de e-mail se va deschide cu un mesaj pregătit. Vor fi adăugate limba, pagina curentă și datele despre browser; le poți modifica sau șterge înainte de trimitere. Poți atașa o captură de ecran la e-mail.",
     "openLink": "Deschide linkul",
     "builderSet": "Set de lecții",
+    "builderDrop": "Trage aici",
     "extExpand": "Extinde panourile",
     "extCollapse": "Restrânge panourile",
     "navPrev": "Pagina anterioară",

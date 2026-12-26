@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Atvērsies tava e-pasta lietotne ar sagatavotu ziņojumu. Tam tiks pievienota valoda, pašreizējā lapa un pārlūkprogrammas dati; pirms nosūtīšanas tos vari mainīt vai dzēst. Pie e-pasta vari pievienot ekrānuzņēmumu.",
     "openLink": "Atvērt saiti",
     "builderSet": "Nodarbību kopa",
+    "builderDrop": "Velc šeit",
     "extExpand": "Izvērst paneļus",
     "extCollapse": "Sakļaut paneļus",
     "navPrev": "Iepriekšējā lapa",

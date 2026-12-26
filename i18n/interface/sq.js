@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Do të hapet aplikacioni yt i postës elektronike me një mesazh të gatshëm. Mesazhit i shtohen gjuha, faqja aktuale dhe të dhëna për shfletuesin; mund t’i ndryshosh ose t’i fshish para dërgimit. Mund t’i bashkëngjitësh mesazhit një pamje të ekranit.",
     "openLink": "Hap lidhjen",
     "builderSet": "Grup mësimesh",
+    "builderDrop": "Tërhiqe këtu",
     "extExpand": "Zgjero panelet",
     "extCollapse": "Palos panelet",
     "navPrev": "Faqja e mëparshme",

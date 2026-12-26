@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Tölvupóstforritið þitt opnast með tilbúnum tölvupósti. Tungumálið, núverandi síða og upplýsingar um vafrann bætast við; þú getur breytt þeim eða eytt þeim áður en þú sendir. Þú getur hengt skjámynd við tölvupóstinn.",
     "openLink": "Opna hlekk",
     "builderSet": "Kennslustundasafn",
+    "builderDrop": "Dragðu hingað",
     "extExpand": "Fella út spjöldin",
     "extCollapse": "Fella saman spjöldin",
     "navPrev": "Fyrri síða",

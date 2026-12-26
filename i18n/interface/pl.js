@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Otworzy się twoja aplikacja pocztowa z gotową wiadomością. Zostaną do niej dodane język, bieżąca strona i dane przeglądarki; przed wysłaniem możesz je zmienić lub usunąć. Do wiadomości możesz dołączyć zrzut ekranu.",
     "openLink": "Otwórz link",
     "builderSet": "Zestaw lekcji",
+    "builderDrop": "Przeciągnij tutaj",
     "extExpand": "Rozwiń panele",
     "extCollapse": "Zwiń panele",
     "navPrev": "Poprzednia strona",

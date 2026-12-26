@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "E-posta uygulaman hazır bir iletiyle açılır. İletiye dil, geçerli sayfa ve tarayıcı bilgileri eklenir; göndermeden önce bunları düzenleyebilir veya silebilirsin. E-postaya ekran görüntüsü ekleyebilirsin.",
     "openLink": "Bağlantıyı aç",
     "builderSet": "Ders seti",
+    "builderDrop": "Buraya sürükle",
     "extExpand": "Panelleri genişlet",
     "extCollapse": "Panelleri daralt",
     "navPrev": "Önceki sayfa",

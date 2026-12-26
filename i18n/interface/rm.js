@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Tia app d’e-mail s’avra cun in messadi preparà. La lingua, la pagina actuala ed infurmaziuns davart il navigatur vegnan agiuntads; ti pos als midar u stizzar avant che trametter. Ti pos agiuntar in screenshot a l’e-mail.",
     "openLink": "Avrir la colliaziun",
     "builderSet": "Set da leziuns",
+    "builderDrop": "Tira qua",
     "extExpand": "Avrir ils panels",
     "extCollapse": "Serrar ils panels",
     "navPrev": "Pagina precedenta",

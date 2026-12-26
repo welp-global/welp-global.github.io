@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "E-postappen din åpnes med en ferdig melding. Språket, den gjeldende siden og informasjon om nettleseren legges til; du kan redigere eller slette dem før du sender. Du kan legge ved et skjermbilde i e-posten.",
     "openLink": "Åpne lenke",
     "builderSet": "Leksjonssett",
+    "builderDrop": "Dra hit",
     "extExpand": "Utvid panelene",
     "extCollapse": "Slå sammen panelene",
     "navPrev": "Forrige side",

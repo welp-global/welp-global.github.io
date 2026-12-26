@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Otvorí sa tvoja e-mailová aplikácia s pripravenou správou. Správa bude obsahovať jazyk, aktuálnu stránku a údaje o prehliadači; pred odoslaním ich môžeš upraviť alebo vymazať. K e-mailu môžeš pripojiť snímku obrazovky.",
     "openLink": "Otvoriť odkaz",
     "builderSet": "Sada lekcií",
+    "builderDrop": "Presuň sem",
     "extExpand": "Rozbaliť panely",
     "extCollapse": "Zbaliť panely",
     "navPrev": "Predchádzajúca strana",

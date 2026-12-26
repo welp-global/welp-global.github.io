@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Din e-postapp öppnas med ett färdigt meddelande. Språk, aktuell sida och uppgifter om webbläsaren läggs till i det; du kan ändra eller ta bort dem innan du skickar. Du kan bifoga en skärmdump till meddelandet.",
     "openLink": "Öppna länk",
     "builderSet": "Lektionsset",
+    "builderDrop": "Dra hit",
     "extExpand": "Expandera panelerna",
     "extCollapse": "Fäll ihop panelerna",
     "navPrev": "Föregående sida",

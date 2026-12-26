@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Se abrirá tu aplicación de correo con un mensaje ya preparado. Se añadirán el idioma, la página actual y datos del navegador; podrás cambiarlos o borrarlos antes de enviar. Puedes adjuntar una captura de pantalla al correo.",
     "openLink": "Abrir enlace",
     "builderSet": "Conjunto de lecciones",
+    "builderDrop": "Arrastra aquí",
     "extExpand": "Expandir paneles",
     "extCollapse": "Contraer paneles",
     "navPrev": "Página anterior",

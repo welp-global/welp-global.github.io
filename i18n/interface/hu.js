@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Megnyílik az e-mail alkalmazásod egy kész üzenettel. Az üzenethez hozzáadódik a nyelv, az aktuális oldal és a böngésző adatai; küldés előtt módosíthatod vagy törölheted őket. Az e-mailhez csatolhatsz képernyőképet.",
     "openLink": "Hivatkozás megnyitása",
     "builderSet": "Leckesorozat",
+    "builderDrop": "Húzd ide",
     "extExpand": "Panelek kibontása",
     "extCollapse": "Panelek összecsukása",
     "navPrev": "Előző oldal",

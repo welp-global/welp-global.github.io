@@ -99,6 +99,7 @@ window.WELP_STRINGS = {
     "reportNote": "Je e-mailapp wordt geopend met een kant-en-klaar bericht. De taal, de huidige pagina en browsergegevens worden eraan toegevoegd; je kunt ze bewerken of verwijderen voordat je verzendt. Je kunt een screenshot aan de e-mail toevoegen.",
     "openLink": "Link openen",
     "builderSet": "Lessenreeks",
+    "builderDrop": "Sleep hierheen",
     "extExpand": "Panelen uitklappen",
     "extCollapse": "Panelen inklappen",
     "navPrev": "Vorige pagina",
